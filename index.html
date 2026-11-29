@@ -51,7 +51,7 @@
     }
   }
   </script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media1.tenor.com https://raw.githubusercontent.com https://images.unsplash.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media1.tenor.com https://raw.githubusercontent.com https://images.unsplash.com https://mir-s3-cdn-cf.behance.net; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/avif" href="./logo.avif">
   <link rel="apple-touch-icon" href="./logo.avif">
@@ -137,9 +137,9 @@
             <span class="frame-code">01 / 04</span>
           </div>
           <a class="desktop-image" href="#workbench" aria-label="Jump to the Linux workbench details">
-            <img id="hero-scene-image" src="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/aesthetic-wallpapers/anime_skyline.png" data-image-sakura="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/aesthetic-wallpapers/anime_skyline.png" data-image-terminal="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/review/0.png" data-image-overdrive="https://images.unsplash.com/photo-1622572068980-c152421e9f22?auto=format&amp;fit=crop&amp;w=1900&amp;q=88" alt="Anime-inspired moonlit city skyline from my wallpaper collection" width="1920" height="1080" fetchpriority="high" decoding="async">
+            <img id="hero-scene-image" src="https://mir-s3-cdn-cf.behance.net/project_modules/source/46f37945885079.584030cfd603d.gif" data-image-sakura="https://mir-s3-cdn-cf.behance.net/project_modules/source/46f37945885079.584030cfd603d.gif" data-image-terminal="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/review/0.png" data-image-overdrive="https://images.unsplash.com/photo-1622572068980-c152421e9f22?auto=format&amp;fit=crop&amp;w=1900&amp;q=88" data-fallback="./assets/saoyad-workspace.svg" alt="Animated visual reference supplied for the portfolio" width="1200" height="850" fetchpriority="high" decoding="async">
             <span class="desktop-image-shade"></span>
-            <span class="desktop-image-caption"><span id="hero-scene-label">SAKURA / QUIET SKIES</span><strong id="hero-scene-copy">A little calm between big ideas <b>↓</b></strong></span>
+            <span class="desktop-image-caption"><span id="hero-scene-label">MOTION / VISUAL STUDY</span><strong id="hero-scene-copy">An animated reference for the portfolio <b>↓</b></strong></span>
           </a>
           <div class="frame-bottom">
             <span><i class="mini-live"></i> SYSTEMS IN PROGRESS</span>
@@ -149,7 +149,7 @@
         <div class="scene-switcher" id="scene-switcher" aria-label="Choose the portfolio atmosphere">
           <div class="scene-switcher-head"><span>01 / PICK YOUR ATMOSPHERE</span><span id="scene-caption">Soft focus · Sakura mode</span></div>
           <div class="scene-controls" role="group" aria-label="Visual atmosphere">
-            <button class="scene-choice is-active" type="button" data-scene="sakura" data-alt="Anime-inspired moonlit city skyline from my wallpaper collection" aria-pressed="true"><i class="scene-dot scene-dot-sakura"></i><span>Sakura</span></button>
+            <button class="scene-choice is-active" type="button" data-scene="sakura" data-alt="Animated visual reference supplied for the portfolio" aria-pressed="true"><i class="scene-dot scene-dot-sakura"></i><span>Sakura</span></button>
             <button class="scene-choice" type="button" data-scene="terminal" data-alt="Screenshot of my real Arch Linux and Hyprland desktop setup" aria-pressed="false"><i class="scene-dot scene-dot-terminal"></i><span>Deep focus</span></button>
             <button class="scene-choice" type="button" data-scene="overdrive" data-alt="A sporty car racing along a highway at night" aria-pressed="false"><i class="scene-dot scene-dot-overdrive"></i><span>Overdrive</span></button>
           </div>
@@ -355,6 +355,37 @@
           </article>
         </div>
         <p class="no-results" id="no-results" hidden>Nothing here by that name. Try another search ✿</p>
+
+        <div class="engineering-notes" aria-labelledby="engineering-title">
+          <div class="engineering-intro">
+            <p class="eyebrow">ENGINEERING NOTES / BEYOND THE SCREEN</p>
+            <h3 id="engineering-title">Built to work.<br><em>Made to be explored.</em></h3>
+            <p>Not just a collection of visuals — real systems, configurations and experiments that can be inspected in source.</p>
+          </div>
+          <div class="engineering-grid">
+            <article class="engineering-card">
+              <span class="engineering-index">01 / APPLICATION SYSTEMS</span>
+              <h4>Community software</h4>
+              <p>Building a modular Discord learning environment with persistent community data and both slash and prefix command interfaces.</p>
+              <div class="engineering-stack"><span>Python</span><span>discord.py</span><span>SQLite</span><span>JSON</span></div>
+              <a href="#academy">Explore STEAMer ACADEMY <b>↗</b></a>
+            </article>
+            <article class="engineering-card">
+              <span class="engineering-index">02 / LINUX ENVIRONMENT</span>
+              <h4>A desktop you can inspect</h4>
+              <p>Maintaining an actual Arch Linux + Hyprland setup: compositor rules, panels, shell tooling, editor configuration and visual theming.</p>
+              <div class="engineering-stack"><span>Arch Linux</span><span>Hyprland</span><span>Wayland</span><span>Neovim</span></div>
+              <a href="https://github.com/SaOYaD-SZN/Hyprland-Dots" target="_blank" rel="noopener noreferrer">Read the dotfiles <b>↗</b></a>
+            </article>
+            <article class="engineering-card">
+              <span class="engineering-index">03 / WEB ENGINEERING</span>
+              <h4>Small, native web stack</h4>
+              <p>This portfolio uses semantic HTML, custom CSS and vanilla JavaScript — no framework or build step — with local-first tools and offline support.</p>
+              <div class="engineering-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PWA</span></div>
+              <a href="https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io" target="_blank" rel="noopener noreferrer">Inspect this site's source <b>↗</b></a>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
