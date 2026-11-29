@@ -1,4 +1,4 @@
-# SaOYaD — Personal Workbench
+# Saoyad — Personal Workbench
 
 A project-led personal portfolio for a computer-engineering learner who learns by building Discord systems, experimenting with Linux, and refining developer tools.
 
