@@ -1108,3 +1108,86 @@ body { font-size: 16px; line-height: 1.78; }
 @media (prefers-reduced-motion: reduce) {
   .night-drive-gif { animation: none; }
 }
+
+
+/* Compact detail additions: real desktop proof + personal visual references */
+.workbench-detail-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+.workbench-detail-strip > span {
+  margin-right: 4px;
+  color: var(--dim);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.workbench-detail-strip b {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  font: 8px "DM Mono", monospace;
+  font-weight: 400;
+}
+.workbench-detail-strip a {
+  margin-left: auto;
+  color: var(--violet);
+  font-size: 10px;
+  font-weight: 700;
+}
+.anime-interest-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  max-width: 430px;
+  margin-top: 20px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.anime-interest-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+.anime-interest-card img {
+  width: 84px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.anime-interest-card span,
+.anime-interest-card small,
+.anime-interest-card b,
+.anime-interest-card i { display: block; }
+.anime-interest-card small {
+  color: var(--dim);
+  font: 7px "DM Mono", monospace;
+  letter-spacing: .11em;
+}
+.anime-interest-card b {
+  margin-top: 4px;
+  color: var(--text);
+  font: 600 11px/1.35 "Space Grotesk", sans-serif;
+}
+.anime-interest-card i {
+  margin-top: 4px;
+  color: var(--violet);
+  font: normal 8px "DM Mono", monospace;
+}
+@media (max-width: 540px) {
+  .workbench-detail-strip { gap: 6px; padding: 11px; }
+  .workbench-detail-strip a { width: 100%; margin: 4px 0 0; }
+  .anime-interest-card { max-width: 100%; grid-template-columns: 76px minmax(0,1fr); }
+  .anime-interest-card img { width: 76px; height: 65px; }
+}
