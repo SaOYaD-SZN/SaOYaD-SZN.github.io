@@ -1659,3 +1659,95 @@ body::before {
   .desktop-image img, .night-drive-photo, .project-card, .project-visual img,
   .feature-card, .education-card, .nav-links a { transition: none !important; }
 }
+
+
+/* Personal-interest gallery: moving automotive photo + original midnight workspace */
+.after-hours-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  min-width: 0;
+  align-content: center;
+}
+.after-hours-gallery .night-drive-visual {
+  min-height: 0;
+  aspect-ratio: 1.28 / 1;
+  width: 100%;
+}
+.after-hours-gallery .night-drive-photo {
+  object-position: center;
+  filter: saturate(.92) contrast(1.06);
+}
+.night-drive-visual:hover .night-drive-photo {
+  filter: saturate(1.04) contrast(1.06);
+}
+.night-desk-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 150px;
+  aspect-ratio: 2.7 / 1;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(211,203,245,.18);
+  border-radius: 20px;
+  background: #111521;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+.night-desk-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+  filter: saturate(.82) contrast(1.05);
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s;
+}
+.night-desk-card:hover > img {
+  transform: scale(1.035);
+  filter: saturate(.98) contrast(1.06);
+}
+.night-desk-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7,8,16,.88), rgba(7,8,16,.45) 55%, rgba(7,8,16,.06));
+}
+.night-desk-copy {
+  position: absolute;
+  z-index: 2;
+  left: clamp(15px, 2.4vw, 25px);
+  bottom: clamp(14px, 2vw, 22px);
+  display: grid;
+  gap: 5px;
+  color: #fff;
+}
+.night-desk-copy small {
+  color: #d8c8fa;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .15em;
+}
+.night-desk-copy strong {
+  font: 600 clamp(15px, 1.8vw, 21px)/1.15 "Space Grotesk", sans-serif;
+  letter-spacing: -.035em;
+}
+.night-desk-copy i {
+  margin-top: 4px;
+  color: rgba(255,255,255,.8);
+  font: normal 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+@media (max-width: 900px) {
+  .after-hours-gallery { grid-template-columns: minmax(0, 1fr); }
+  .after-hours-gallery .night-drive-visual { aspect-ratio: 1.6 / 1; }
+  .night-desk-card { aspect-ratio: 3.4 / 1; }
+}
+@media (max-width: 540px) {
+  .after-hours-gallery .night-drive-visual { aspect-ratio: 1.08 / 1; }
+  .night-desk-card { min-height: 145px; aspect-ratio: 1.8 / 1; border-radius: 16px; }
+  .night-desk-copy strong { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-desk-card > img { transition: none; }
+}
