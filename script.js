@@ -651,23 +651,46 @@
     const wrapper = $("#scene-switcher");
     if (!wrapper) return;
     const caption = $("#scene-caption");
-    const descriptions = {
-      sakura: "Soft focus · Sakura mode",
-      terminal: "Quiet focus · Workbench mode",
-      overdrive: "Night drive · Overdrive mode"
+    const scenes = {
+      sakura: {
+        caption: "Soft focus · Sakura mode",
+        label: "SAKURA / QUIET SKIES",
+        title: "A little calm between big ideas"
+      },
+      terminal: {
+        caption: "Quiet focus · Workbench mode",
+        label: "ARCH LINUX / WAYLAND",
+        title: "A workspace made to tinker"
+      },
+      overdrive: {
+        caption: "Night drive · Overdrive mode",
+        label: "AFTER DARK / NIGHT DRIVE",
+        title: "Beautiful machines. Endless roads."
+      }
     };
+    const heroImage = $("#hero-scene-image");
+    const heroLabel = $("#hero-scene-label");
+    const heroCopy = $("#hero-scene-copy");
     const buttons = Array.from(wrapper.querySelectorAll("[data-scene]"));
     buttons.forEach(button => {
       button.addEventListener("click", () => {
         const scene = button.dataset.scene;
-        if (!Object.prototype.hasOwnProperty.call(descriptions, scene)) return;
+        const content = scenes[scene];
+        if (!content) return;
         document.documentElement.dataset.scene = scene;
         buttons.forEach(option => {
           const active = option === button;
           option.classList.toggle("is-active", active);
           option.setAttribute("aria-pressed", String(active));
         });
-        if (caption) caption.textContent = descriptions[scene];
+        if (caption) caption.textContent = content.caption;
+        if (heroLabel) heroLabel.textContent = content.label;
+        if (heroCopy) heroCopy.firstChild.textContent = content.title + " ";
+        if (heroImage) {
+          const imageSource = heroImage.dataset["image" + scene[0].toUpperCase() + scene.slice(1)];
+          if (imageSource) heroImage.src = imageSource;
+          if (button.dataset.alt) heroImage.alt = button.dataset.alt;
+        }
       });
     });
   };
