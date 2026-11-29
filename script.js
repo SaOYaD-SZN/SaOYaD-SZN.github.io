@@ -132,7 +132,7 @@
   };
 
   const initReveal = () => {
-    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.workbench-layout,.learning-card,.about-card,.terminal-window,.activity-card,.connect-panel");
+    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.workbench-layout,.after-hours-panel,.learning-card,.about-card,.terminal-window,.activity-card,.connect-panel");
     if (!("IntersectionObserver" in window) || reducedMotion()) return;
     targets.forEach(node => node.classList.add("reveal"));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
