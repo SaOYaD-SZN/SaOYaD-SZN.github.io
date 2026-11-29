@@ -1,69 +1,115 @@
+<div align="center">
+
 # SaOYaD — Personal Workbench
 
-A project-led personal portfolio for a computer-engineering learner who learns by building Discord systems, experimenting with Linux, and refining developer tools.
+**A project-led portfolio for software, Linux, learning, and creative interests.**
 
-**Live site:** https://saoyad-szn.github.io/  
-**GitHub:** https://github.com/SaOYaD-SZN
+[![Live portfolio](https://img.shields.io/badge/Live%20site-saoyad--szn.github.io-9b7bd5?style=flat-square&logo=googlechrome&logoColor=white)](https://saoyad-szn.github.io/)
+[![GitHub](https://img.shields.io/badge/Source-GitHub-171717?style=flat-square&logo=github)](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io)
+[![Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-667085?style=flat-square&logo=githubpages)](https://pages.github.com/)
 
-## Portfolio direction
+</div>
 
-The site uses a soft-lavender / midnight-plum visual system, responsive layouts, accessible interactions, and a project-first structure. It is intentionally written as a learning journey rather than presenting the owner as an experienced professional.
+## About the site
 
-## Flagship project: STEAMer ACADEMY INFINITY
+This repository contains the source for [SaOYaD's portfolio](https://saoyad-szn.github.io/). It presents current projects, a learning journey, a Linux workstation overview, and a few useful browser-based tools.
 
-STEAMer ACADEMY INFINITY is the main Python / discord.py bot and learning-community platform. The portfolio describes the R151 release snapshot.
+The visual direction combines a midnight background, soft violet accents, translucent surfaces, and original local artwork. The site is intentionally framed as a student's evolving workbench rather than a claim of professional expertise.
 
-The STEAMer ACADEMY source code is planned for a future GitHub publication. Until it is uploaded, the portfolio intentionally shows a “Coming soon” notice rather than linking to a repository that is not yet published.
+## What's inside
 
-R151's release documentation records **21 command groups**, **110 slash-command actions**, and compatibility with both s? and s! prefix routes.
+### Portfolio sections
 
-Feature areas include:
-- Learning: quizzes, flashcards, focus sessions, study tasks, exam countdowns, daily challenges, a private study dashboard, and weekly study quests.
-- Community: subject-help threads, suggestion lifecycle controls, polls, announcements, support tickets, reaction roles, and welcome tools.
-- Progress: community XP, levels, achievements, voice-study tracking, helpful recognition, invite statistics, and period-based leaderboards.
-- Moderation: AutoMod action bundles, anti-spam and invite protection, verification, moderation logs, and audit verbosity.
-- Member experience: AFK tracking, private missed-mentions inbox, profiles, music, and mini-games.
-- UI: custom embeds, generated rank/profile cards, curated emoji assets, mascot artwork, and the Midnight Sakura visual system.
+- **Featured project:** STEAMer ACADEMY INFINITY, the main Discord learning-community project.
+- **Project shelf:** Hyprland-Dots, Neovim-Dots, Aesthetic-Wallpapers, and Hoshiko-bot.
+- **Workbench:** Arch Linux / Hyprland environment and workstation details.
+- **Learning journey:** current interests and education timeline.
+- **Off hours:** anime-inspired visual interests and automotive design.
+- **About and contact:** profile details and social links.
 
-The R151 release validation notes report **277 passing offline tests**. Live Discord registration, permissions, component interactions and voice playback still require checks on the production host. The feature-map panel is an authored overview, not a screenshot of the live Discord interface.
+The STEAMer ACADEMY source code is not hosted in this repository. The portfolio describes the project; it does not include or deploy the production bot.
 
-## Other projects
+### Interactive features
 
-- **Hyprland-Dots** — Arch Linux / Hyprland desktop configuration and workflow.
-- **Neovim-Dots** — customizable Neovim configuration and editor tooling.
-- **Aesthetic-Wallpapers** — curated wallpaper collection.
-- **Hoshiko-bot** — a separate Node.js / discord.js bot project. It is not the main STEAMer ACADEMY bot.
+- Responsive navigation, dark/light themes, and reduced-motion support
+- Project search and category filters
+- Copy-to-clipboard clone commands
+- Browser-only JSON formatter, text cleaner/counter, focus timer, and colour-contrast checker
+- A local portfolio terminal for navigating the site (it does not execute operating-system commands)
+- Public GitHub profile statistics and activity loaded through GitHub's API, with a saved fallback where available
+- Scroll progress, keyboard shortcuts, and PWA/offline navigation support
 
-## Website features
+## Technology
 
-- Responsive project hub and flagship project case study
-- Original locally hosted SVG artwork for the hero and project covers, with no remote screenshot dependency
-- Browser-only toolbox: JSON formatter/minifier, text cleaner/counter, focus timer, and WCAG contrast checker
-- Project search, category filters and copy-clone controls
-- Interactive local portfolio terminal (does not execute operating-system commands)
-- GitHub public profile statistics and recent public activity, with a saved snapshot fallback
-- Dark / light themes, keyboard shortcut for project search, scroll progress, reduced-motion support
-- PWA manifest and service worker with an offline navigation fallback
+| Layer | Implementation |
+| --- | --- |
+| Markup | HTML5 |
+| Styling | CSS, custom properties, Grid, and Flexbox |
+| Interactions | Vanilla JavaScript |
+| Artwork | Local SVG assets and repository images |
+| Data | GitHub public REST API for public profile/activity data |
+| Hosting | GitHub Pages |
+| Offline support | Web App Manifest and Service Worker |
 
-## Tech
+There is no package manager or build step in the current static-site setup.
 
-- HTML5, CSS Grid / Flexbox / custom properties, vanilla JavaScript
-- Local-only JavaScript utilities (tool input is not uploaded)
-- GitHub public REST API
-- GitHub Pages, Web App Manifest and Service Worker
+## Repository structure
 
-## Local preview
+```text
+.
+├── index.html              # Page structure and metadata
+├── styles.css              # Main visual system and responsive styles
+├── script.js               # Navigation, utilities, project filters, API data
+├── assets/
+│   ├── animations/         # Local animation artwork
+│   ├── css/                # Additional stylesheets
+│   ├── js/                 # Reusable visual/effect scripts
+│   ├── cover-*.svg         # Project cover artwork
+│   └── saoyad-workspace.svg # Original workstation illustration
+├── logo.avif               # Site icon / social preview artwork
+├── manifest.json           # PWA metadata
+├── sw.js                   # Service worker
+├── robots.txt
+├── sitemap.xml
+└── README.md
+```
 
-    git clone https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io.git
-    cd SaOYaD-SZN.github.io
-    python3 -m http.server 8000
+## Run locally
 
-Open http://localhost:8000.
+Python 3 is sufficient for a local preview:
 
-## Data and privacy
+```bash
+git clone https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io.git
+cd SaOYaD-SZN.github.io
+python3 -m http.server 8000
+```
 
-The GitHub section reads public profile, repository and public-event data. If the API is unavailable, the page can use a snapshot saved in that browser. The portfolio terminal is a local navigation demo and never executes system commands. This public profile intentionally avoids publishing school names, private deployment details, tokens, or credentials.
+Open [http://localhost:8000](http://localhost:8000).
+
+Using a local server is preferable to opening `index.html` directly because browser modules, service workers, and some API behaviours require an HTTP origin.
+
+## Publish with GitHub Pages
+
+The site is designed for GitHub Pages from the repository root.
+
+1. Open the repository's **Settings → Pages**.
+2. Select **Deploy from a branch**.
+3. Choose `main` and the `/ (root)` folder.
+4. Save and allow the Pages workflow to publish the site.
+
+The custom domain is not required; the published URL is [https://saoyad-szn.github.io/](https://saoyad-szn.github.io/).
+
+## Privacy and data
+
+- Portfolio utilities run in the visitor's browser; their text inputs are not sent to a custom backend.
+- Public GitHub profile and activity information is requested from GitHub's public API.
+- The local terminal is a navigation demo, not a shell.
+- Never commit API secrets, session credentials, private deployment details, or personal account tokens.
+
+## Accessibility and performance
+
+The site includes responsive layouts, semantic page structure, keyboard-accessible controls, focus states, and reduced-motion handling. Images should have useful alternative text and be sized for the space where they appear. Prefer local, appropriately sized artwork over low-resolution remote GIFs.
 
 ## License
 
-See LICENSE.
+See [LICENSE](./LICENSE).
