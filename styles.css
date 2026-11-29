@@ -1762,3 +1762,101 @@ body:after {
   body:after,.desktop-frame,.scene-choice,.night-drive-gif { animation:none!important; transition:none!important; }
   .desktop-frame,.scene-choice:hover { transform:none!important; }
 }
+
+
+/* Professional craft notes — compact, source-linked and intentionally quiet. */
+.engineering-notes {
+  display: grid;
+  grid-template-columns: minmax(220px,.72fr) minmax(0,1.8fr);
+  gap: clamp(22px,4vw,48px);
+  align-items: start;
+  margin-top: clamp(48px,6vw,76px);
+  padding-top: clamp(28px,4vw,42px);
+  border-top: 1px solid var(--line-strong);
+}
+.engineering-intro { max-width: 320px; }
+.engineering-intro .eyebrow { margin-bottom: 12px; }
+.engineering-intro h3 {
+  margin: 0;
+  font: 600 clamp(1.85rem,3vw,2.7rem)/1.04 "Space Grotesk",sans-serif;
+  letter-spacing: -.07em;
+}
+.engineering-intro h3 em { color: var(--violet); font-style: normal; }
+.engineering-intro > p:last-child {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+.engineering-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg,color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--bg-soft) 85%,transparent));
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.engineering-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+.engineering-index {
+  color: var(--dim);
+  font: 7px "DM Mono",monospace;
+  letter-spacing: .1em;
+}
+.engineering-card h4 {
+  margin: 20px 0 7px;
+  font: 600 16px/1.2 "Space Grotesk",sans-serif;
+  letter-spacing: -.035em;
+}
+.engineering-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.75;
+}
+.engineering-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 13px;
+}
+.engineering-stack span {
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--dim);
+  font: 7px "DM Mono",monospace;
+}
+.engineering-card a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 15px;
+  color: var(--violet);
+  font-size: 9px;
+  font-weight: 700;
+}
+.engineering-card a b { font-size: 13px; font-weight: 500; }
+@media (max-width: 980px) {
+  .engineering-notes { grid-template-columns: 1fr; }
+  .engineering-intro { max-width: 560px; }
+}
+@media (max-width: 700px) {
+  .engineering-grid { grid-template-columns: 1fr; }
+  .engineering-card { min-height: 0; }
+  .engineering-card h4 { margin-top: 13px; }
+  .engineering-card a { margin-top: 12px; }
+}
