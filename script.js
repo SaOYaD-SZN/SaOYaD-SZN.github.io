@@ -658,6 +658,32 @@
     });
   };
 
+  const initSharePortfolio = () => {
+    const button = $("#share-portfolio");
+    if (!button) return;
+    button.addEventListener("click", async () => {
+      const shareData = {
+        title: document.title,
+        text: "Explore SaOYaD’s portfolio.",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+      try {
+        await copyText(shareData.url);
+        showToast("Portfolio link copied ✿");
+      } catch {
+        showToast("Could not share automatically. Copy the address bar link instead.");
+      }
+    });
+  };
+
   const initServiceWorker = () => {
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => {
@@ -679,6 +705,7 @@
     initReveal();
     initProjectFilters();
     initCopyButtons();
+    initSharePortfolio();
     initTerminal();
     initServiceWorker();
     initGithub();
