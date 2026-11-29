@@ -653,9 +653,9 @@
     const caption = $("#scene-caption");
     const scenes = {
       sakura: {
-        caption: "Motion study · Supplied reference",
-        label: "MOTION / VISUAL STUDY",
-        title: "An animated reference for the portfolio"
+        caption: "Midnight Sakura · Workspace mode",
+        label: "ARCH LINUX / MIDNIGHT SAKURA",
+        title: "A cozy corner to build things"
       },
       terminal: {
         caption: "Quiet focus · Workbench mode",
@@ -701,7 +701,7 @@
   const initImageFallbacks = () => {
     $$("img").forEach(image => {
       const markUnavailable = () => {
-        const frame = image.closest(".desktop-image, .project-visual, .workbench-shot");
+        const frame = image.closest(".desktop-image, .project-visual, .workbench-shot, .behance-motion-card");
         if (frame) frame.classList.add("has-image-fallback");
         image.dataset.failed = "true";
       };
