@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-scene="sakura">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#100b19">
-  <title>SaOYaD | Developer Portfolio — Python, Linux & Creative Projects</title>
-  <meta name="description" content="SaOYaD is a student developer exploring Python, JavaScript, Arch Linux, Hyprland desktop customization, Discord systems, and anime-inspired visual design.">
+  <title>SaOYaD — Developer Portfolio | Code, Linux & Creative Experiments</title>
+  <meta name="description" content="SaOYaD is a student developer in Bangladesh building Python projects, exploring full-stack development, customizing Arch Linux and Hyprland, and collecting anime-inspired night aesthetics and automotive design.">
   <meta name="author" content="SaOYaD">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://saoyad-szn.github.io/">
@@ -51,7 +51,7 @@
     }
   }
   </script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media1.tenor.com https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media1.tenor.com https://raw.githubusercontent.com https://images.unsplash.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/avif" href="./logo.avif">
   <link rel="apple-touch-icon" href="./logo.avif">
@@ -80,10 +80,9 @@
         <div class="nav-links">
           <a href="#academy">Featured</a>
           <a href="#work">Projects</a>
-          <a href="#workbench">Workbench</a>
-          <a href="#education">Education</a>
-          <a href="#after-hours">Off hours</a>
-          <a href="#toolbox">Tools</a>
+          <a href="#workbench">Linux desk</a>
+          <a href="#after-hours">After dark</a>
+          <a href="#lab">Playground</a>
           <a href="#about">About</a>
         </div>
         <div class="nav-actions">
@@ -100,11 +99,11 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-sparkle">✳</span> PERSONAL WORKSPACE <span class="eyebrow-slash">/</span> <span id="edition-year">2026</span> EDITION</div>
-        <p class="hero-intro">STUDENT DEVELOPER <span class="wave" aria-hidden="true">✦</span> PYTHON · LINUX · WEB</p>
-        <h1 id="hero-title">SaOYaD.<br><em>Built with intention.</em></h1>
-        <p class="hero-lead">I build Python-powered systems, customize Arch Linux, and explore the craft of full-stack web development. My world sits somewhere between practical software, carefully tuned Hyprland desktops, anime-night colour palettes, and the engineering behind beautifully designed cars.</p>
+        <p class="hero-intro">STUDENT DEVELOPER <span class="wave" aria-hidden="true">✦</span> CODE · SYSTEMS · CREATIVE TECH</p>
+        <h1 id="hero-title">SaOYaD.<br><em>Where code meets curiosity.</em></h1>
+        <p class="hero-lead">I build Python-powered projects, shape my own Linux workspace, and explore how thoughtful software comes together. Somewhere between an expressive interface, an anime-lit city at midnight, and the engineering of a great car — that’s where my curiosity lives.</p>
         <div class="hero-tags" aria-label="Areas of interest">
-          <span>Python</span><span>discord.py</span><span>JavaScript</span><span>Arch Linux</span><span>Hyprland</span><span>Neovim</span>
+          <span>Python</span><span>JavaScript</span><span>Arch Linux</span><span>Hyprland</span><span>Neovim</span>
         </div>
         <div class="hero-environment" aria-label="Developer workspace snapshot">
           <span class="environment-kicker"><i aria-hidden="true"></i> MY WORKSPACE</span>
@@ -113,7 +112,7 @@
           <span><b>EDITOR</b> Neovim</span>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="#academy">Explore my work <span>↘</span></a>
+          <a class="button button-primary" href="#work">Explore selected work <span>↘</span></a>
           <a class="button button-quiet" href="https://github.com/SaOYaD-SZN" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
           <button class="button button-quiet share-portfolio" id="share-portfolio" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg>
@@ -134,17 +133,25 @@
         <div class="desktop-frame">
           <div class="frame-top">
             <span class="window-dots"><i></i><i></i><i></i></span>
-            <span>ARCH LINUX / WAYLAND WORKSPACE</span>
+            <span>SAOYAD / VISUAL UNIVERSE</span>
             <span class="frame-code">01 / 04</span>
           </div>
           <a class="desktop-image" href="#workbench" aria-label="Jump to the Linux workbench details">
-            <img src="./assets/saoyad-workspace.svg" alt="Original illustrated midnight workspace with cherry blossoms, a glowing monitor, city lights, tea and a sleeping cat" width="1200" height="850" fetchpriority="high" decoding="async">
+            <img src="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/aesthetic-wallpapers/anime_skyline.png" alt="Anime-inspired moonlit city skyline from my wallpaper collection" width="1920" height="1080" fetchpriority="high" decoding="async">
             <span class="desktop-image-shade"></span>
-            <span class="desktop-image-caption"><span>SaOYaD / MIDNIGHT SAKURA</span><strong>A cozy corner for curious minds <b>↓</b></strong></span>
+            <span class="desktop-image-caption"><span>AFTER DARK / CITY LIGHTS</span><strong>Somewhere between focus and wonder <b>↓</b></strong></span>
           </a>
           <div class="frame-bottom">
             <span><i class="mini-live"></i> SYSTEMS IN PROGRESS</span>
             <span>MADE TO TINKER</span>
+          </div>
+        </div>
+        <div class="scene-switcher" id="scene-switcher" aria-label="Choose the portfolio atmosphere">
+          <div class="scene-switcher-head"><span>01 / PICK YOUR ATMOSPHERE</span><span id="scene-caption">Soft focus · Sakura mode</span></div>
+          <div class="scene-controls" role="group" aria-label="Visual atmosphere">
+            <button class="scene-choice is-active" type="button" data-scene="sakura" aria-pressed="true"><i class="scene-dot scene-dot-sakura"></i><span>Sakura</span></button>
+            <button class="scene-choice" type="button" data-scene="terminal" aria-pressed="false"><i class="scene-dot scene-dot-terminal"></i><span>Deep focus</span></button>
+            <button class="scene-choice" type="button" data-scene="overdrive" aria-pressed="false"><i class="scene-dot scene-dot-overdrive"></i><span>Overdrive</span></button>
           </div>
         </div>
         <div class="art-note note-top"><span class="note-icon">⌘</span><span><b>Little by little</b><small>learning in public</small></span></div>
@@ -154,7 +161,7 @@
       </div>
 
       <div class="hero-bottom">
-        <span class="hero-motto">NOT HERE TO KNOW EVERYTHING. HERE TO KEEP LEARNING.</span>
+        <span class="hero-motto">BUILD WITH CURIOSITY · REFINE WITH INTENTION · REPEAT</span>
         <a href="#academy" class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></a>
       </div>
     </section>
@@ -268,7 +275,7 @@
         <div class="section-heading work-heading">
           <div>
             <p class="eyebrow"><span>02</span> THE PROJECT SHELF</p>
-            <h2 id="work-title">Things I’ve made<br><em>and things I’m shaping.</em></h2>
+            <h2 id="work-title">Projects from<br><em>my digital universe.</em></h2>
             <p class="section-lead">Software projects, desktop configurations, and experiments from my development workspace.</p>
           </div>
           <a class="text-link all-projects" href="https://github.com/SaOYaD-SZN?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span>↗</span></a>
@@ -445,7 +452,7 @@
         <div class="after-hours-panel">
           <div class="after-hours-copy">
             <p class="eyebrow"><span>05</span> OFF THE CLOCK / PERSONAL INTERESTS</p>
-            <h2 id="after-hours-title">Stories in the stars.<br><em>Design in every detail.</em></h2>
+            <h2 id="after-hours-title">A love for night skies.<br><em>And beautiful machines.</em></h2>
             <p>Anime is a big part of my visual taste: night-sky scenes, expressive colour, character art, and quiet city-at-night moments. I collect wallpapers and bring that atmosphere into my desktop themes. I’m equally drawn to cars for their proportions, engineering, and thoughtful design.</p>
             <div class="after-hours-tags" aria-label="Personal interests">
               <span>ANIME & STORYTELLING</span>
@@ -464,8 +471,8 @@
             <div class="night-drive-city" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="night-drive-road" aria-hidden="true"></div>
             <div class="night-drive-caption"><span>AFTER HOURS / NIGHT DRIVE</span><b>SaOYaD / NIGHT MODE</b></div>
-            <a class="night-drive-credit" href="https://tenor.com/view/bmw-m4-gts-gif-5742127705344159447" target="_blank" rel="noopener noreferrer">SOURCE / TENOR ↗</a>
-            <img class="night-drive-car night-drive-gif" src="https://media1.tenor.com/m/T7AiuZP3rtcAAAAd/bmw-m4-gts.gif" alt="BMW M4 GTS driving along a highway at night" width="498" height="209" loading="lazy" decoding="async">
+            <a class="night-drive-credit" href="https://unsplash.com/photos/a-sporty-car-is-racing-on-a-highway-at-night-ZG6CgTVo8Jk" target="_blank" rel="noopener noreferrer">PHOTO / UNSPLASH ↗</a>
+            <img class="night-drive-car night-drive-gif" src="https://images.unsplash.com/photo-1622572068980-c152421e9f22?auto=format&amp;fit=crop&amp;w=1900&amp;q=88" alt="A dark sporty car moving through a city at night beneath cool city lights" width="1900" height="1267" loading="lazy" decoding="async>
           </div>
         </div>
       </div>
@@ -548,28 +555,11 @@
       </div>
     </section>
 
-    <section class="section now-section" id="now" aria-labelledby="now-title">
-      <div class="shell now-layout">
-        <div class="now-intro">
-          <p class="eyebrow"><span>07</span> THE LEARNING LOG</p>
-          <h2 id="now-title">Still learning.<br><em>Always making.</em></h2>
-          <p class="section-lead">I’m building a strong foundation through real projects: writing code, understanding the systems it runs on, and learning to make the experience clear and reliable.</p>
-          <div class="now-note"><span>✿</span><p>Curiosity first. Good fundamentals. No pretending to know it all.</p></div>
-        </div>
-        <div class="learning-stack">
-          <article class="learning-card"><span class="learning-icon">⌘</span><div><span class="learning-label">BUILDING WITH</span><h3>Python & Discord systems</h3><p>Breaking big features into smaller pieces, keeping data safe, and making interfaces that are genuinely useful.</p></div><span class="learning-index">01</span></article>
-          <article class="learning-card"><span class="learning-icon pink">✧</span><div><span class="learning-label">EXPLORING</span><h3>JavaScript & the web</h3><p>Getting more comfortable with the browser, interactive interfaces, and how the pieces of a web app fit together.</p></div><span class="learning-index">02</span></article>
-          <article class="learning-card"><span class="learning-icon mint">⌁</span><div><span class="learning-label">CUSTOMIZING</span><h3>Arch Linux & Hyprland</h3><p>Learning how the desktop fits together: Wayland, window management, workspace rules, shell tools, and system configuration.</p></div><span class="learning-index">03</span></article>
-          <article class="learning-card"><span class="learning-icon pink">✿</span><div><span class="learning-label">COLLECTING & EXPLORING</span><h3>Anime-inspired visual design</h3><p>Curating wallpapers, studying colour and atmosphere, and bringing expressive night-scene aesthetics into my digital workspace.</p></div><span class="learning-index">04</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about" aria-labelledby="about-title">
+<section class="section about-section" id="about" aria-labelledby="about-title">
       <div class="shell about-layout">
         <div class="about-copy">
-          <p class="eyebrow"><span>08</span> A LITTLE ABOUT ME</p>
-          <h2 id="about-title">Not an expert.<br><em>Not standing still.</em></h2>
+          <p class="eyebrow"><span>07</span> A LITTLE ABOUT ME</p>
+          <h2 id="about-title">A student with<br><em>a lot to explore.</em></h2>
           <p class="about-lead">I’m SaOYaD, a student developer at Govt. Hazi Muhammad Mohsin College (GHMMC), after studying at Chattogram Collegiate School (CCS).</p>
           <p>I’m interested in software engineering, Linux systems, and the details that make a digital product feel clear and considered. I learn by building, testing, reading documentation, and improving the parts I don’t understand yet.</p>
           <p>My projects range from Python and Discord applications to Arch Linux dotfiles, editor configurations, and web experiments. Outside the code, anime art direction and automotive design keep shaping my visual taste.</p>
@@ -593,7 +583,7 @@
     <section class="section terminal-section" id="lab" aria-labelledby="terminal-title">
       <div class="shell terminal-layout">
         <div class="terminal-intro">
-          <p class="eyebrow"><span>09</span> A TINY INTERACTIVE CORNER</p>
+          <p class="eyebrow"><span>08</span> A TINY INTERACTIVE CORNER</p>
           <h2 id="terminal-title">A little tour,<br><em>terminal-style.</em></h2>
           <p class="section-lead">This mini CLI is just for exploring the portfolio. It never runs commands on your device.</p>
           <div class="command-chips">
@@ -624,7 +614,7 @@
     <section class="section pulse-section" id="pulse" aria-labelledby="pulse-title">
       <div class="shell">
         <div class="section-heading pulse-heading">
-          <div><p class="eyebrow"><span>10</span> THE GITHUB PULSE</p><h2 id="pulse-title">A peek inside<br><em>the workshop.</em></h2></div>
+          <div><p class="eyebrow"><span>09</span> THE GITHUB PULSE</p><h2 id="pulse-title">A peek inside<br><em>the workshop.</em></h2></div>
           <span class="api-status" id="api-status" role="status" aria-live="polite"><i></i> CONNECTING</span>
         </div>
         <div class="pulse-layout">
@@ -646,7 +636,7 @@
     <section class="section connect-section" id="connect" aria-labelledby="connect-title">
       <div class="shell connect-panel">
         <div class="connect-copy">
-          <p class="eyebrow"><span>11</span> FIND ME AROUND</p>
+          <p class="eyebrow"><span>10</span> FIND ME AROUND</p>
           <h2 id="connect-title">Good ideas grow<br><em>when shared.</em></h2>
           <p class="section-lead">Have a project to explore, an idea to discuss, or something useful to teach? Come say hello.</p>
           <span class="connect-signoff">Stay curious. Keep creating. <b>✿</b></span>
