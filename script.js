@@ -653,9 +653,9 @@
     const caption = $("#scene-caption");
     const scenes = {
       sakura: {
-        caption: "Soft focus · Sakura mode",
-        label: "SAKURA / QUIET SKIES",
-        title: "A little calm between big ideas"
+        caption: "Motion study · Supplied reference",
+        label: "MOTION / VISUAL STUDY",
+        title: "An animated reference for the portfolio"
       },
       terminal: {
         caption: "Quiet focus · Workbench mode",
@@ -688,7 +688,10 @@
         if (heroCopy) heroCopy.firstChild.textContent = content.title + " ";
         if (heroImage) {
           const imageSource = heroImage.dataset["image" + scene[0].toUpperCase() + scene.slice(1)];
-          if (imageSource) heroImage.src = imageSource;
+          if (imageSource) {
+            delete heroImage.dataset.usingFallback;
+            heroImage.src = imageSource;
+          }
           if (button.dataset.alt) heroImage.alt = button.dataset.alt;
         }
       });
@@ -702,8 +705,23 @@
         if (frame) frame.classList.add("has-image-fallback");
         image.dataset.failed = "true";
       };
-      image.addEventListener("error", markUnavailable, { once: true });
-      if (image.complete && image.naturalWidth === 0) markUnavailable();
+      image.addEventListener("error", () => {
+        if (image.id === "hero-scene-image" && image.dataset.fallback && !image.dataset.usingFallback) {
+          image.dataset.usingFallback = "true";
+          image.src = image.dataset.fallback;
+          image.alt = "Local illustrated fallback for the animated portfolio visual";
+          return;
+        }
+        markUnavailable();
+      });
+      if (image.complete && image.naturalWidth === 0) {
+        if (image.id === "hero-scene-image" && image.dataset.fallback && !image.dataset.usingFallback) {
+          image.dataset.usingFallback = "true";
+          image.src = image.dataset.fallback;
+        } else {
+          markUnavailable();
+        }
+      }
     });
   };
 
