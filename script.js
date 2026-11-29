@@ -132,7 +132,7 @@
   };
 
   const initReveal = () => {
-    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.workbench-layout,.after-hours-panel,.learning-card,.about-card,.terminal-window,.activity-card,.connect-panel,.scene-switcher");
+    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.workbench-layout,.after-hours-panel,.learning-card,.about-card,.terminal-window,.activity-card,.connect-panel,.scene-switcher,.appearance-lab,.build-board");
     if (!("IntersectionObserver" in window) || reducedMotion()) return;
     targets.forEach(node => node.classList.add("reveal"));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -176,10 +176,6 @@
     input?.addEventListener("input", filter);
     document.addEventListener("keydown", event => {
       if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
-        event.preventDefault();
-        input?.focus();
-      }
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         input?.focus();
       }
@@ -691,6 +687,342 @@
     window.setInterval(update, 30000);
   };
 
+
+  const initCommandPalette = () => {
+    const dialog = $("#command-palette");
+    const openButton = $("#command-open");
+    const closeButton = $("#command-close");
+    const search = $("#command-search");
+    const items = $("#command-results [data-command-item]");
+    const empty = $("#command-empty");
+    if (!dialog || !search) return;
+
+    const open = () => {
+      if (typeof dialog.showModal === "function") {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+      search.value = "";
+      filterItems();
+      window.requestAnimationFrame(() => search.focus());
+    };
+    const close = () => {
+      if (typeof dialog.close === "function" && dialog.open) dialog.close();
+      else dialog.removeAttribute("open");
+      openButton?.focus();
+    };
+    const filterItems = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let shown = 0;
+      items.forEach(item => {
+        const matches = item.textContent.toLocaleLowerCase().includes(query);
+        item.hidden = !matches;
+        if (matches) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+
+    openButton?.addEventListener("click", open);
+    closeButton?.addEventListener("click", close);
+    search.addEventListener("input", filterItems);
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) close();
+      const item = event.target.closest("[data-command-item]");
+      if (!item || item.hidden) return;
+
+      const target = item.dataset.commandTarget;
+      const action = item.dataset.commandAction;
+      if (target) {
+        const destination = document.querySelector(target);
+        close();
+        destination?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+        return;
+      }
+      if (action === "theme") {
+        setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+        close();
+        showToast("Colour theme switched ✧");
+      } else if (action === "motion") {
+        const motionButton = $('#scene-switcher [data-scene="motion"]');
+        close();
+        motionButton?.click();
+        $("#top")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.open) close();
+        else open();
+      }
+      if (event.key === "Escape" && dialog.open) close();
+    });
+  };
+
+  const initAppearanceStudio = () => {
+    const panel = $("#appearance-lab");
+    if (!panel) return;
+    const opacity = $("#studio-opacity");
+    const blur = $("#studio-blur");
+    const glow = $("#studio-glow");
+    const opacityValue = $("#studio-opacity-value");
+    const blurValue = $("#studio-blur-value");
+    const status = $("#studio-status");
+    const presetButtons = $("#appearance-lab [data-studio-preset]");
+    const storageKey = "saoyad-studio-appearance-v1";
+    const defaults = { opacity: 84, blur: 18, glow: true, preset: "motion" };
+    const validPreset = value => ["motion", "linux", "wallpaper"].includes(value);
+    const readSaved = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        return {
+          opacity: Number.isFinite(Number(saved?.opacity)) ? Math.min(96, Math.max(45, Number(saved.opacity))) : defaults.opacity,
+          blur: Number.isFinite(Number(saved?.blur)) ? Math.min(32, Math.max(0, Number(saved.blur))) : defaults.blur,
+          glow: typeof saved?.glow === "boolean" ? saved.glow : defaults.glow,
+          preset: validPreset(saved?.preset) ? saved.preset : defaults.preset
+        };
+      } catch {
+        return { ...defaults };
+      }
+    };
+    let settings = readSaved();
+    const apply = (save = true) => {
+      if (opacity) opacity.value = String(settings.opacity);
+      if (blur) blur.value = String(settings.blur);
+      if (glow) glow.checked = settings.glow;
+      if (opacityValue) opacityValue.textContent = settings.opacity + "%";
+      if (blurValue) blurValue.textContent = settings.blur + " px";
+
+      const root = document.documentElement;
+      root.style.setProperty("--studio-glass-alpha", String(settings.opacity / 100));
+      root.style.setProperty("--studio-blur", settings.blur + "px");
+      root.style.setProperty("--studio-glow-strength", settings.glow ? "1" : "0");
+      root.dataset.scene = settings.preset;
+
+      presetButtons.forEach(button => {
+        const active = button.dataset.studioPreset === settings.preset;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const imageButton = document.querySelector('#scene-switcher [data-scene="' + settings.preset + '"]');
+      imageButton?.click();
+
+      if (save) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(settings));
+          if (status) status.textContent = "Saved in this browser.";
+        } catch {
+          if (status) status.textContent = "Preview active. Browser storage is unavailable.";
+        }
+      } else if (status) {
+        status.textContent = "Default appearance restored.";
+      }
+    };
+
+    opacity?.addEventListener("input", () => {
+      settings.opacity = Number(opacity.value);
+      apply();
+    });
+    blur?.addEventListener("input", () => {
+      settings.blur = Number(blur.value);
+      apply();
+    });
+    glow?.addEventListener("change", () => {
+      settings.glow = glow.checked;
+      apply();
+    });
+    presetButtons.forEach(button => button.addEventListener("click", () => {
+      if (!validPreset(button.dataset.studioPreset)) return;
+      settings.preset = button.dataset.studioPreset;
+      apply();
+    }));
+    $("#studio-reset")?.addEventListener("click", () => {
+      settings = { ...defaults };
+      apply(false);
+      try { localStorage.removeItem(storageKey); } catch {}
+    });
+
+    // Apply the saved controls without rewriting storage on page load.
+    apply(false);
+  };
+
+  const initBuildBoard = () => {
+    const form = $("#build-task-form");
+    const input = $("#build-task-input");
+    const category = $("#build-task-category");
+    const list = $("#build-task-list");
+    const progressText = $("#build-progress-text");
+    const progress = $("#build-progress");
+    const progressFill = $("#build-progress-fill");
+    const status = $("#build-board-status");
+    const storageKey = "saoyad-build-board-v1";
+    if (!form || !input || !list) return;
+
+    const categories = ["Code", "Linux", "Study", "Design"];
+    const loadTasks = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!Array.isArray(saved)) return [];
+        return saved.slice(0, 30).filter(task =>
+          task && typeof task.title === "string" &&
+          task.title.trim().length > 0 &&
+          typeof task.done === "boolean" &&
+          categories.includes(task.category)
+        ).map(task => ({
+          id: String(task.id || (Date.now() + Math.random())),
+          title: task.title.trim().slice(0, 110),
+          category: task.category,
+          done: task.done
+        }));
+      } catch {
+        return [];
+      }
+    };
+    let tasks = loadTasks();
+    const save = () => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(tasks));
+        if (status) status.textContent = "Saved only in this browser. No account or server storage.";
+      } catch {
+        if (status) status.textContent = "Storage is unavailable. This list may not survive a refresh.";
+      }
+    };
+    const updateProgress = () => {
+      const done = tasks.filter(task => task.done).length;
+      const total = tasks.length;
+      if (progressText) progressText.textContent = done + " / " + total;
+      if (progress) {
+        const percent = total ? Math.round(done / total * 100) : 0;
+        progress.setAttribute("aria-valuenow", String(percent));
+      }
+      if (progressFill) progressFill.style.width = (total ? done / total * 100 : 0) + "%";
+    };
+    const render = () => {
+      list.replaceChildren();
+      if (!tasks.length) {
+        const emptyState = document.createElement("li");
+        emptyState.className = "build-empty";
+        emptyState.textContent = "Your next little win goes here. ✿";
+        list.appendChild(emptyState);
+      } else {
+        tasks.forEach(task => {
+          const row = document.createElement("li");
+          row.className = "build-task" + (task.done ? " is-done" : "");
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = task.done;
+          checkbox.dataset.taskToggle = task.id;
+          checkbox.setAttribute("aria-label", "Mark " + task.title + " as " + (task.done ? "not done" : "done"));
+
+          const title = document.createElement("span");
+          title.className = "build-task-title";
+          title.textContent = task.title;
+
+          const badge = document.createElement("span");
+          badge.className = "build-task-category";
+          badge.textContent = task.category;
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "build-task-remove";
+          remove.dataset.taskRemove = task.id;
+          remove.setAttribute("aria-label", "Remove " + task.title);
+          remove.textContent = "×";
+
+          row.append(checkbox, title, badge, remove);
+          list.appendChild(row);
+        });
+      }
+      updateProgress();
+    };
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const title = input.value.trim();
+      if (!title) {
+        input.focus();
+        return;
+      }
+      if (tasks.length >= 30) {
+        if (status) status.textContent = "This little board is full. Finish or remove a task first.";
+        return;
+      }
+      const chosenCategory = categories.includes(category?.value) ? category.value : "Code";
+      tasks.unshift({
+        id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+        title: title.slice(0, 110),
+        category: chosenCategory,
+        done: false
+      });
+      input.value = "";
+      save();
+      render();
+      input.focus();
+    });
+
+    list.addEventListener("change", event => {
+      const checkbox = event.target.closest("[data-task-toggle]");
+      if (!checkbox) return;
+      const task = tasks.find(item => item.id === checkbox.dataset.taskToggle);
+      if (!task) return;
+      task.done = checkbox.checked;
+      save();
+      render();
+    });
+    list.addEventListener("click", event => {
+      const button = event.target.closest("[data-task-remove]");
+      if (!button) return;
+      tasks = tasks.filter(task => task.id !== button.dataset.taskRemove);
+      save();
+      render();
+    });
+    $("#build-clear")?.addEventListener("click", () => {
+      tasks = tasks.filter(task => !task.done);
+      save();
+      render();
+    });
+    $("#build-copy")?.addEventListener("click", async () => {
+      if (!tasks.length) {
+        if (status) status.textContent = "Add a task before exporting your list.";
+        return;
+      }
+      const markdown = tasks.map(task => (task.done ? "- [x] " : "- [ ] ") + task.title + " (" + task.category + ")").join("\n");
+      try {
+        await copyText(markdown);
+        showToast("Build list copied as Markdown ✿");
+      } catch {
+        if (status) status.textContent = "Clipboard unavailable in this browser.";
+      }
+    });
+
+    render();
+  };
+
+  const initPointerGlow = () => {
+    const screen = $(".desktop-shell-screen");
+    if (!screen || reducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
+    let queued = false;
+    let point = null;
+    screen.addEventListener("pointermove", event => {
+      point = event;
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(() => {
+        if (!point) return;
+        const rect = screen.getBoundingClientRect();
+        screen.style.setProperty("--pointer-x", (point.clientX - rect.left) + "px");
+        screen.style.setProperty("--pointer-y", (point.clientY - rect.top) + "px");
+        queued = false;
+      });
+    }, { passive: true });
+    screen.addEventListener("pointerleave", () => {
+      screen.style.removeProperty("--pointer-x");
+      screen.style.removeProperty("--pointer-y");
+    }, { passive: true });
+  };
+
   const initImageFallbacks = () => {
     $$("img").forEach(image => {
       const markUnavailable = () => {
@@ -760,6 +1092,10 @@
     initTheme();
     initSceneSwitcher();
     initLocalClock();
+    initCommandPalette();
+    initAppearanceStudio();
+    initBuildBoard();
+    initPointerGlow();
     initToolbox();
     initImageFallbacks();
     initNavigation();
