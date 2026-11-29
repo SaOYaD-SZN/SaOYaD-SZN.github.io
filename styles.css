@@ -1191,3 +1191,264 @@ body { font-size: 16px; line-height: 1.78; }
   .anime-interest-card { max-width: 100%; grid-template-columns: 76px minmax(0,1fr); }
   .anime-interest-card img { width: 76px; height: 65px; }
 }
+
+
+/* Midnight engineering layer — more personality, same original direction */
+.hero-environment {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+.hero-environment > span:not(.environment-kicker) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--muted);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .04em;
+}
+.environment-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 5px;
+  color: var(--violet);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.environment-kicker i,
+.system-console-ready i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 11px rgba(184,226,214,.7);
+}
+.hero-environment b {
+  color: var(--dim);
+  font-weight: 500;
+}
+.desktop-frame {
+  transform: perspective(1300px) rotateY(-2deg) rotateX(1deg) rotateZ(1deg);
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease;
+}
+.desktop-frame:hover {
+  transform: perspective(1300px) rotateY(0) rotateX(0) rotateZ(0) translateY(-4px);
+  box-shadow: 0 35px 95px rgba(0,0,0,.34), 0 0 55px rgba(169,138,221,.12);
+}
+.orbit-one { animation: orbit-breathe 13s ease-in-out infinite alternate; }
+.orbit-two { animation: orbit-breathe 17s ease-in-out infinite alternate-reverse; }
+.art-note { animation: sakura-float 7s ease-in-out infinite; }
+.note-bottom { animation-delay: -3.5s; }
+@keyframes orbit-breathe {
+  from { opacity: .38; transform: scale(.97) rotate(-3deg); }
+  to { opacity: .9; transform: scale(1.035) rotate(3deg); }
+}
+@keyframes sakura-float {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+/* Fastfetch-style readout for the real laptop + Hyprland stack */
+.system-console {
+  position: relative;
+  margin-top: 17px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(201,170,255,.12), transparent 43%),
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--bg-soft) 92%, transparent));
+  box-shadow: var(--glow-soft);
+}
+.system-console::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 13%;
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+  opacity: .75;
+}
+.system-console-top,
+.system-console-id,
+.system-console-stack {
+  display: flex;
+  align-items: center;
+}
+.system-console-top {
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.system-console-id { min-width: 0; gap: 12px; }
+.system-console-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid rgba(201,170,255,.3);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(201,170,255,.2), rgba(240,191,217,.09));
+  color: var(--violet);
+  font: 600 24px "DM Mono", monospace;
+  box-shadow: 0 0 28px rgba(201,170,255,.1);
+}
+.system-console-id > span:last-child { display: grid; gap: 3px; }
+.system-console-id small {
+  color: var(--dim);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.system-console-id strong {
+  color: var(--text);
+  font: 600 16px "Space Grotesk", sans-serif;
+  letter-spacing: -.035em;
+}
+.system-console-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid rgba(184,226,214,.2);
+  border-radius: 999px;
+  color: var(--mint);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+.system-console-ready i { width: 5px; height: 5px; }
+.system-console-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 8px;
+  padding: 15px 0;
+}
+.system-console-item {
+  min-width: 0;
+  min-height: 94px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface-2) 65%, transparent);
+}
+.system-console-item > span {
+  color: var(--dim);
+  font: 7px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.system-console-item strong {
+  color: var(--text);
+  font: 600 11px/1.35 "Space Grotesk", sans-serif;
+  overflow-wrap: anywhere;
+}
+.system-console-item small {
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.4;
+}
+.system-console-stack {
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.system-console-stack > span {
+  margin-right: 3px;
+  color: var(--dim);
+  font: 7px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.system-console-stack b {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  font: 8px "DM Mono", monospace;
+  font-weight: 400;
+}
+
+/* Give the anime reference and night-drive scene more room to breathe */
+.anime-interest-card {
+  grid-template-columns: 118px minmax(0,1fr);
+  max-width: 500px;
+  gap: 14px;
+  padding: 9px;
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.11);
+}
+.anime-interest-card img {
+  width: 118px;
+  height: 86px;
+  border-radius: 12px;
+}
+.anime-interest-card b { font-size: 12px; }
+.night-drive-visual {
+  min-height: 370px;
+  border-color: rgba(206,185,239,.3);
+  box-shadow: inset 0 0 70px rgba(10,7,22,.2), 0 22px 65px rgba(0,0,0,.22);
+}
+.night-drive-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8,6,17,.32), transparent 37%, rgba(8,6,17,.35)),
+    linear-gradient(90deg, rgba(8,6,17,.13), transparent 30%, transparent 76%, rgba(8,6,17,.18));
+}
+.night-drive-gif {
+  z-index: 2;
+  object-fit: cover;
+  object-position: center 51%;
+  filter: saturate(1.08) contrast(1.08);
+}
+.night-drive-caption { z-index: 4; }
+.night-drive-credit { z-index: 5; }
+.night-drive-visual:focus-within { outline: 2px solid var(--violet); outline-offset: 4px; }
+
+/* Smaller screens keep the console readable instead of squeezing it */
+@media (max-width: 900px) {
+  .system-console-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .night-drive-visual { min-height: 320px; }
+}
+@media (max-width: 640px) {
+  .system-console { padding: 15px; border-radius: 18px; }
+  .system-console-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+  .system-console-item { min-height: 84px; padding: 10px; }
+  .system-console-ready { font-size: 7px; padding: 6px 8px; }
+  .anime-interest-card { grid-template-columns: 96px minmax(0,1fr); gap: 10px; }
+  .anime-interest-card img { width: 96px; height: 76px; }
+}
+@media (max-width: 540px) {
+  .system-console-top { align-items: flex-start; flex-direction: column; }
+  .system-console-ready { margin-left: 54px; }
+  .system-console-stack > span { width: 100%; }
+  .night-drive-visual { min-height: 260px; }
+  .night-drive-gif { object-position: center 54%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-frame,
+  .art-note,
+  .orbit-one,
+  .orbit-two {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}
