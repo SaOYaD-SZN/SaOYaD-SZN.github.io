@@ -6,19 +6,19 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#100b19">
   <title>Saoyad | Official Developer Portfolio — Python, Linux & Open-Source Projects</title>
-  <meta name="description" content="Official portfolio of Saoyad — a student developer exploring Python, JavaScript, Linux, open-source software, and creative digital projects.">
+  <meta name="description" content="Saoyad’s official portfolio: student developer, Linux enthusiast, and builder of software projects and community tools. Explore projects, useful utilities, and personal interests.">
   <meta name="author" content="Saoyad">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://saoyad-szn.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saoyad-szn.github.io/">
   <meta property="og:title" content="Saoyad | Official Developer Portfolio — Python, Linux & Open-Source Projects">
-  <meta property="og:description" content="Official portfolio of Saoyad — exploring Python, JavaScript, Linux, open-source software, and creative digital projects.">
+  <meta property="og:description" content="Saoyad’s official portfolio: software projects, Linux, community tools, useful utilities, anime, and automotive design.">
   <meta property="og:image" content="https://saoyad-szn.github.io/logo.avif">
   <meta property="og:site_name" content="Saoyad">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Saoyad | Official Developer Portfolio — Python, Linux & Open-Source Projects">
-  <meta name="twitter:description" content="Official portfolio of Saoyad — exploring Python, JavaScript, Linux, open-source software, and creative digital projects.">
+  <meta name="twitter:description" content="Saoyad’s official portfolio: software projects, Linux, community tools, useful utilities, anime, and automotive design.">
   <meta name="twitter:image" content="https://saoyad-szn.github.io/logo.avif">
   <script type="application/ld+json">
   {
@@ -75,10 +75,11 @@
       </button>
       <div class="nav-panel" id="nav-panel">
         <div class="nav-links">
-          <a href="#toolbox">Toolbox</a>
-          <a href="#academy">The big build</a>
+          <a href="#academy">Featured</a>
           <a href="#work">Projects</a>
           <a href="#workbench">Workbench</a>
+          <a href="#after-hours">Off hours</a>
+          <a href="#toolbox">Tools</a>
           <a href="#about">About</a>
         </div>
         <div class="nav-actions">
@@ -95,9 +96,9 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-sparkle">✳</span> PERSONAL WORKSPACE <span class="eyebrow-slash">/</span> <span id="edition-year">2026</span> EDITION</div>
-        <p class="hero-intro">HEY, I'M <strong>Saoyad</strong> <span class="wave" aria-hidden="true">✦</span></p>
-        <h1 id="hero-title">Curious by nature.<br><em>Built with intention.</em></h1>
-        <p class="hero-lead">I’m a computer-engineering learner who figures things out by making them. I build Discord systems, explore Linux, and turn “what if?” into something I can actually use.</p>
+        <p class="hero-intro">STUDENT DEVELOPER <span class="wave" aria-hidden="true">✦</span> LEARNING IN PUBLIC</p>
+        <h1 id="hero-title">Saoyad.<br><em>Built with intention.</em></h1>
+        <p class="hero-lead">I’m a student developer exploring software, Linux, and the ways thoughtful tools bring people together. I learn by building, testing, and improving real projects—one careful iteration at a time.</p>
         <div class="hero-tags" aria-label="Areas of interest">
           <span>Python</span><span>Discord systems</span><span>Arch Linux</span><span>JavaScript</span>
         </div>
@@ -144,82 +145,7 @@
       </div>
     </section>
 
-    <section class="section toolbox-section" id="toolbox" aria-labelledby="toolbox-title">
-      <div class="shell">
-        <div class="section-heading toolbox-heading">
-          <div>
-            <p class="eyebrow"><span>01</span> THE USEFUL CORNER</p>
-            <h2 id="toolbox-title">A few tools.<br><em>Actually useful.</em></h2>
-            <p class="section-lead">Small utilities for everyday coding and focused work. No sign-in, no uploads — everything below runs in your browser.</p>
-          </div>
-          <span class="toolbox-stamp">MADE TO<br>BE USED <b>✿</b></span>
-        </div>
-        <div class="utility-grid">
-          <article class="utility-card">
-            <div class="utility-topline"><span class="utility-icon">{ }</span><span>01 / JSON WORKBENCH</span><span class="utility-local">LOCAL</span></div>
-            <h3>Format. Validate. Minify.</h3>
-            <p>Make JSON readable, compress it, or catch syntax errors.</p>
-            <label class="field-label" for="json-input">YOUR JSON</label>
-            <textarea id="json-input" class="utility-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"project":"STEAMer ACADEMY","status":"building"}'></textarea>
-            <div class="utility-actions">
-              <button type="button" class="utility-button utility-button-primary" id="json-format">Format</button>
-              <button type="button" class="utility-button" id="json-minify">Minify</button>
-              <button type="button" class="utility-button" id="json-clear">Clear</button>
-            </div>
-            <div class="utility-result-head"><span>OUTPUT</span><span id="json-status" class="utility-status" role="status" aria-live="polite">Waiting for JSON</span></div>
-            <pre class="utility-output" id="json-output">Your result will appear here.</pre>
-            <button type="button" class="utility-copy" id="json-copy">Copy output ↗</button>
-          </article>
-          <article class="utility-card">
-            <div class="utility-topline"><span class="utility-icon">Aa</span><span>02 / TEXT STUDIO</span><span class="utility-local">LOCAL</span></div>
-            <h3>Clean up messy text.</h3>
-            <p>Count words and characters, change case, and tidy spacing or blank lines.</p>
-            <label class="field-label" for="text-input">YOUR TEXT</label>
-            <textarea id="text-input" class="utility-textarea text-input" spellcheck="true" placeholder="Paste notes, a paragraph, or a draft..."></textarea>
-            <div class="text-metrics" aria-live="polite"><span><b id="text-words">0</b> words</span><span><b id="text-chars">0</b> characters</span><span><b id="text-lines">0</b> lines</span></div>
-            <div class="utility-actions utility-actions-wrap">
-              <button type="button" class="utility-button" data-text-action="uppercase">UPPERCASE</button>
-              <button type="button" class="utility-button" data-text-action="lowercase">lowercase</button>
-              <button type="button" class="utility-button" data-text-action="title">Title Case</button>
-              <button type="button" class="utility-button utility-button-primary" data-text-action="clean">Clean spacing</button>
-              <button type="button" class="utility-button" data-text-action="copy">Copy text</button>
-            </div>
-            <p class="utility-hint" id="text-status" role="status" aria-live="polite">Your text stays in this tab.</p>
-          </article>
-          <article class="utility-card">
-            <div class="utility-topline"><span class="utility-icon">◷</span><span>03 / FOCUS TIMER</span><span class="utility-local">NO ACCOUNT</span></div>
-            <h3>Give one thing your attention.</h3>
-            <p>A simple timer for study sessions, coding, or a proper break.</p>
-            <div class="timer-face">
-              <span class="timer-label" id="timer-label">FOCUS SESSION</span>
-              <strong id="timer-display" role="timer" aria-live="off" aria-label="25 minutes remaining">25:00</strong>
-              <span class="timer-subtitle" id="timer-subtitle">One task. One window. You’ve got this.</span>
-            </div>
-            <div class="timer-presets" aria-label="Timer presets">
-              <button type="button" class="timer-preset active" data-timer-minutes="25" data-timer-label="FOCUS SESSION" aria-pressed="true">25 min focus</button>
-              <button type="button" class="timer-preset" data-timer-minutes="50" data-timer-label="DEEP FOCUS" aria-pressed="false">50 min deep work</button>
-              <button type="button" class="timer-preset" data-timer-minutes="5" data-timer-label="SHORT BREAK" aria-pressed="false">5 min break</button>
-            </div>
-            <div class="timer-actions"><button type="button" class="utility-button utility-button-primary" id="timer-start">Start</button><button type="button" class="utility-button" id="timer-reset">Reset</button></div>
-            <p class="utility-hint" id="timer-status" role="status" aria-live="polite">Ready when you are.</p>
-          </article>
-          <article class="utility-card">
-            <div class="utility-topline"><span class="utility-icon">◐</span><span>04 / CONTRAST CHECKER</span><span class="utility-local">WCAG</span></div>
-            <h3>Make colours readable.</h3>
-            <p>Check text/background pairs against WCAG contrast guidance.</p>
-            <div class="contrast-pickers">
-              <label class="color-control"><span>TEXT COLOUR</span><input id="contrast-fg" type="color" value="#f8f2ff"><code id="contrast-fg-value">#F8F2FF</code></label>
-              <label class="color-control"><span>BACKGROUND</span><input id="contrast-bg" type="color" value="#100b19"><code id="contrast-bg-value">#100B19</code></label>
-            </div>
-            <div class="contrast-preview" id="contrast-preview"><span>LIVE PREVIEW</span><strong>Readable is beautiful.</strong><small>Check your colour pair before you ship it.</small></div>
-            <div class="contrast-result"><strong id="contrast-ratio">— : 1</strong><span id="contrast-grade">Calculating contrast</span></div>
-            <div class="contrast-badges"><span id="contrast-aa">AA normal · —</span><span id="contrast-large">AA large · —</span><span id="contrast-aaa">AAA · —</span></div>
-            <p class="utility-hint">WCAG contrast: 4.5:1 normal text, 3:1 large text, 7:1 enhanced.</p>
-          </article>
-        </div>
-        <p class="toolbox-footnote"><span>✿</span> Private by design: your input is processed locally and is not uploaded. Refreshing clears the fields.</p>
-      </div>
-    </section>
+
 
     <div class="ticker" aria-label="Areas of exploration">
       <div class="ticker-track">
@@ -437,10 +363,114 @@
       </div>
     </section>
 
+
+    <section class="section after-hours-section" id="after-hours" aria-labelledby="after-hours-title">
+      <div class="shell">
+        <div class="after-hours-panel">
+          <div class="after-hours-copy">
+            <p class="eyebrow"><span>04</span> OFF THE CLOCK / PERSONAL INTERESTS</p>
+            <h2 id="after-hours-title">Stories in the stars.<br><em>Design in every detail.</em></h2>
+            <p>Anime draws me in with atmosphere, visual storytelling, and unforgettable worlds. Cars catch my attention for their proportions, engineering, and tiny design details. Different interests, same curiosity.</p>
+            <div class="after-hours-tags" aria-label="Personal interests">
+              <span>ANIME & STORYTELLING</span>
+              <span>AUTOMOTIVE DESIGN</span>
+              <span>MIDNIGHT AESTHETIC</span>
+            </div>
+            <a class="text-link" href="#work">Back to the things I’m building <span>↓</span></a>
+          </div>
+          <div class="night-drive-visual" aria-label="A stylized performance coupe beneath a moonlit city skyline">
+            <div class="night-drive-stars" aria-hidden="true"></div>
+            <div class="night-drive-moon" aria-hidden="true"></div>
+            <div class="night-drive-city" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="night-drive-road" aria-hidden="true"></div>
+            <div class="night-drive-caption" aria-hidden="true"><span>AFTER HOURS</span><b>SAOYAD / NIGHT MODE</b></div>
+            <img class="night-drive-car" src="./assets/animations/bmw-m4.svg" alt="Stylized performance coupe illustration with neon underglow" width="400" height="150" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section toolbox-section" id="toolbox" aria-labelledby="toolbox-title">
+      <div class="shell">
+        <div class="section-heading toolbox-heading">
+          <div>
+            <p class="eyebrow"><span>05</span> THE USEFUL CORNER</p>
+            <h2 id="toolbox-title">A few tools.<br><em>Actually useful.</em></h2>
+            <p class="section-lead">Small utilities for everyday coding and focused work. No sign-in, no uploads — everything below runs in your browser.</p>
+          </div>
+          <span class="toolbox-stamp">MADE TO<br>BE USED <b>✿</b></span>
+        </div>
+        <div class="utility-grid">
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">{ }</span><span>01 / JSON WORKBENCH</span><span class="utility-local">LOCAL</span></div>
+            <h3>Format. Validate. Minify.</h3>
+            <p>Make JSON readable, compress it, or catch syntax errors.</p>
+            <label class="field-label" for="json-input">YOUR JSON</label>
+            <textarea id="json-input" class="utility-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"project":"STEAMer ACADEMY","status":"building"}'></textarea>
+            <div class="utility-actions">
+              <button type="button" class="utility-button utility-button-primary" id="json-format">Format</button>
+              <button type="button" class="utility-button" id="json-minify">Minify</button>
+              <button type="button" class="utility-button" id="json-clear">Clear</button>
+            </div>
+            <div class="utility-result-head"><span>OUTPUT</span><span id="json-status" class="utility-status" role="status" aria-live="polite">Waiting for JSON</span></div>
+            <pre class="utility-output" id="json-output">Your result will appear here.</pre>
+            <button type="button" class="utility-copy" id="json-copy">Copy output ↗</button>
+          </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">Aa</span><span>02 / TEXT STUDIO</span><span class="utility-local">LOCAL</span></div>
+            <h3>Clean up messy text.</h3>
+            <p>Count words and characters, change case, and tidy spacing or blank lines.</p>
+            <label class="field-label" for="text-input">YOUR TEXT</label>
+            <textarea id="text-input" class="utility-textarea text-input" spellcheck="true" placeholder="Paste notes, a paragraph, or a draft..."></textarea>
+            <div class="text-metrics" aria-live="polite"><span><b id="text-words">0</b> words</span><span><b id="text-chars">0</b> characters</span><span><b id="text-lines">0</b> lines</span></div>
+            <div class="utility-actions utility-actions-wrap">
+              <button type="button" class="utility-button" data-text-action="uppercase">UPPERCASE</button>
+              <button type="button" class="utility-button" data-text-action="lowercase">lowercase</button>
+              <button type="button" class="utility-button" data-text-action="title">Title Case</button>
+              <button type="button" class="utility-button utility-button-primary" data-text-action="clean">Clean spacing</button>
+              <button type="button" class="utility-button" data-text-action="copy">Copy text</button>
+            </div>
+            <p class="utility-hint" id="text-status" role="status" aria-live="polite">Your text stays in this tab.</p>
+          </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">◷</span><span>03 / FOCUS TIMER</span><span class="utility-local">NO ACCOUNT</span></div>
+            <h3>Give one thing your attention.</h3>
+            <p>A simple timer for study sessions, coding, or a proper break.</p>
+            <div class="timer-face">
+              <span class="timer-label" id="timer-label">FOCUS SESSION</span>
+              <strong id="timer-display" role="timer" aria-live="off" aria-label="25 minutes remaining">25:00</strong>
+              <span class="timer-subtitle" id="timer-subtitle">One task. One window. You’ve got this.</span>
+            </div>
+            <div class="timer-presets" aria-label="Timer presets">
+              <button type="button" class="timer-preset active" data-timer-minutes="25" data-timer-label="FOCUS SESSION" aria-pressed="true">25 min focus</button>
+              <button type="button" class="timer-preset" data-timer-minutes="50" data-timer-label="DEEP FOCUS" aria-pressed="false">50 min deep work</button>
+              <button type="button" class="timer-preset" data-timer-minutes="5" data-timer-label="SHORT BREAK" aria-pressed="false">5 min break</button>
+            </div>
+            <div class="timer-actions"><button type="button" class="utility-button utility-button-primary" id="timer-start">Start</button><button type="button" class="utility-button" id="timer-reset">Reset</button></div>
+            <p class="utility-hint" id="timer-status" role="status" aria-live="polite">Ready when you are.</p>
+          </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">◐</span><span>04 / CONTRAST CHECKER</span><span class="utility-local">WCAG</span></div>
+            <h3>Make colours readable.</h3>
+            <p>Check text/background pairs against WCAG contrast guidance.</p>
+            <div class="contrast-pickers">
+              <label class="color-control"><span>TEXT COLOUR</span><input id="contrast-fg" type="color" value="#f8f2ff"><code id="contrast-fg-value">#F8F2FF</code></label>
+              <label class="color-control"><span>BACKGROUND</span><input id="contrast-bg" type="color" value="#100b19"><code id="contrast-bg-value">#100B19</code></label>
+            </div>
+            <div class="contrast-preview" id="contrast-preview"><span>LIVE PREVIEW</span><strong>Readable is beautiful.</strong><small>Check your colour pair before you ship it.</small></div>
+            <div class="contrast-result"><strong id="contrast-ratio">— : 1</strong><span id="contrast-grade">Calculating contrast</span></div>
+            <div class="contrast-badges"><span id="contrast-aa">AA normal · —</span><span id="contrast-large">AA large · —</span><span id="contrast-aaa">AAA · —</span></div>
+            <p class="utility-hint">WCAG contrast: 4.5:1 normal text, 3:1 large text, 7:1 enhanced.</p>
+          </article>
+        </div>
+        <p class="toolbox-footnote"><span>✿</span> Private by design: your input is processed locally and is not uploaded. Refreshing clears the fields.</p>
+      </div>
+    </section>
+
     <section class="section now-section" id="now" aria-labelledby="now-title">
       <div class="shell now-layout">
         <div class="now-intro">
-          <p class="eyebrow"><span>04</span> THE LEARNING LOG</p>
+          <p class="eyebrow"><span>06</span> THE LEARNING LOG</p>
           <h2 id="now-title">Still learning.<br><em>Always making.</em></h2>
           <p class="section-lead">I’m early in the journey, and that’s the fun part. There’s a lot to understand, and every project gives me another reason to go deeper.</p>
           <div class="now-note"><span>✿</span><p>Curiosity first. Good fundamentals. No pretending to know it all.</p></div>
@@ -456,7 +486,7 @@
     <section class="section about-section" id="about" aria-labelledby="about-title">
       <div class="shell about-layout">
         <div class="about-copy">
-          <p class="eyebrow"><span>05</span> A LITTLE ABOUT ME</p>
+          <p class="eyebrow"><span>07</span> A LITTLE ABOUT ME</p>
           <h2 id="about-title">Not an expert.<br><em>Not standing still.</em></h2>
           <p class="about-lead">I’m Saoyad, a student at the beginning of a computer-engineering journey.</p>
           <p>I’m interested in how software, operating systems, and online communities fit together. Most of my learning happens by trying something, finding the parts I don’t understand, and building until it makes sense.</p>
@@ -481,7 +511,7 @@
     <section class="section terminal-section" id="lab" aria-labelledby="terminal-title">
       <div class="shell terminal-layout">
         <div class="terminal-intro">
-          <p class="eyebrow"><span>06</span> A TINY INTERACTIVE CORNER</p>
+          <p class="eyebrow"><span>08</span> A TINY INTERACTIVE CORNER</p>
           <h2 id="terminal-title">A little tour,<br><em>terminal-style.</em></h2>
           <p class="section-lead">This mini CLI is just for exploring the portfolio. It never runs commands on your device.</p>
           <div class="command-chips">
@@ -512,7 +542,7 @@
     <section class="section pulse-section" id="pulse" aria-labelledby="pulse-title">
       <div class="shell">
         <div class="section-heading pulse-heading">
-          <div><p class="eyebrow"><span>07</span> THE GITHUB PULSE</p><h2 id="pulse-title">A peek inside<br><em>the workshop.</em></h2></div>
+          <div><p class="eyebrow"><span>09</span> THE GITHUB PULSE</p><h2 id="pulse-title">A peek inside<br><em>the workshop.</em></h2></div>
           <span class="api-status" id="api-status" role="status" aria-live="polite"><i></i> CONNECTING</span>
         </div>
         <div class="pulse-layout">
@@ -534,7 +564,7 @@
     <section class="section connect-section" id="connect" aria-labelledby="connect-title">
       <div class="shell connect-panel">
         <div class="connect-copy">
-          <p class="eyebrow"><span>08</span> FIND ME AROUND</p>
+          <p class="eyebrow"><span>10</span> FIND ME AROUND</p>
           <h2 id="connect-title">Good ideas grow<br><em>when shared.</em></h2>
           <p class="section-lead">Have a project to explore, an idea to discuss, or something useful to teach? Come say hello.</p>
           <span class="connect-signoff">Stay curious. Keep creating. <b>✿</b></span>
