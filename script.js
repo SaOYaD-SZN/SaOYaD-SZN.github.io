@@ -702,7 +702,7 @@
         if (image.id === "desktop-wallpaper" && image.dataset.fallback && !image.dataset.usingFallback) {
           image.dataset.usingFallback = "true";
           image.src = image.dataset.fallback;
-          image.alt = "Local illustrated fallback for the animated portfolio visual";
+          image.alt = "Anime-inspired wallpaper from my own collection";
           return;
         }
         markUnavailable();
