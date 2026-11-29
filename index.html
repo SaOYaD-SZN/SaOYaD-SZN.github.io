@@ -48,7 +48,7 @@
     }
   }
   </script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://media1.tenor.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/avif" href="./logo.avif">
   <link rel="apple-touch-icon" href="./logo.avif">
@@ -421,12 +421,19 @@
             </div>
             <a class="text-link" href="#work">Back to the things I’m building <span>↓</span></a>
           </div>
-          <figure class="night-drive-visual" aria-label="A white sports car photographed at a rain-darkened gas station at night">
-            <img class="night-drive-photo" src="https://images.unsplash.com/photo-1721007111556-461b09063ffc?auto=format&amp;fit=crop&amp;w=1500&amp;q=86" alt="White Toyota Supra-style sports coupe parked beneath the lights of a gas station at night" width="1500" height="1000" loading="lazy" decoding="async">
-            <div class="night-drive-shade"></div>
-            <figcaption class="night-drive-caption"><span>02 / AUTOMOTIVE STUDY</span><b>Form. Motion. Character.</b></figcaption>
-            <span class="night-drive-credit">Photo by <a href="https://unsplash.com/photos/a-white-sports-car-parked-at-a-gas-station-MrzrePCDRpM" target="_blank" rel="noopener noreferrer">Austin Rucker</a> / Unsplash</span>
-          </figure>
+          <div class="after-hours-gallery" aria-label="Automotive and anime-inspired personal interests">
+            <figure class="night-drive-visual" aria-label="Animated purple-lit BMW M4 night drive">
+              <img class="night-drive-photo" src="https://media1.tenor.com/m/CypmqnJlEa0AAAAd/bmw-m4.gif" alt="Animated BMW M4 driving along a road with purple lights glowing behind it" width="498" height="420" loading="lazy" decoding="async">
+              <div class="night-drive-shade"></div>
+              <figcaption class="night-drive-caption"><span>02 / BMW M4 · NIGHT DRIVE</span><b>Midnight looks better in violet.</b></figcaption>
+              <span class="night-drive-credit">GIF by <a href="https://tenor.com/view/bmw-m4-geil-aber-gest%C3%B6rt-gif-25007678" target="_blank" rel="noopener noreferrer">Mf260204 on Tenor</a></span>
+            </figure>
+            <a class="night-desk-card" href="#workbench" aria-label="Explore the Linux workbench and midnight workspace">
+              <img src="./assets/saoyad-workspace.svg" alt="Anime-inspired midnight workspace with a glowing monitor, cherry blossoms, city lights, tea and a sleeping cat" width="1200" height="850" loading="lazy" decoding="async">
+              <span class="night-desk-shade"></span>
+              <span class="night-desk-copy"><small>01 / THE OTHER SIDE OF MY NIGHT</small><strong>Code, anime & quiet hours.</strong><i>EXPLORE THE WORKBENCH ↗</i></span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
