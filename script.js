@@ -732,6 +732,28 @@
     openButton?.addEventListener("click", open);
     closeButton?.addEventListener("click", close);
     search.addEventListener("input", filterItems);
+    const visibleItems = () => items.filter(item => !item.hidden);
+    search.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        visibleItems()[0]?.focus();
+      } else if (event.key === "Enter") {
+        const first = visibleItems()[0];
+        if (first) {
+          event.preventDefault();
+          first.click();
+        }
+      }
+    });
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const visible = visibleItems();
+      const current = visible.indexOf(event.target);
+      if (current < 0 || !visible.length) return;
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      visible[(current + step + visible.length) % visible.length].focus();
+    });
     dialog.addEventListener("click", event => {
       if (event.target === dialog) close();
       const item = event.target.closest("[data-command-item]");
@@ -852,6 +874,21 @@
       settings = { ...defaults };
       apply(false);
       try { localStorage.removeItem(storageKey); } catch {}
+    });
+    $("#studio-copy")?.addEventListener("click", async () => {
+      const tokens = [
+        ":root {",
+        "  --studio-glass-alpha: " + (settings.opacity / 100).toFixed(2) + ";",
+        "  --studio-blur: " + settings.blur + "px;",
+        "  --studio-glow-strength: " + (settings.glow ? "1" : "0") + ";",
+        "}"
+      ].join("\n");
+      try {
+        await copyText(tokens);
+        showToast("Glass Studio CSS tokens copied ✿");
+      } catch {
+        if (status) status.textContent = "Clipboard unavailable in this browser.";
+      }
     });
 
     // Apply the saved controls without rewriting storage on page load.
