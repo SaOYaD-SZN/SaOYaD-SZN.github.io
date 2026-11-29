@@ -1,4 +1,4 @@
-const CACHE_NAME = "saoyad-studio-v12";
+const CACHE_NAME = "saoyad-studio-v13";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,7 +6,6 @@ const APP_SHELL = [
   "./script.js",
   "./manifest.json",
   "./logo.avif",
-  "./wallpaper.jpg",
   "./assets/saoyad-workspace.svg",
   "./assets/cover-hyprland.svg",
   "./assets/cover-neovim.svg",
