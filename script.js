@@ -658,6 +658,12 @@
           option.classList.toggle("is-active", active);
           option.setAttribute("aria-pressed", String(active));
         });
+        document.documentElement.dataset.scene = scene;
+        $("#appearance-lab [data-studio-preset]").forEach(preset => {
+          const active = preset.dataset.studioPreset === scene;
+          preset.classList.toggle("is-active", active);
+          preset.setAttribute("aria-pressed", String(active));
+        });
         if (heroImage) {
           const key = "image" + scene[0].toUpperCase() + scene.slice(1);
           const imageSource = heroImage.dataset[key];
@@ -730,6 +736,10 @@
       if (event.target === dialog) close();
       const item = event.target.closest("[data-command-item]");
       if (!item || item.hidden) return;
+      if (item.tagName === "A") {
+        close();
+        return;
+      }
 
       const target = item.dataset.commandTarget;
       const action = item.dataset.commandAction;
