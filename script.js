@@ -132,7 +132,7 @@
   };
 
   const initReveal = () => {
-    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.workbench-layout,.after-hours-panel,.learning-card,.about-card,.terminal-window,.activity-card,.connect-panel");
+    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.workbench-layout,.after-hours-panel,.learning-card,.about-card,.terminal-window,.activity-card,.connect-panel,.scene-switcher");
     if (!("IntersectionObserver" in window) || reducedMotion()) return;
     targets.forEach(node => node.classList.add("reveal"));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -646,6 +646,32 @@
     fg?.addEventListener("input",updateContrast);bg?.addEventListener("input",updateContrast);updateContrast();
   };
 
+
+  const initSceneSwitcher = () => {
+    const wrapper = $("#scene-switcher");
+    if (!wrapper) return;
+    const caption = $("#scene-caption");
+    const descriptions = {
+      sakura: "Soft focus · Sakura mode",
+      terminal: "Quiet focus · Workbench mode",
+      overdrive: "Night drive · Overdrive mode"
+    };
+    const buttons = Array.from(wrapper.querySelectorAll("[data-scene]"));
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const scene = button.dataset.scene;
+        if (!Object.prototype.hasOwnProperty.call(descriptions, scene)) return;
+        document.documentElement.dataset.scene = scene;
+        buttons.forEach(option => {
+          const active = option === button;
+          option.classList.toggle("is-active", active);
+          option.setAttribute("aria-pressed", String(active));
+        });
+        if (caption) caption.textContent = descriptions[scene];
+      });
+    });
+  };
+
   const initImageFallbacks = () => {
     $$("img").forEach(image => {
       const markUnavailable = () => {
@@ -698,6 +724,7 @@
     const edition = $("#edition-year");
     if (edition) edition.textContent = String(new Date().getFullYear());
     initTheme();
+    initSceneSwitcher();
     initToolbox();
     initImageFallbacks();
     initNavigation();
