@@ -1468,6 +1468,8 @@ html[data-theme="light"] {
   --line:rgba(66,46,88,.12); --line-strong:rgba(66,46,88,.24);
   --violet:#755b9e; --violet-deep:#8569ad; --pink:#a85d83; --mint:#3f7869;
 }
+
+html[data-scene="sakura"] { --scene-glow:rgba(179,132,238,.19); --scene-accent:#c9adff; }
 html[data-scene="terminal"] { --scene-glow:rgba(91,220,209,.17); --scene-accent:#aee9dc; }
 html[data-scene="overdrive"] { --scene-glow:rgba(255,129,167,.18); --scene-accent:#ffbedb; }
 body {
