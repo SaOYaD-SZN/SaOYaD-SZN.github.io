@@ -1,6 +1,6 @@
 {
-  "name": "Saoyad — Personal Workbench",
-  "short_name": "Saoyad",
+  "name": "SaOYaD — Personal Workbench",
+  "short_name": "SaOYaD",
   "description": "A personal workspace for computer-engineering learning, Discord systems, Linux experiments and developer projects.",
   "start_url": "./",
   "scope": "./",
