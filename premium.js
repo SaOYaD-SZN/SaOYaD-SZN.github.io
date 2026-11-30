@@ -12,10 +12,7 @@
     c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
   },{passive:true});
 
-  // Back-to-top
-  const up=document.createElement("button");up.className="to-top";up.type="button";up.textContent="↑";up.setAttribute("aria-label","Back to top");
-  up.onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});body.append(up);
-  addEventListener("scroll",()=>up.classList.toggle("show",scrollY>800),{passive:true});
+  // The persistent back-to-top control is already part of index.html.
 
   // Falling sakura petals
   if(reduce)return;
@@ -23,7 +20,7 @@
   const ctx=cv.getContext("2d");let W,H,run=true;
   const dpr=Math.min(devicePixelRatio||1,1.5);
   const size=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr};size();addEventListener("resize",size);
-  const n=innerWidth<760?14:26,cols=["#f0bfd9","#f8d9e8","#c9aaff","#e6d4ff"];
+  const n=innerWidth<760?8:16,cols=["#f0bfd9","#f8d9e8","#c9aaff","#e6d4ff"];
   const mk=(top)=>({x:Math.random()*W,y:top?-20:Math.random()*H,s:(6+Math.random()*9)*dpr,v:(.3+Math.random()*.6)*dpr,
     sw:Math.random()*6.28,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,c:cols[Math.random()*cols.length|0],a:.25+Math.random()*.4});
   const ps=Array.from({length:n},()=>mk(false));

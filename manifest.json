@@ -1,7 +1,7 @@
 {
-  "name": "SaOYaD — Personal Workbench",
+  "name": "SaOYaD — Developer Portfolio",
   "short_name": "SaOYaD",
-  "description": "A personal workspace for computer-engineering learning, Discord systems, Linux experiments and developer projects.",
+  "description": "A student developer portfolio featuring Python projects, Linux customizations, web experiments and useful browser tools.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +9,12 @@
   "theme_color": "#100b19",
   "orientation": "any",
   "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./logo.avif",
       "sizes": "any",
