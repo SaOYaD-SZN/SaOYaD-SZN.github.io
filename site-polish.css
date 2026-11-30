@@ -459,17 +459,17 @@ html[data-theme="light"] .connect-copy h2 em {
 .after-hours-copy {
   position: relative;
   z-index: 2;
-  width: 66%;
+  width: 100%;
   min-height: 450px;
   display: flex;
   align-items: flex-start;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(24px, 4vw, 48px);
-  background: linear-gradient(90deg, #100b19 0%, rgba(16,11,25,.98) 60%, rgba(16,11,25,.68) 83%, transparent 100%);
+  padding: clamp(24px, 4vw, 48px) 54% clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  background: linear-gradient(90deg, #100b19 0%, rgba(16,11,25,.98) 49%, rgba(16,11,25,.68) 72%, transparent 100%);
 }
 html[data-theme="light"] .after-hours-copy {
-  background: linear-gradient(90deg, #f8f5fb 0%, rgba(248,245,251,.97) 60%, rgba(248,245,251,.68) 83%, transparent 100%);
+  background: linear-gradient(90deg, #f8f5fb 0%, rgba(248,245,251,.97) 49%, rgba(248,245,251,.68) 72%, transparent 100%);
 }
 .after-hours-copy .eyebrow { color: var(--pink); }
 .after-hours-copy h2 {
@@ -713,6 +713,8 @@ html[data-theme="light"] .after-hours-copy {
 @media (max-width: 760px) {
   .shell, .nav.shell { width: calc(100% - 32px); }
   .nav { height: 62px; }
+  .nav-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nav-links a { padding: 10px; font-size: 11px; }
   .hero.hero-night-layout { width: calc(100% - 32px); padding-top: 34px; }
   .hero.hero-night-layout #hero-title { font-size: clamp(2.9rem, 9.5vw, 4.4rem); }
   .hero.hero-night-layout #hero-title em { font-size: clamp(1.14rem, 4vw, 1.48rem); }
