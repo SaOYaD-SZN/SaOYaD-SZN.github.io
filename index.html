@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#100b19">
   <title>SaOYaD — Developer Portfolio | Code, Linux & Creative Experiments</title>
-  <meta name="description" content="SaOYaD is a student developer in Bangladesh building Python projects, exploring full-stack development, customizing Arch Linux and Hyprland, and collecting anime-inspired night aesthetics and anime-inspired night aesthetics.">
+  <meta name="description" content="SaOYaD is a student developer in Bangladesh building Python projects, exploring web development, customizing Arch Linux and Hyprland, and collecting anime-inspired night aesthetics.">
   <meta name="author" content="SaOYaD">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://saoyad-szn.github.io/">
@@ -60,7 +60,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/saoyad-workspace.svg" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./studio.css">
   <script src="./script.js" defer></script>
+  <script src="./studio.js" defer></script>
   <meta name="google-site-verification" content="860VBeMoxd3OVEVpWiBD7SAgKVPwOp6Ib5i500SeIvE" />
 </head>
 <body>
@@ -521,8 +523,22 @@
           </div>
           <span class="toolbox-stamp">MADE TO<br>BE USED <b>✿</b></span>
         </div>
+        <div class="tool-discovery" aria-label="Find a browser tool">
+          <label class="tool-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="tool-search" type="search" placeholder="Search the toolkit..." aria-label="Search browser tools">
+          </label>
+          <div class="tool-filters" id="tool-filters" role="group" aria-label="Filter tools by category">
+            <button class="tool-filter is-active" type="button" data-tool-filter="all" aria-pressed="true">Everything</button>
+            <button class="tool-filter" type="button" data-tool-filter="writing" aria-pressed="false">Writing</button>
+            <button class="tool-filter" type="button" data-tool-filter="focus" aria-pressed="false">Focus</button>
+            <button class="tool-filter" type="button" data-tool-filter="design" aria-pressed="false">Design</button>
+            <button class="tool-filter" type="button" data-tool-filter="developer" aria-pressed="false">Developer</button>
+          </div>
+          <p class="tool-count" id="tool-count" role="status" aria-live="polite">SHOWING 13 OF 13 TOOLS</p>
+        </div>
         <div class="utility-grid">
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="developer">
             <div class="utility-topline"><span class="utility-icon">{ }</span><span>01 / JSON WORKBENCH</span><span class="utility-local">LOCAL</span></div>
             <h3>Format. Validate. Minify.</h3>
             <p>Make JSON readable, compress it, or catch syntax errors.</p>
@@ -537,7 +553,7 @@
             <pre class="utility-output" id="json-output">Your result will appear here.</pre>
             <button type="button" class="utility-copy" id="json-copy">Copy output ↗</button>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="writing">
             <div class="utility-topline"><span class="utility-icon">Aa</span><span>02 / TEXT STUDIO</span><span class="utility-local">LOCAL</span></div>
             <h3>Clean up messy text.</h3>
             <p>Count words and characters, change case, and tidy spacing or blank lines.</p>
@@ -553,7 +569,7 @@
             </div>
             <p class="utility-hint" id="text-status" role="status" aria-live="polite">Your text stays in this tab.</p>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="focus">
             <div class="utility-topline"><span class="utility-icon">◷</span><span>03 / FOCUS TIMER</span><span class="utility-local">NO ACCOUNT</span></div>
             <h3>Give one thing your attention.</h3>
             <p>A simple timer for study sessions, coding, or a proper break.</p>
@@ -570,7 +586,7 @@
             <div class="timer-actions"><button type="button" class="utility-button utility-button-primary" id="timer-start">Start</button><button type="button" class="utility-button" id="timer-reset">Reset</button></div>
             <p class="utility-hint" id="timer-status" role="status" aria-live="polite">Ready when you are.</p>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="design">
             <div class="utility-topline"><span class="utility-icon">◐</span><span>04 / CONTRAST CHECKER</span><span class="utility-local">WCAG</span></div>
             <h3>Make colours readable.</h3>
             <p>Check text/background pairs against WCAG contrast guidance.</p>
@@ -583,7 +599,7 @@
             <div class="contrast-badges"><span id="contrast-aa">AA normal · —</span><span id="contrast-large">AA large · —</span><span id="contrast-aaa">AAA · —</span></div>
             <p class="utility-hint">WCAG contrast: 4.5:1 normal text, 3:1 large text, 7:1 enhanced.</p>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="developer">
             <div class="utility-topline"><span class="utility-icon">↔</span><span>05 / ENCODER STUDIO</span><span class="utility-local">LOCAL</span></div>
             <h3>Encode. Decode. Move safely.</h3>
             <p>Convert text to Base64 or encode URL components. Unicode is supported.</p>
@@ -599,7 +615,7 @@
             <pre class="utility-output" id="codec-output">Your encoded result will appear here.</pre>
             <button type="button" class="utility-copy" id="codec-copy">Copy result ↗</button>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="developer">
             <div class="utility-topline"><span class="utility-icon">¶</span><span>06 / MARKDOWN PREVIEW</span><span class="utility-local">SAFE PREVIEW</span></div>
             <h3>Write once. See it take shape.</h3>
             <p>Preview headings, lists, quotes, emphasis and code. Raw HTML is shown as text.</p>
@@ -621,7 +637,7 @@ print("hello, world")
             <div class="markdown-preview" id="markdown-preview" aria-live="polite"></div>
             <p class="utility-hint">This is a lightweight Markdown preview, not a full CommonMark implementation.</p>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="design">
             <div class="utility-topline"><span class="utility-icon">◈</span><span>07 / CSS GRADIENT STUDIO</span><span class="utility-local">DESIGN</span></div>
             <h3>Find a colour mood.</h3>
             <p>Shape a gradient, preview it instantly, and copy the CSS for your next interface.</p>
@@ -635,7 +651,7 @@ print("hello, world")
             <pre class="utility-output gradient-code" id="gradient-code">background: linear-gradient(135deg, #A98ADD, #F0BFD9);</pre>
             <button type="button" class="utility-copy" id="gradient-copy">Copy CSS ↗</button>
           </article>
-          <article class="utility-card">
+          <article class="utility-card" data-tool-category="developer">
             <div class="utility-topline"><span class="utility-icon">⌘</span><span>08 / DEVELOPER SNIPPETS</span><span class="utility-local">QUICK COPY</span></div>
             <h3>Keep the useful commands close.</h3>
             <p>Small starter snippets for Python, Git, JavaScript and project setup.</p>
@@ -652,6 +668,79 @@ print("hello, world")
             <button type="button" class="utility-copy" id="snippet-copy">Copy snippet ↗</button>
           </article>
         </div>
+
+          <article class="utility-card" data-tool-category="design">
+            <div class="utility-topline"><span class="utility-icon">✿</span><span>09 / PALETTE LAB</span><span class="utility-local">DESIGN</span></div>
+            <h3>Find your next colour story.</h3>
+            <p>Build a five-colour palette from one starting shade, then copy the colours or ready-to-use CSS variables.</p>
+            <label class="field-label" for="palette-base">STARTING COLOUR</label>
+            <div class="palette-start">
+              <input id="palette-base" type="color" value="#987bd0" aria-label="Choose a starting colour">
+              <button class="utility-button utility-button-primary" type="button" id="palette-generate">Generate</button>
+              <button class="utility-button" type="button" id="palette-randomize">Surprise me</button>
+            </div>
+            <div class="palette-swatches" id="palette-swatches" aria-label="Generated colour palette"></div>
+            <div class="utility-actions"><button class="utility-button utility-button-primary" type="button" id="palette-copy-css">Copy CSS variables</button></div>
+            <p class="utility-hint" id="palette-status" role="status" aria-live="polite">Choose a colour to begin.</p>
+          </article>
+
+          <article class="utility-card" data-tool-category="design">
+            <div class="utility-topline"><span class="utility-icon">▧</span><span>10 / SHADOW STUDIO</span><span class="utility-local">CSS</span></div>
+            <h3>Give your UI a little depth.</h3>
+            <p>Adjust a live preview and copy the exact CSS box-shadow declaration.</p>
+            <div class="shadow-preview"><div class="shadow-preview-box" id="shadow-preview-box">A soft little shadow</div></div>
+            <div class="shadow-controls">
+              <label class="shadow-control"><span>Horizontal <output id="shadow-x-value">0px</output></span><input id="shadow-x" type="range" min="-24" max="24" value="0"></label>
+              <label class="shadow-control"><span>Vertical <output id="shadow-y-value">16px</output></span><input id="shadow-y" type="range" min="-24" max="32" value="16"></label>
+              <label class="shadow-control"><span>Blur <output id="shadow-blur-value">40px</output></span><input id="shadow-blur" type="range" min="0" max="80" value="40"></label>
+              <label class="shadow-control"><span>Spread <output id="shadow-spread-value">0px</output></span><input id="shadow-spread" type="range" min="-20" max="24" value="0"></label>
+              <label class="shadow-control"><span>Opacity <output id="shadow-opacity-value">22%</output></span><input id="shadow-opacity" type="range" min="0" max="80" value="22"></label>
+            </div>
+            <label class="shadow-color"><span>SHADOW COLOUR</span><input id="shadow-color" type="color" value="#9476c4" aria-label="Choose shadow colour"></label>
+            <pre class="utility-output" id="shadow-code">box-shadow: 0px 16px 40px 0px rgba(148, 118, 196, 0.22);</pre>
+            <button class="utility-copy" type="button" id="shadow-copy">Copy box-shadow CSS ↗</button>
+          </article>
+
+          <article class="utility-card" data-tool-category="developer">
+            <div class="utility-topline"><span class="utility-icon">⌗</span><span>11 / UUID GENERATOR</span><span class="utility-local">SECURE RANDOM</span></div>
+            <h3>Generate a fresh UUID.</h3>
+            <p>Create a version 4 identifier using your browser’s cryptographic random-number generator.</p>
+            <label class="field-label" for="uuid-output">UUID V4</label>
+            <input class="utility-text-input uuid-output" id="uuid-output" type="text" readonly spellcheck="false" aria-label="Generated UUID">
+            <div class="utility-actions"><button class="utility-button utility-button-primary" type="button" id="uuid-generate">Generate another</button><button class="utility-button" type="button" id="uuid-copy">Copy</button></div>
+            <p class="utility-hint" id="uuid-status" role="status" aria-live="polite">Generated locally in your browser.</p>
+          </article>
+
+          <article class="utility-card" data-tool-category="developer">
+            <div class="utility-topline"><span class="utility-icon">◷</span><span>12 / TIMESTAMP CONVERTER</span><span class="utility-local">UTC + LOCAL</span></div>
+            <h3>Translate dates and Unix time.</h3>
+            <p>Convert a local date to Unix seconds and milliseconds, or paste a timestamp to see its date.</p>
+            <div class="timestamp-fields">
+              <label class="field-label" for="timestamp-date">DATE & TIME ON THIS DEVICE</label>
+              <input class="utility-text-input" id="timestamp-date" type="datetime-local">
+              <label class="field-label" for="timestamp-unix-input">UNIX TIMESTAMP (SECONDS OR MS)</label>
+              <input class="utility-text-input" id="timestamp-unix-input" type="number" step="any" placeholder="e.g. 1796032800">
+            </div>
+            <div class="timestamp-result"><span>UNIX SECONDS</span><strong id="timestamp-seconds">—</strong><span>UNIX MILLISECONDS</span><strong id="timestamp-millis">—</strong><span>ISO 8601 / UTC</span><strong id="timestamp-iso">—</strong></div>
+            <div class="utility-actions utility-actions-wrap"><button class="utility-button utility-button-primary" type="button" id="timestamp-now">Use now</button><button class="utility-button" type="button" id="timestamp-convert">Convert timestamp</button><button class="utility-button" type="button" id="timestamp-copy">Copy values</button></div>
+            <p class="utility-hint" id="timestamp-status" role="status" aria-live="polite">Times are shown in UTC; the date field uses your device’s local time.</p>
+          </article>
+
+          <article class="utility-card" data-tool-category="developer">
+            <div class="utility-topline"><span class="utility-icon">⌕</span><span>13 / META PREVIEW</span><span class="utility-local">SEO</span></div>
+            <h3>Preview how a page may appear.</h3>
+            <p>Draft a search-result title and description, check their lengths, and copy starter meta tags.</p>
+            <label class="field-label" for="meta-title">PAGE TITLE</label>
+            <input class="utility-text-input" id="meta-title" type="text" maxlength="90" value="SaOYaD — Developer Portfolio">
+            <div class="meta-counts"><span id="meta-title-count">0 / 60</span><span>Suggested: around 50–60 characters</span></div>
+            <label class="field-label" for="meta-description">DESCRIPTION</label>
+            <textarea class="utility-textarea" id="meta-description" rows="3" maxlength="220">Explore software projects, Linux customisation, browser tools, and creative experiments from SaOYaD.</textarea>
+            <div class="meta-counts"><span id="meta-description-count">0 / 160</span><span>Suggested: around 150–160 characters</span></div>
+            <div class="meta-search-preview" aria-label="Search-result preview"><small>https://saoyad-szn.github.io/</small><strong id="meta-preview-title">SaOYaD — Developer Portfolio</strong><p id="meta-preview-description">Explore software projects, Linux customisation, browser tools, and creative experiments from SaOYaD.</p></div>
+            <pre class="utility-output" id="meta-tags-output"></pre>
+            <button class="utility-copy" type="button" id="meta-copy">Copy meta tags ↗</button>
+          </article>
+
         <p class="toolbox-footnote"><span>✿</span> Private by design: your input is processed locally and is not uploaded. Refreshing clears the fields.</p>
       </div>
     </section>
