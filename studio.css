@@ -785,3 +785,191 @@ html[data-theme="light"] .hero h1 em {
   .section { padding: 54px 0; }
   .feature-card { padding: 17px; }
 }
+
+
+/* Whole-site art direction pass — one restrained scale across every section. */
+:root {
+  --type-body: 14.5px;
+  --type-copy: 12.5px;
+  --type-small: 10px;
+  --type-title: 18px;
+}
+body { font-size: var(--type-body); line-height: 1.72; }
+
+.site-header {
+  border-radius: 16px;
+  box-shadow: 0 9px 30px rgba(0,0,0,.09), inset 0 1px rgba(255,255,255,.035);
+}
+.nav-links a,.nav-cta { font-size: 11px; }
+
+.hero {
+  min-height: min(700px, calc(100svh - 76px));
+  padding-top: clamp(38px, 5.3vw, 70px);
+  padding-bottom: 10px;
+  gap: clamp(23px, 4vw, 58px);
+}
+.hero h1 {
+  font-size: clamp(3.55rem, 6.15vw, 6.05rem);
+  line-height: .97;
+  letter-spacing: -.085em;
+}
+.hero h1 em {
+  display: inline-block;
+  margin-top: .14em;
+  max-width: 100%;
+  font-size: clamp(1.38rem, 2.2vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -.04em;
+  white-space: normal;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #eadfff !important;
+  -webkit-text-fill-color: #eadfff !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 16px rgba(205,182,255,.14);
+}
+html[data-theme="light"] .hero h1 em {
+  color: #5c3e80 !important;
+  -webkit-text-fill-color: #5c3e80 !important;
+  text-shadow: 0 2px 14px rgba(92,62,128,.1);
+}
+.hero-intro { margin-bottom: 14px; font-size: 10px; }
+.hero-lead { max-width: 550px; margin-top: 18px; font-size: 14px; line-height: 1.75; }
+.hero-tags { margin-top: 13px; gap: 7px; }
+.hero-tags span { padding: 6px 9px; font-size: 10px; }
+.hero-environment { margin-top: 13px; }
+.hero-actions { margin-top: 19px; gap: 8px; }
+.button { min-height: 43px; padding-inline: 16px; font-size: 11px; }
+.hero-now { margin-top: 18px; font-size: 10px; }
+
+/* All section titles use the same controlled hierarchy. */
+.section { padding: clamp(62px, 6.5vw, 94px) 0; }
+.section-heading { margin-bottom: 28px; gap: 18px; }
+.section-heading h2,.terminal-intro h2,.about-copy h2,.connect-copy h2,.now-intro h2 {
+  font-size: clamp(2.2rem, 4vw, 3.45rem);
+  line-height: 1.05;
+  letter-spacing: -.065em;
+}
+.section-lead { max-width: 570px; font-size: 13px; line-height: 1.72; }
+.academy-main h3 { font-size: clamp(1.9rem, 3.5vw, 3.05rem); line-height: 1.06; }
+.academy-main>p { font-size: 13px; line-height: 1.72; }
+.academy-panel { gap: clamp(20px, 3vw, 38px); padding: clamp(21px, 3.2vw, 36px); border-radius: 23px; }
+.academy-stat strong,.stat-tile strong { font-size: 30px; }
+.academy-stat span { font-size: 11px; }
+
+.feature-grid { gap: 12px; margin-top: 24px; }
+.feature-card { min-height: 168px; padding: 18px; border-radius: 18px; }
+.feature-card h4 { margin-top: 24px; font-size: 16px; line-height: 1.3; }
+.feature-card p { font-size: var(--type-copy); line-height: 1.68; }
+
+.project-grid { gap: 16px; }
+.project-card { border-radius: 19px; box-shadow: 0 13px 36px rgba(0,0,0,.12); }
+.project-content { padding: 19px; }
+.project-title-line h3 { font-size: 19px; line-height: 1.2; }
+.project-content>p { min-height: 0; font-size: var(--type-copy); line-height: 1.68; }
+.project-tags span { font-size: 10px; }
+.project-actions a { font-size: 11px; }
+
+.tool-row strong { font-size: 14px; }
+.tool-row small,.learning-card p { font-size: 11px; }
+.learning-card h3 { font-size: 15px; }
+.about-copy .about-lead { margin-top: 18px; font-size: 15px; line-height: 1.7; }
+.about-copy>p:not(.eyebrow):not(.about-lead) { font-size: var(--type-copy); line-height: 1.75; }
+.about-card h3 { font-size: 22px; }
+.about-card>p { font-size: 11px; }
+.education-card-copy h3 { font-size: 18px; }
+.education-card-copy p { font-size: 11px; }
+
+.terminal-output { font-size: 11px; line-height: 1.75; }
+.terminal-form input { font-size: 11px; }
+.activity-copy strong { font-size: 11px; }
+.activity-copy span { font-size: 10px; }
+.activity-heading h3 { font-size: 17px; }
+.social-grid b { font-size: 12px; }
+.social-grid small { font-size: 10px; }
+.footer-main>p { font-size: 11px; }
+.footer-bottom { font-size: 9px; }
+
+.toolbox-heading { align-items: flex-end; }
+.toolbox-stamp { width: 76px; height: 76px; }
+.tool-discovery { gap: 11px; padding: 11px; border-radius: 15px; }
+.tool-search { min-height: 39px; }
+.tool-filter { min-height: 31px; padding: 5px 10px; font-size: 10px; }
+.utility-grid { gap: 14px; }
+.utility-card { padding: 17px; border-radius: 17px; }
+.utility-card h3 { margin-top: 13px; font-size: 18px; }
+.utility-card>p:not(.utility-hint) { font-size: 12px; line-height: 1.68; }
+.utility-textarea,.utility-output,.utility-select,.utility-text-input { font-size: 12px; }
+.utility-button { min-height: 35px; padding-inline: 11px; font-size: 10.5px; }
+.utility-actions-wrap .utility-button { font-size: 10px; }
+.utility-hint,.toolbox-footnote { font-size: 10.5px; line-height: 1.6; }
+.timer-face strong { font-size: clamp(2.7rem, 5.3vw, 3.9rem); }
+.palette-swatch code { font-size: 9px; }
+
+/* Secondary labels stay subtle, but no longer collapse into unreadable microtype. */
+.eyebrow,.hero-now-label,.hero-motto,.scroll-cue,.ticker-track span,
+.frame-top,.frame-bottom,.desktop-image-caption span,.art-sticker,.art-note small,
+.release-pill,.source-status-copy b,.source-status-copy small,.source-status-tag,
+.stack-line>span,.stack-line b,.preview-kicker,.preview-badge,.preview-command,
+.preview-card small,.preview-foot,.fine-print,.feature-number,.project-status,
+.project-type,.project-meta,.copy-command,.filter,.tool-row>div>span,.tool-index,
+.learning-label,.learning-index,.about-card-top,.about-fact,.about-fact span,
+.about-card-foot,.command-chips button,.terminal-bar,.terminal-bar button,
+.terminal-hint,.api-status,.stat-tile>span,.activity-heading>div>span,
+.activity-heading>a,.activity-date,.activity-placeholder,.data-note,
+.back-to-top,.footer-bottom,.utility-topline,.utility-local,.field-label,
+.utility-result-head>span:first-child,.utility-status,.utility-copy,.text-metrics,
+.timer-label,.timer-subtitle,.timer-preset,.color-control>span,.color-control code,
+.contrast-preview>span,.contrast-preview small,.contrast-result span,
+.contrast-badges span,.toolbox-footnote,.tool-count,.shadow-control,
+.shadow-control output,.shadow-color,.timestamp-result span,.timestamp-result strong,
+.meta-counts,.meta-search-preview small {
+  font-size: 10px;
+}
+.project-tags span,.tool-filter { font-size: 10px; }
+.utility-hint { font-size: 10.5px; }
+.text-metrics b { font-size: 11px; }
+
+@media (max-width: 1000px) {
+  .hero { min-height: auto; padding-top: 50px; }
+  .hero h1 { font-size: clamp(3.35rem, 7.5vw, 5.2rem); }
+  .hero h1 em { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  .section-heading h2,.terminal-intro h2,.about-copy h2,.connect-copy h2,.now-intro h2 {
+    font-size: clamp(2.15rem, 5.2vw, 3.1rem);
+  }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 40px; gap: 10px; }
+  .hero h1 { font-size: clamp(3.1rem, 10.4vw, 4.8rem); }
+  .hero h1 em { font-size: clamp(1.35rem, 4.6vw, 1.75rem); }
+  .hero-lead { font-size: 13.5px; }
+  .section { padding: 60px 0; }
+  .section-heading h2,.terminal-intro h2,.about-copy h2,.connect-copy h2,.now-intro h2 {
+    font-size: clamp(2.05rem, 7.4vw, 2.9rem);
+  }
+  .academy-panel { padding: 22px; }
+  .feature-card { min-height: 0; }
+  .project-content { padding: 17px; }
+  .tool-discovery { grid-template-columns: 1fr; }
+  .tool-filters { justify-content: flex-start; }
+}
+@media (max-width: 540px) {
+  body { font-size: 14px; line-height: 1.68; }
+  .hero { padding-top: 32px; }
+  .hero h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
+  .hero h1 em { font-size: clamp(1.25rem, 5vw, 1.55rem); }
+  .hero-lead { font-size: 13px; line-height: 1.68; }
+  .hero-actions .button { min-height: 41px; }
+  .section { padding: 52px 0; }
+  .section-heading { margin-bottom: 22px; }
+  .section-heading h2,.terminal-intro h2,.about-copy h2,.connect-copy h2,.now-intro h2 {
+    font-size: clamp(1.95rem, 8vw, 2.55rem);
+  }
+  .academy-panel { padding: 18px; }
+  .feature-card,.utility-card { padding: 15px; }
+  .project-content { padding: 16px; }
+  .footer-bottom { font-size: 9px; }
+}
