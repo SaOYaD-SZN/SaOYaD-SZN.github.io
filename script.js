@@ -857,7 +857,7 @@
       return btoa(binary);
     };
     const base64ToUtf8=value=>{
-      const binary=atob(value.replace(/\\s+/g,""));
+      const binary=atob(value.replace(/\s+/g,""));
       const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
       return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
     };
@@ -892,33 +892,34 @@
 
     const markdownInput=$("#markdown-input"), markdownPreview=$("#markdown-preview");
     const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const tick=String.fromCharCode(96);
     const inlineMarkdown=value=>escapeHtml(value)
-      .replace(/\\x60([^\\x60]+)\\x60/g,"<code>$1</code>")
-      .replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>")
-      .replace(/\\*(.+?)\\*/g,"<em>$1</em>");
+      .replace(new RegExp(tick+"([^"+tick+"]+)"+tick,"g"),"<code>$1</code>")
+      .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g,"<em>$1</em>");
     const renderMarkdown=source=>{
-      const lines=source.replace(/\\r\\n?/g,"\\n").split("\\n");
+      const lines=source.replace(/\r\n?/g,"\n").split("\n");
       const parts=[];let paragraph=[];let list=[];let code=[];let inCode=false;
       const flushParagraph=()=>{if(paragraph.length){parts.push("<p>"+paragraph.map(inlineMarkdown).join("<br>")+"</p>");paragraph=[];}};
       const flushList=()=>{if(list.length){parts.push("<ul>"+list.map(item=>"<li>"+inlineMarkdown(item)+"</li>").join("")+"</ul>");list=[];}};
       for(const line of lines){
-        if(/^\\s*\\x60{3}/.test(line)){
+        if(line.trim().startsWith(tick.repeat(3))){
           flushParagraph();flushList();
-          if(inCode){parts.push("<pre><code>"+escapeHtml(code.join("\\n"))+"</code></pre>");code=[];inCode=false;}
+          if(inCode){parts.push("<pre><code>"+escapeHtml(code.join("\n"))+"</code></pre>");code=[];inCode=false;}
           else inCode=true;
           continue;
         }
         if(inCode){code.push(line);continue;}
-        const heading=line.match(/^(#{1,3})\\s+(.+)$/);
-        const item=line.match(/^\\s*[-*]\\s+(.+)$/);
-        const quote=line.match(/^>\\s?(.*)$/);
+        const heading=line.match(/^(#{1,3})\s+(.+)$/);
+        const item=line.match(/^\s*[-*]\s+(.+)$/);
+        const quote=line.match(/^>\s?(.*)$/);
         if(!line.trim()){flushParagraph();flushList();continue;}
         if(heading){flushParagraph();flushList();const level=heading[1].length+2;parts.push("<h"+level+">"+inlineMarkdown(heading[2])+"</h"+level+">");}
         else if(item){flushParagraph();list.push(item[1]);}
         else if(quote){flushParagraph();flushList();parts.push("<blockquote>"+inlineMarkdown(quote[1])+"</blockquote>");}
         else{flushList();paragraph.push(line);}
       }
-      if(inCode)parts.push("<pre><code>"+escapeHtml(code.join("\\n"))+"</code></pre>");
+      if(inCode)parts.push("<pre><code>"+escapeHtml(code.join("\n"))+"</code></pre>");
       flushParagraph();flushList();
       return parts.join("")||"<p class='markdown-empty'>Your preview will appear here.</p>";
     };
