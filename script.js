@@ -647,67 +647,6 @@
   };
 
 
-  const initSceneSwitcher = () => {
-    const wrapper = $("#scene-switcher");
-    if (!wrapper) return;
-    const caption = $("#scene-caption");
-    const scenes = {
-      film: {
-        kind: "film",
-        caption: "Official anime footage · Giyu Tomioka",
-        label: "DEMON SLAYER / INFINITY CASTLE I",
-        title: "Giyu Tomioka · Official scene"
-      },
-      terminal: {
-        kind: "image",
-        caption: "My real setup · Arch Linux and Hyprland",
-        label: "ARCH LINUX / WAYLAND",
-        title: "A workspace made to tinker"
-      }
-    };
-    const heroImage = $("#hero-scene-image");
-    const filmScene = $("#hero-film-scene");
-    const filmFrame = $("#hero-film-frame");
-    const heroLabel = $("#hero-scene-label");
-    const heroCopy = $("#hero-scene-copy");
-    const buttons = Array.from(wrapper.querySelectorAll("[data-scene]"));
-    buttons.forEach(button => {
-      button.addEventListener("click", () => {
-        const scene = button.dataset.scene;
-        const content = scenes[scene];
-        if (!content) return;
-        document.documentElement.dataset.scene = scene;
-        buttons.forEach(option => {
-          const active = option === button;
-          option.classList.toggle("is-active", active);
-          option.setAttribute("aria-pressed", String(active));
-        });
-        if (caption) caption.textContent = content.caption;
-        if (heroLabel) heroLabel.textContent = content.label;
-        if (heroCopy) heroCopy.firstChild.textContent = content.title + " ";
-        if (content.kind === "film") {
-          if (heroImage) heroImage.hidden = true;
-          if (filmScene) filmScene.hidden = false;
-          if (filmFrame && filmFrame.getAttribute("src") === "about:blank") {
-            filmFrame.src = filmFrame.dataset.src;
-          }
-        } else {
-          if (filmFrame) filmFrame.src = "about:blank";
-          if (filmScene) filmScene.hidden = true;
-          if (heroImage) {
-            heroImage.hidden = false;
-            const imageSource = heroImage.dataset.imageTerminal;
-            if (imageSource) {
-              delete heroImage.dataset.usingFallback;
-              heroImage.src = imageSource;
-            }
-            if (button.dataset.alt) heroImage.alt = button.dataset.alt;
-          }
-        }
-      });
-    });
-  };
-
   const initImageFallbacks = () => {
     $$("img").forEach(image => {
       const markUnavailable = () => {
@@ -1035,7 +974,6 @@
     const edition = $("#edition-year");
     if (edition) edition.textContent = String(new Date().getFullYear());
     initTheme();
-    initSceneSwitcher();
     initToolbox();
     initExtraTools();
     initMotionToggle();
