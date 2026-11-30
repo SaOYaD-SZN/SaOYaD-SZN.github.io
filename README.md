@@ -24,7 +24,7 @@ The visual direction combines a midnight background, soft violet accents, transl
 - **Project shelf:** Hyprland-Dots, Neovim-Dots, Aesthetic-Wallpapers, and Hoshiko-bot.
 - **Workbench:** Arch Linux / Hyprland environment and workstation details.
 - **Learning journey:** current interests and education timeline.
-- **Off hours:** anime-inspired visual interests and automotive design.
+- **Off hours:** anime-inspired visual interests and creative direction.
 - **About and contact:** profile details and social links.
 
 The STEAMer ACADEMY source code is not hosted in this repository. The portfolio describes the project; it does not include or deploy the production bot.
