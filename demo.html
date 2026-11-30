@@ -143,25 +143,7 @@
 <body>
   <h1 style="text-align: center; font-size: 3rem; margin-bottom: 2rem;">
     🚀 2026 Portfolio Features Demo
-  </h1>
-
-  <!-- BMW Animation Demo -->
-  <div class="demo-section">
-    <h2 class="demo-title">🏎️ BMW M4 Drift Animation</h2>
-    <p>A BMW M4 drifts across the hero section with smoke particles and skid marks!</p>
-    <button class="button-demo js-bmw-trigger">
-      Trigger BMW Drift
-    </button>
-    <ul class="feature-list">
-      <li>SVG-based illustration with drift stance</li>
-      <li>Animated smoke particle trail</li>
-      <li>Tire skid marks that fade</li>
-      <li>Neon underglow effect</li>
-      <li>Mobile-optimized version</li>
-    </ul>
-  </div>
-
-  <!-- Theme System Demo -->
+  </h1><!-- Theme System Demo -->
   <div class="demo-section">
     <h2 class="demo-title">🎨 Multi-Theme System (6 Themes)</h2>
     <p>Click any theme below to switch instantly:</p>
@@ -258,16 +240,7 @@
       <h3>🌈 Rainbow Logo Mode</h3>
       <p>Click the logo in the navigation 5 times quickly</p>
       <div class="code-block">Effect: Logo cycles through rainbow colors for 10 seconds</div>
-      
-      <h3 style="margin-top: 1.5rem;">🏁 BMW Parade</h3>
-      <p>Enter the Konami Code on your keyboard:</p>
-      <div class="code-block">↑ ↑ ↓ ↓ ← → ← → B A</div>
-      <div class="code-block">Effect: Triggers 5 BMW drift animations in sequence!</div>
-      
-      <h3 style="margin-top: 1.5rem;">🏎️ Console Drift Command</h3>
-      <p>Open browser console (F12) and type:</p>
-      <div class="code-block">drift()</div>
-      <div class="code-block">Effect: Manually triggers a BMW drift</div>
+      <div class="code-block">Effect: Manually triggers a  drift</div>
     </div>
   </div>
 
@@ -278,7 +251,6 @@
       <div class="demo-card">
         <h3>🎨 Visual Effects</h3>
         <ul class="feature-list">
-          <li>BMW M4 Drift Animation</li>
           <li>3D Card Tilts</li>
           <li>Fluid Morphing Backgrounds</li>
           <li>Custom Cursor Trail</li>
@@ -326,19 +298,11 @@
   <script src="assets/js/performance-mode.js" defer></script>
   <script src="assets/js/particle-engine.js" defer></script>
   <script src="assets/js/3d-effects.js" defer></script>
-  <script src="assets/js/bmw-animation.js" defer></script>
   <script src="assets/js/cursor-trail.js" defer></script>
 
   <!-- Demo event listeners (runs after deferred scripts) -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // BMW drift trigger
-      const bmwTrigger = document.querySelector('.js-bmw-trigger');
-      if (bmwTrigger) {
-        bmwTrigger.addEventListener('click', () => window.bmwDrift?.trigger());
-      }
-
-      // Theme cards
+    document.addEventListener('DOMContentLoaded', () => {      // Theme cards
       document.querySelectorAll('.theme-card[data-theme]').forEach(card => {
         const activate = () => window.enhancedTheme?.applyTheme(card.dataset.theme);
         card.addEventListener('click', activate);
