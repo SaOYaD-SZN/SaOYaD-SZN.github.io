@@ -652,13 +652,13 @@
     if (!wrapper) return;
     const caption = $("#scene-caption");
     const scenes = {
-      sakura: {
-        caption: "Midnight Sakura · Workspace mode",
-        label: "ARCH LINUX / MIDNIGHT SAKURA",
-        title: "A cozy corner to build things"
+      tide: {
+        caption: "Blue hour · Waterline mode",
+        label: "ARCH LINUX / BLUE HOUR",
+        title: "A calm place to build with intent"
       },
       terminal: {
-        caption: "Quiet focus · Workbench mode",
+        caption: "Deep focus · Workbench mode",
         label: "ARCH LINUX / WAYLAND",
         title: "A workspace made to tinker"
       }
