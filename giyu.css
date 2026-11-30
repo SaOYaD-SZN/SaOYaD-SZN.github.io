@@ -91,7 +91,8 @@ html[data-theme=light] .art-sticker,html[data-theme=light] .art-note{background:
 html[data-theme=light] .scene-switcher{background:rgba(247,252,250,.86)}
 .scene-choice{border-color:var(--line);color:var(--muted);background:transparent}
 .scene-choice.is-active{border-color:rgba(141,220,229,.45);background:rgba(84,179,199,.14);color:var(--text)}
-.scene-dot-sakura{background:linear-gradient(135deg,#8cdae1,#c98793)}
+.scene-dot-tide{background:linear-gradient(135deg,#8cdae1,#c98793)}
+.anime-night-petals i{width:2px;height:24px;border-radius:99px;opacity:.68;transform:rotate(12deg)}
 .scene-dot-terminal{background:linear-gradient(135deg,#397b9a,#a7dae3)}
 .ticker{border-block:1px solid rgba(159,218,226,.13);background:linear-gradient(90deg,rgba(73,160,184,.06),rgba(11,45,63,.22),rgba(73,160,184,.06))}
 .ticker-track i{color:#a5e7e8}
