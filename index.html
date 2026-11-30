@@ -89,9 +89,6 @@
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           </button>
-          <button class="command-open" id="command-open" type="button" aria-haspopup="dialog" aria-controls="command-palette" aria-label="Open command palette">
-            <span>⌘</span><kbd>K</kbd>
-          </button>
           <a class="nav-cta" href="#connect">Say hello <span>↗</span></a>
         </div>
       </div>
@@ -457,56 +454,6 @@
             <span>SOFTWARE LAYER</span><b>Arch Linux</b><b>Hyprland</b><b>Wayland</b><b>Waybar</b><b>Neovim</b><b>ZSH / Powerlevel10k</b>
           </div>
         </div>
-
-        <section class="appearance-lab" id="appearance-lab" aria-labelledby="appearance-title">
-          <div class="appearance-heading">
-            <div>
-              <p class="eyebrow">PERSONALISE THE GLASS / LIVE PREVIEW</p>
-              <h3 id="appearance-title">Your desktop.<br><em>Your atmosphere.</em></h3>
-              <p>Try a visual preset, then fine-tune the glass. Your choices stay in this browser.</p>
-            </div>
-            <span class="appearance-local"><i></i> LOCAL PREVIEW</span>
-          </div>
-          <div class="appearance-layout">
-            <div class="appearance-controls">
-              <div class="appearance-presets" role="group" aria-label="Appearance presets">
-                <button type="button" class="appearance-preset is-active" data-studio-preset="motion" aria-pressed="true"><i class="preset-sakura"></i><span>Sakura glass</span></button>
-                <button type="button" class="appearance-preset" data-studio-preset="linux" aria-pressed="false"><i class="preset-mint"></i><span>Terminal mint</span></button>
-                <button type="button" class="appearance-preset" data-studio-preset="wallpaper" aria-pressed="false"><i class="preset-rose"></i><span>Rose haze</span></button>
-              </div>
-              <label class="appearance-slider" for="studio-opacity">
-                <span><b>Glass opacity</b><output id="studio-opacity-value" for="studio-opacity">84%</output></span>
-                <input id="studio-opacity" type="range" min="45" max="96" step="1" value="84">
-                <small>Lower values reveal more of the wallpaper.</small>
-              </label>
-              <label class="appearance-slider" for="studio-blur">
-                <span><b>Frost blur</b><output id="studio-blur-value" for="studio-blur">18 px</output></span>
-                <input id="studio-blur" type="range" min="0" max="32" step="1" value="18">
-                <small>Adjust the softness of translucent surfaces.</small>
-              </label>
-              <label class="appearance-toggle" for="studio-glow">
-                <span><b>Ambient glow</b><small>Subtle colour bloom around the workspace</small></span>
-                <input id="studio-glow" type="checkbox" checked>
-                <i aria-hidden="true"></i>
-              </label>
-              <div class="appearance-actions">
-                <button type="button" class="utility-button utility-button-primary" id="studio-reset">Reset appearance</button>
-                <button type="button" class="utility-button" id="studio-copy">Copy CSS tokens</button>
-                <span id="studio-status" role="status" aria-live="polite">Changes are saved locally.</span>
-              </div>
-            </div>
-            <div class="appearance-preview" aria-label="Live appearance preview">
-              <div class="appearance-preview-bar"><span><i></i><i></i><i></i></span><b>saoyad@studio</b><small>PREVIEW</small></div>
-              <div class="appearance-preview-content">
-                <div class="appearance-preview-orbit" aria-hidden="true"></div>
-                <span class="appearance-preview-kicker">WAYLAND / PERSONAL WORKSPACE</span>
-                <strong>Midnight<br><em>Studio.</em></strong>
-                <div class="appearance-preview-stats"><span><b>01</b> HYPRLAND</span><span><b>02</b> NEOVIM</span><span><b>03</b> PYTHON</span></div>
-              </div>
-              <div class="appearance-preview-footer"><span>GLASS / VIOLET / FOCUS</span><span>LIVE THEME</span></div>
-            </div>
-          </div>
-        </section>
       </div>
     </section>
 
@@ -655,43 +602,7 @@
             <p class="utility-hint">WCAG contrast: 4.5:1 normal text, 3:1 large text, 7:1 enhanced.</p>
           </article>
         </div>
-        <section class="build-board" id="build-board" aria-labelledby="build-board-title">
-          <div class="build-board-heading">
-            <div>
-              <p class="eyebrow">A TINY PROJECT MANAGER / LOCAL ONLY</p>
-              <h3 id="build-board-title">Keep the next idea<br><em>moving forward.</em></h3>
-              <p>A lightweight build list for coding goals, Linux tweaks, study tasks or creative experiments.</p>
-            </div>
-            <div class="build-board-progress">
-              <strong id="build-progress-text">0 / 0</strong>
-              <span>COMPLETED</span>
-              <div class="build-progress-track" role="progressbar" aria-label="Build tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="build-progress"><i id="build-progress-fill"></i></div>
-            </div>
-          </div>
-          <form class="build-task-form" id="build-task-form">
-            <label class="sr-only" for="build-task-input">New task</label>
-            <input id="build-task-input" name="task" type="text" maxlength="110" placeholder="Add a small next step..." autocomplete="off" required>
-            <label class="sr-only" for="build-task-category">Task category</label>
-            <select id="build-task-category" name="category" aria-label="Task category">
-              <option value="Code">Code</option>
-              <option value="Linux">Linux</option>
-              <option value="Study">Study</option>
-              <option value="Design">Design</option>
-            </select>
-            <button class="utility-button utility-button-primary" type="submit">Add task <span>＋</span></button>
-          </form>
-          <ul class="build-task-list" id="build-task-list" aria-live="polite" aria-relevant="additions removals text">
-            <li class="build-empty">Your next little win goes here. ✿</li>
-          </ul>
-          <div class="build-board-footer">
-            <p id="build-board-status" role="status" aria-live="polite">Saved only in this browser. No account or server storage.</p>
-            <div>
-              <button type="button" class="build-text-button" id="build-copy">Copy as Markdown</button>
-              <button type="button" class="build-text-button" id="build-clear">Clear completed</button>
-            </div>
-          </div>
-        </section>
-        <p class="toolbox-footnote"><span>✿</span> Private by design: utility inputs stay in this browser. The build board is saved locally; other tool fields reset on refresh.</p>
+        <p class="toolbox-footnote"><span>✿</span> Private by design: your input is processed locally and is not uploaded. Refreshing clears the fields.</p>
       </div>
     </section>
 
@@ -800,35 +711,6 @@
     </div>
     <div class="shell footer-bottom"><span>© <span id="year"></span> SaOYaD</span><span>HTML · CSS · JavaScript</span><span>Bangladesh · UTC+6</span></div>
   </footer>
-
-  <dialog class="command-palette" id="command-palette" aria-labelledby="command-palette-title">
-    <div class="command-palette-shell">
-      <div class="command-palette-heading">
-        <div><span>SAOYAD / QUICK NAVIGATION</span><h2 id="command-palette-title">Where to?</h2></div>
-        <button type="button" id="command-close" aria-label="Close command palette">×</button>
-      </div>
-      <label class="command-search-wrap" for="command-search">
-        <span>⌕</span>
-        <input id="command-search" type="search" placeholder="Search projects, tools, sections..." autocomplete="off">
-        <kbd>ESC</kbd>
-      </label>
-      <div class="command-results" id="command-results">
-        <p class="command-group-label">JUMP TO</p>
-        <button type="button" class="command-item" data-command-item data-command-target="#academy"><span class="command-item-icon">✿</span><span><b>STEAMer ACADEMY</b><small>Featured project</small></span><kbd>↵</kbd></button>
-        <button type="button" class="command-item" data-command-item data-command-target="#work"><span class="command-item-icon">⌘</span><span><b>Project shelf</b><small>Find repositories and builds</small></span><kbd>↵</kbd></button>
-        <button type="button" class="command-item" data-command-item data-command-target="#workbench"><span class="command-item-icon">⌁</span><span><b>Arch / Hyprland workbench</b><small>System setup and Glass Studio</small></span><kbd>↵</kbd></button>
-        <button type="button" class="command-item" data-command-item data-command-target="#toolbox"><span class="command-item-icon">{ }</span><span><b>Developer utilities</b><small>JSON, text, focus timer and task board</small></span><kbd>↵</kbd></button>
-        <button type="button" class="command-item" data-command-item data-command-target="#lab"><span class="command-item-icon">$_</span><span><b>Interactive terminal</b><small>Try the portfolio CLI</small></span><kbd>↵</kbd></button>
-        <button type="button" class="command-item" data-command-item data-command-target="#pulse"><span class="command-item-icon">◉</span><span><b>GitHub activity</b><small>Public profile and recent events</small></span><kbd>↵</kbd></button>
-        <p class="command-group-label">QUICK ACTIONS</p>
-        <button type="button" class="command-item" data-command-item data-command-action="theme"><span class="command-item-icon">◐</span><span><b>Switch colour theme</b><small>Toggle light / dark</small></span><kbd>↵</kbd></button>
-        <button type="button" class="command-item" data-command-item data-command-action="motion"><span class="command-item-icon">✧</span><span><b>Show animated reference</b><small>Return to the supplied visual</small></span><kbd>↵</kbd></button>
-        <a class="command-item" data-command-item href="https://github.com/SaOYaD-SZN" target="_blank" rel="noopener noreferrer"><span class="command-item-icon">GH</span><span><b>Open GitHub profile</b><small>Repositories and source code</small></span><kbd>↗</kbd></a>
-        <p class="command-empty" id="command-empty" hidden>No matching commands. Try another word.</p>
-      </div>
-      <div class="command-palette-footer"><span><kbd>CTRL</kbd> <kbd>K</kbd> OPEN</span><span>LOCAL SEARCH / NO TRACKING</span></div>
-    </div>
-  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
