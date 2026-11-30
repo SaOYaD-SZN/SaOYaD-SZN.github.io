@@ -89,6 +89,7 @@
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           </button>
+          <button class="command-trigger" id="command-trigger" type="button" aria-label="Open quick command palette" title="Quick commands (Ctrl or Command + K)"><span>⌘</span><kbd>K</kbd></button>
           <a class="nav-cta" href="#connect">Say hello <span>↗</span></a>
         </div>
       </div>
@@ -505,16 +506,6 @@
             <a class="night-drive-credit" href="https://unsplash.com/photos/a-sporty-car-is-racing-on-a-highway-at-night-ZG6CgTVo8Jk" target="_blank" rel="noopener noreferrer">PHOTO / UNSPLASH ↗</a>
             <img class="night-drive-car night-drive-gif" src="https://images.unsplash.com/photo-1622572068980-c152421e9f22?auto=format&amp;fit=crop&amp;w=1900&amp;q=88" alt="A dark sporty car moving through a city at night beneath cool city lights" width="1900" height="1267" loading="lazy" decoding="async">
           </div>
-            <figure class="behance-motion-card">
-              <a href="https://mir-s3-cdn-cf.behance.net/project_modules/source/46f37945885079.584030cfd603d.gif" target="_blank" rel="noopener noreferrer" aria-label="Open the original animated Behance visual reference">
-                <img class="behance-motion-gif" src="https://mir-s3-cdn-cf.behance.net/project_modules/source/46f37945885079.584030cfd603d.gif" alt="Animated visual reference supplied from Behance" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                <span class="behance-motion-overlay">
-                  <small>BEHANCE / MOTION REFERENCE</small>
-                  <strong>Movement with atmosphere</strong>
-                  <i>Open original ↗</i>
-                </span>
-              </a>
-            </figure>
           </div>
         </div>
       </div>
@@ -703,6 +694,22 @@
     <div class="shell footer-bottom"><span>© <span id="year"></span> SaOYaD</span><span>HTML · CSS · JavaScript</span><span>Bangladesh · UTC+6</span></div>
   </footer>
 
+  <div class="command-backdrop" id="command-backdrop" hidden>
+    <section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title" aria-describedby="command-help">
+      <div class="command-head">
+        <span class="command-mark">⌘</span>
+        <div><strong id="command-title">Quick command</strong><small>Jump around the workspace</small></div>
+        <kbd>ESC</kbd>
+      </div>
+      <label class="command-search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="command-search" type="search" placeholder="Search pages, projects, actions…" autocomplete="off" spellcheck="false">
+        <kbd>↵</kbd>
+      </label>
+      <div class="command-list" id="command-list" role="listbox" aria-label="Available commands"></div>
+      <p class="command-help" id="command-help"><span>↑ ↓</span> Navigate <span>↵</span> Open <span>ESC</span> Close</p>
+    </section>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
 </body>
