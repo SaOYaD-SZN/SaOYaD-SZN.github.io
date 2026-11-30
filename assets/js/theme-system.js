@@ -332,21 +332,7 @@ class EnhancedThemeManager {
           logoClickCount = 0;
         }, 2000);
       });
-    }
-
-    // Console drift command
-    window.drift = () => {
-      if (window.bmwDrift) {
-        console.log('🏎️ Initiating drift sequence...');
-        window.bmwDrift.trigger();
-      } else {
-        console.log('🏎️ BMW M4 not ready yet!');
-      }
-    };
-
-    // Konami code for BMW parade
-    this.setupKonamiCode();
-  }
+    }}
 
   activateRainbowTheme() {
     console.log('🌈 Rainbow mode activated!');
@@ -371,38 +357,6 @@ class EnhancedThemeManager {
     }, 10000);
   }
 
-  setupKonamiCode() {
-    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let konamiIndex = 0;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === konamiCode[konamiIndex]) {
-        konamiIndex++;
-        if (konamiIndex === konamiCode.length) {
-          this.activateBMWParade();
-          konamiIndex = 0;
-        }
-      } else {
-        konamiIndex = 0;
-      }
-    });
-  }
-
-  activateBMWParade() {
-    console.log('🏁 BMW M4 PARADE ACTIVATED! 🏁');
-    
-    if (!window.bmwDrift) {
-      console.log('BMW drift animation not available');
-      return;
-    }
-
-    // Trigger multiple BMW animations with delays
-    for (let i = 0; i < 5; i++) {
-      setTimeout(() => {
-        window.bmwDrift.trigger();
-      }, i * 1000);
-    }
-  }
 }
 
 // Auto-initialize
