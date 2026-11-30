@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+<title id="title">Blue Hour developer workspace</title><desc id="desc">An original anime-inspired midnight workspace overlooking a moonlit ocean, with a glowing laptop and flowing water-like light trails.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071521"/><stop offset=".58" stop-color="#102b3a"/><stop offset="1" stop-color="#193b4a"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#21536a"/><stop offset=".45" stop-color="#0b2b3b"/><stop offset="1" stop-color="#061521"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b8edf5" stop-opacity=".22"/><stop offset=".5" stop-color="#397d91" stop-opacity=".06"/><stop offset="1" stop-color="#071521" stop-opacity=".5"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#1b3a4b"/><stop offset="1" stop-color="#07141f"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="0"><stop stop-color="#77d4e5"/><stop offset="1" stop-color="#b6eef1"/></linearGradient>
+ <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#244c65"/><stop offset=".5" stop-color="#122c43"/><stop offset="1" stop-color="#713d51"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#f1fbf5"/><stop offset=".72" stop-color="#bde4e8"/><stop offset="1" stop-color="#84bbc9" stop-opacity=".1"/></radialGradient>
+ <radialGradient id="glow"><stop stop-color="#82d8e9" stop-opacity=".4"/><stop offset="1" stop-color="#82d8e9" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+ <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#d9f8f6" opacity=".22"/></pattern>
+</defs>
+<rect width="1200" height="850" fill="url(#sky)"/>
+<ellipse cx="830" cy="260" rx="360" ry="245" fill="url(#glow)" filter="url(#blur)"/>
+<circle cx="868" cy="207" r="91" fill="url(#moon)"/>
+<circle cx="868" cy="207" r="122" fill="none" stroke="#c9edf0" stroke-opacity=".13"/>
+<g fill="#e8fcf8" opacity=".7">
+ <circle cx="126" cy="118" r="1.8"/><circle cx="222" cy="210" r="1.2"/><circle cx="370" cy="100" r="1.4"/><circle cx="518" cy="168" r="1.1"/><circle cx="1052" cy="105" r="1.7"/><circle cx="1094" cy="280" r="1.2"/><circle cx="690" cy="92" r="1.2"/><circle cx="1002" cy="385" r="1.1"/><circle cx="286" cy="330" r="1.4"/>
+</g>
+<path d="M0 438 105 370 194 402 301 333 397 392 508 340 622 403 730 350 822 399 930 318 1037 384 1122 340 1200 390V610H0Z" fill="#102b3a"/>
+<path d="M0 496Q135 435 260 479T520 472T770 457T1030 468T1200 443V850H0Z" fill="url(#sea)"/>
+<path d="M0 548Q160 505 315 548T645 535T940 528T1200 520" fill="none" stroke="#8adce5" stroke-opacity=".32" stroke-width="3"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M-60 600C130 500 220 700 420 600S730 505 900 600s220 90 390-15" stroke="#6ecbd9" stroke-opacity=".55" stroke-width="4"/>
+ <path d="M-40 645C140 560 260 735 420 650S710 560 880 650s230 75 390-5" stroke="#a6edf0" stroke-opacity=".34" stroke-width="2"/>
+ <path d="M40 700C190 645 285 755 455 690s290-65 440 0 190 35 310-5" stroke="#3b9bb4" stroke-opacity=".65" stroke-width="3"/>
+ <path d="M-30 755C150 688 265 810 440 738s260-60 400 5 230 36 390-10" stroke="#7dd9e4" stroke-opacity=".22" stroke-width="2"/>
+</g>
+<g opacity=".72" fill="#071824">
+ <path d="M50 480v-86h24v86m-37-79h50v10H37zM87 480v-58h15v58m-24-54h33v8H78z"/>
+ <path d="M1055 469v-70h17v70m-27-64h38v9h-38zM1100 471v-48h13v48m-20-44h27v7h-27z"/>
+</g>
+<path d="M0 775Q240 735 455 772T860 765T1200 748V850H0Z" fill="#07131d"/>
+<rect x="38" y="36" width="1124" height="778" rx="24" fill="url(#glass)" stroke="#bcecf1" stroke-opacity=".26" stroke-width="2"/>
+<path d="M38 66h1124M38 762h1124" stroke="#c5f0f1" stroke-opacity=".17"/>
+<path d="M83 68v687m1034-687v687" stroke="#c5f0f1" stroke-opacity=".09"/>
+<g transform="translate(80 560)">
+ <ellipse cx="310" cy="210" rx="300" ry="30" fill="#020a11" opacity=".58"/>
+ <path d="M34 135h560l-45 42H78Z" fill="#142b39" stroke="#7fbac7" stroke-opacity=".32"/>
+ <path d="M67 128h497l-10 13H78Z" fill="#294858"/>
+ <path d="M150 0h345q18 0 18 18v111H132V18q0-18 18-18Z" fill="#091722" stroke="#8dc9d3" stroke-opacity=".55" stroke-width="3"/>
+ <rect x="147" y="15" width="351" height="98" rx="6" fill="url(#screen)"/>
+ <path d="M178 40h118M178 55h75M178 70h152" stroke="#8bd9e4" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+ <path d="M178 88h95" stroke="#d58b9a" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+ <circle cx="472" cy="31" r="3" fill="#a8e8e8"/>
+ <path d="M310 113h16l18 15h-53Z" fill="#365e6c"/>
+ <g fill="#6ba6b4" opacity=".45"><rect x="105" y="148" width="395" height="4" rx="2"/><rect x="126" y="158" width="355" height="3" rx="2"/></g>
+ <path d="M0 177h618" stroke="#9bdbe1" stroke-opacity=".12" stroke-width="2"/>
+</g>
+<g transform="translate(850 485)">
+ <path d="M-30 225q-8-80 20-133 27-50 70-50 53 0 67 58 11 47 8 125Z" fill="url(#cloth)" stroke="#8abdc8" stroke-opacity=".38" stroke-width="3"/>
+ <path d="M-4 100q30-45 65-45 25 0 48 26l15 65q-55 38-129 0Z" fill="#143349"/>
+ <path d="M54 65q30 2 55 29l-21 47-65-38Z" fill="#713e52" opacity=".85"/>
+ <path d="M18 50q-4-48 26-58 44-14 58 30l-8 28-67 15Z" fill="#08121b"/>
+ <path d="M5 34q22-35 62-30" fill="none" stroke="#162b38" stroke-width="17" stroke-linecap="round"/>
+ <path d="M-2 222q-18 24-45 34m165-38q26 12 45 32" fill="none" stroke="#0a1924" stroke-width="22" stroke-linecap="round"/>
+ <path d="M92 126q25 5 40 22" fill="none" stroke="#a6dce2" stroke-opacity=".35" stroke-width="2"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <path d="M720 590c90-72 150-72 220-8 62 57 105 56 178-3" stroke="#b1edf0" stroke-opacity=".62" stroke-width="5"/>
+ <path d="M690 620c98-60 165-56 237 12 62 58 105 51 168 10" stroke="#65c5d5" stroke-opacity=".62" stroke-width="3"/>
+ <path d="M680 657c86-44 157-37 225 17" stroke="#c0f2f2" stroke-opacity=".28" stroke-width="2"/>
+</g>
+<rect width="1200" height="850" fill="url(#grain)" opacity=".22"/>
+<rect width="1200" height="850" fill="none" stroke="#d3f6f4" stroke-opacity=".16" stroke-width="16"/>
+</svg>
