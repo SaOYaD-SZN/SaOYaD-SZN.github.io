@@ -189,40 +189,50 @@ html[data-theme=light] .anime-interest-card{background:rgba(255,255,255,.72)}
  .site-header{backdrop-filter:blur(16px)}.reveal{transform:translate3d(0,20px,0)}
  .project-card.reveal:nth-child(n),.feature-card.reveal:nth-child(n),.utility-card.reveal:nth-child(n){transition-delay:0ms}
 }
-/* Real anime film footage: official embeds, never copied or rehosted. */
-.cinematic-screen{
- aspect-ratio:16/9!important;height:auto!important;min-height:0!important;position:relative;display:block;
- overflow:hidden;border:1px solid rgba(173,232,237,.32);background:#02070c;
- box-shadow:0 30px 90px rgba(0,7,13,.48),0 0 70px rgba(76,177,199,.16);
+/* Full-viewport ambient MP4 background. It has no visible player UI. */
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
 }
-.cinematic-screen .film-scene,.cinematic-screen>img{position:absolute;inset:0;width:100%;height:100%}
-.cinematic-screen iframe,.film-iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;background:#02070c}
-.cinematic-screen>img{object-fit:cover}
-.cinematic-screen [hidden],.film-scene[hidden]{display:none!important}
-.cinematic-screen .desktop-image-caption{top:12px;bottom:auto;z-index:4;pointer-events:none;text-shadow:0 2px 10px #000}
-.cinematic-screen .desktop-image-caption span{color:#b6eef0}
-.cinematic-screen .desktop-image-caption strong{font-size:clamp(12px,1.5vw,16px)}
-.film-source-tag{
- position:absolute;z-index:3;top:14px;right:14px;padding:6px 9px;border:1px solid rgba(199,241,241,.3);
- border-radius:999px;background:rgba(2,13,21,.72);color:#d8f7f2;
- font:9px "DM Mono",monospace;letter-spacing:.09em;pointer-events:none
+.site-video-background {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #04131f;
 }
-html[data-theme=light] .film-source-tag{background:rgba(2,13,21,.76);color:#e7fbf6}
-.scene-switcher-head{color:var(--muted)}
-.scene-dot-tide{background:linear-gradient(135deg,#70c8dd,#e6f6ed)}
-.film-visual{aspect-ratio:16/9!important;min-height:0!important;height:auto!important;position:relative;overflow:hidden;border:1px solid var(--line-strong);background:#02070c}
-.film-visual::after{pointer-events:none}
-.film-iframe{position:absolute;inset:0}
-.film-source-note{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:10px 2px 0;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.08em}
-.film-source-note span:first-child{color:#91dce4}
-@media(max-width:760px){
- .cinematic-screen{aspect-ratio:16/9!important}
- .cinematic-screen .desktop-image-caption{top:8px;left:10px;right:10px}
- .film-source-tag{top:auto;bottom:10px;right:10px;font-size:8px}
- .film-source-note{font-size:8px}
+.site-video-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3,14,22,.72), rgba(3,14,22,.62)),
+    radial-gradient(ellipse at 50% 14%, rgba(75,166,187,.11), transparent 56%);
 }
-
-html[data-scene=film]{--scene-glow:rgba(55,153,180,.22);--scene-accent:#b2eef0}
-.cinematic-screen::after{pointer-events:none}
-.cinematic-screen .desktop-image-caption{background:linear-gradient(90deg,rgba(1,9,15,.64),transparent);padding:8px 10px;border-radius:8px}
-.film-visual::after{pointer-events:none}
+.site-video-background video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: .28;
+  filter: saturate(.82) contrast(1.04) brightness(.7);
+}
+html[data-theme=light] .site-video-background::after {
+  background: linear-gradient(180deg, rgba(237,247,246,.82), rgba(237,247,246,.86));
+}
+html[data-theme=light] .site-video-background video {
+  opacity: .16;
+  filter: saturate(.72) contrast(1.02) brightness(.92);
+}
+@media (max-width: 760px) {
+  .site-video-background video { opacity: .2; }
+  html[data-theme=light] .site-video-background video { opacity: .12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-video-background video { display: none; }
+}
