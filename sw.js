@@ -1,4 +1,4 @@
-const CACHE_NAME = "saoyad-studio-v46";
+const CACHE_NAME = "saoyad-studio-v47";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const APP_SHELL = [
   "./assets/cover-neovim.svg",
   "./assets/cover-wallpapers.svg",
   "./assets/midnight-sakura.svg",
+  "./assets/anime-skyline.png",
 ];
 
 const cacheResponse = async (request, response) => {
