@@ -8,31 +8,6 @@ This document outlines all the cutting-edge features added to transform the port
 
 ## 🎨 Visual Enhancements
 
-### 1. **BMW M4 Drift Animation** 🏎️
-
-An animated BMW M4 that drifts across the hero section on page load!
-
-**Features:**
-- SVG-based BMW M4 illustration with drift stance
-- Smooth left-to-right animation with drift angle
-- Smoke particle trail following the car
-- Tire skid marks that fade in/out
-- Neon underglow effect (cyan/purple gradient)
-- Headlight beam effects
-- Mobile-optimized simplified version
-- Respects `prefers-reduced-motion`
-
-**How to Trigger:**
-- Automatically triggers when hero section comes into view
-- Can be manually triggered via console: `window.bmwDrift.trigger()`
-- **Easter Egg**: Konami code triggers a BMW parade (↑↑↓↓←→←→BA)
-
-**Files:**
-- `assets/animations/bmw-m4.svg` - Car illustration
-- `assets/js/bmw-animation.js` - Animation controller
-
----
-
 ### 2. **Enhanced Logo Animation** ✨
 
 The logo.avif profile picture now has premium animations:
@@ -194,7 +169,6 @@ Toggle between full experience and optimized performance:
 - Disables cursor trail
 - Disables 3D card effects
 - Reduces animation complexity
-- Disables BMW drift animation
 - Maintains 60fps guarantee
 
 **How to Use:**
@@ -213,21 +187,10 @@ Toggle between full experience and optimized performance:
 **How to Activate:** Click the logo 5 times quickly (within 2 seconds)
 **Effect:** Logo cycles through rainbow colors for 10 seconds
 
-### 2. **BMW Parade** 🏁
-**How to Activate:** Konami code: `↑ ↑ ↓ ↓ ← → ← → B A`
-**Effect:** Triggers 5 BMW M4 drift animations in sequence
-
-### 3. **Console Drift Command** 🏎️
-**How to Activate:** Type `drift()` in browser console
-**Effect:** Manually triggers a BMW drift animation
-
----
-
 ## 📱 Mobile Optimizations
 
 All features are mobile-optimized:
 
-- **BMW Animation**: Simplified (straight line, no drift angle)
 - **Particles**: Reduced count (50% on mobile)
 - **3D Effects**: Touch-based tilt instead of mouse
 - **Cursor Trail**: Disabled on mobile/touch devices
@@ -272,9 +235,7 @@ New animations available via CSS classes:
 SaOYaD-SZN.github.io/
 ├── assets/
 │   ├── animations/
-│   │   └── bmw-m4.svg          # BMW car illustration
 │   ├── js/
-│   │   ├── bmw-animation.js    # BMW drift controller
 │   │   ├── 3d-effects.js       # 3D card tilt system
 │   │   ├── particle-engine.js  # Advanced particles
 │   │   ├── cursor-trail.js     # Custom cursor
@@ -348,9 +309,6 @@ All features respect accessibility standards:
 All systems are exposed on the `window` object for manual control:
 
 ```javascript
-// BMW Drift Animation
-window.bmwDrift.trigger()        // Manually trigger drift
-
 // Particle Engine
 window.particleEngine.destroy()  // Stop particles
 window.particleEngine.init()     // Restart particles
@@ -377,7 +335,6 @@ window.performanceMode.toggle()  // Toggle performance mode
 Potential future additions:
 
 - [ ] Sound effects toggle
-- [ ] More BMW car variants (M3, M5)
 - [ ] Custom particle shapes
 - [ ] More theme variants
 - [ ] Advanced gesture controls
