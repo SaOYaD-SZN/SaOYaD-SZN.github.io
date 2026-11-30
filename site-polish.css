@@ -471,6 +471,7 @@ html[data-theme="light"] .connect-copy h2 em {
 html[data-theme="light"] .after-hours-copy {
   background: linear-gradient(90deg, #f8f5fb 0%, rgba(248,245,251,.97) 49%, rgba(248,245,251,.68) 72%, transparent 100%);
 }
+.after-hours-copy > *:not(.anime-interest-card) { position: relative; z-index: 2; }
 .after-hours-copy .eyebrow { color: var(--pink); }
 .after-hours-copy h2 {
   max-width: 580px;
@@ -499,7 +500,7 @@ html[data-theme="light"] .after-hours-copy {
   position: absolute;
   z-index: 1;
   inset: 0 0 0 auto;
-  width: 58%;
+  width: 54%;
   height: 100%;
   display: block;
   overflow: hidden;
