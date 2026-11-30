@@ -648,29 +648,24 @@
 
 
   const initImageFallbacks = () => {
-    $$("img").forEach(image => {
+    $("img").forEach(image => {
       const markUnavailable = () => {
-        const frame = image.closest(".desktop-image, .project-visual, .workbench-shot, .behance-motion-card");
+        const frame = image.closest(".desktop-image, .project-visual, .workbench-shot, .behance-motion-card, .anime-interest-card");
         if (frame) frame.classList.add("has-image-fallback");
         image.dataset.failed = "true";
       };
+      const useFallback = () => {
+        if (!image.dataset.fallback || image.dataset.usingFallback) return false;
+        image.dataset.usingFallback = "true";
+        if (image.dataset.fallbackAlt) image.alt = image.dataset.fallbackAlt;
+        image.src = image.dataset.fallback;
+        return true;
+      };
       image.addEventListener("error", () => {
-        if (image.id === "hero-scene-image" && image.dataset.fallback && !image.dataset.usingFallback) {
-          image.dataset.usingFallback = "true";
-          image.src = image.dataset.fallback;
-          image.alt = "Local illustrated fallback for the animated portfolio visual";
-          return;
-        }
+        if (useFallback()) return;
         markUnavailable();
       });
-      if (image.complete && image.naturalWidth === 0) {
-        if (image.id === "hero-scene-image" && image.dataset.fallback && !image.dataset.usingFallback) {
-          image.dataset.usingFallback = "true";
-          image.src = image.dataset.fallback;
-        } else {
-          markUnavailable();
-        }
-      }
+      if (image.complete && image.naturalWidth === 0 && !useFallback()) markUnavailable();
     });
   };
 
@@ -898,11 +893,11 @@
     });
 
     const snippets={
-      venv:{language:"BASH",code:"python -m venv .venv\\nsource .venv/bin/activate"},
-      pip:{language:"BASH",code:"python -m pip install --upgrade pip\\npython -m pip install -r requirements.txt"},
-      git:{language:"BASH",code:"git status --short\\ngit log --oneline -5\\ngit branch --show-current"},
-      node:{language:"BASH",code:"npm init -y\\nnpm install\\nnpm run dev"},
-      ignore:{language:"GITIGNORE",code:"__pycache__/\\n*.py[cod]\\n.venv/\\nnode_modules/\\n.env\\n.DS_Store"}
+      venv:{language:"BASH",code:"python -m venv .venv\nsource .venv/bin/activate"},
+      pip:{language:"BASH",code:"python -m pip install --upgrade pip\npython -m pip install -r requirements.txt"},
+      git:{language:"BASH",code:"git status --short\ngit log --oneline -5\ngit branch --show-current"},
+      node:{language:"BASH",code:"npm init -y\nnpm install\nnpm run dev"},
+      ignore:{language:"GITIGNORE",code:"__pycache__/\n*.py[cod]\n.venv/\nnode_modules/\n.env\n.DS_Store"}
     };
     const select=$("#snippet-select"),snippetOutput=$("#snippet-output"),snippetLanguage=$("#snippet-language");
     const renderSnippet=()=>{
