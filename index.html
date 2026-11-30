@@ -583,6 +583,74 @@
             <div class="contrast-badges"><span id="contrast-aa">AA normal · —</span><span id="contrast-large">AA large · —</span><span id="contrast-aaa">AAA · —</span></div>
             <p class="utility-hint">WCAG contrast: 4.5:1 normal text, 3:1 large text, 7:1 enhanced.</p>
           </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">↔</span><span>05 / ENCODER STUDIO</span><span class="utility-local">LOCAL</span></div>
+            <h3>Encode. Decode. Move safely.</h3>
+            <p>Convert text to Base64 or encode URL components. Unicode is supported.</p>
+            <label class="field-label" for="codec-mode">TRANSFORM</label>
+            <select id="codec-mode" class="utility-select">
+              <option value="base64-encode">Base64 · encode</option><option value="base64-decode">Base64 · decode</option>
+              <option value="url-encode">URL component · encode</option><option value="url-decode">URL component · decode</option>
+            </select>
+            <label class="field-label" for="codec-input">INPUT TEXT</label>
+            <textarea id="codec-input" class="utility-textarea" spellcheck="false" placeholder="Type or paste text here…"></textarea>
+            <div class="utility-actions"><button type="button" class="utility-button utility-button-primary" id="codec-run">Convert</button><button type="button" class="utility-button" id="codec-clear">Clear</button></div>
+            <div class="utility-result-head"><span>RESULT</span><span id="codec-status" class="utility-status" role="status" aria-live="polite">Ready</span></div>
+            <pre class="utility-output" id="codec-output">Your encoded result will appear here.</pre>
+            <button type="button" class="utility-copy" id="codec-copy">Copy result ↗</button>
+          </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">¶</span><span>06 / MARKDOWN PREVIEW</span><span class="utility-local">SAFE PREVIEW</span></div>
+            <h3>Write once. See it take shape.</h3>
+            <p>Preview headings, lists, quotes, emphasis and code. Raw HTML is shown as text.</p>
+            <label class="field-label" for="markdown-input">MARKDOWN</label>
+            <textarea id="markdown-input" class="utility-textarea markdown-input" spellcheck="false"># A little idea
+
+A good README makes a project easier to understand.
+
+- **Clear purpose**
+- *Useful examples*
+- A friendly start
+
+> Build thoughtfully. Keep learning.
+
+&#96;&#96;&#96;python
+print("hello, world")
+&#96;&#96;&#96;</textarea>
+            <div class="utility-result-head"><span>LIVE PREVIEW</span><span class="utility-status">LOCAL RENDER</span></div>
+            <div class="markdown-preview" id="markdown-preview" aria-live="polite"></div>
+            <p class="utility-hint">This is a lightweight Markdown preview, not a full CommonMark implementation.</p>
+          </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">◈</span><span>07 / CSS GRADIENT STUDIO</span><span class="utility-local">DESIGN</span></div>
+            <h3>Find a colour mood.</h3>
+            <p>Shape a gradient, preview it instantly, and copy the CSS for your next interface.</p>
+            <div class="gradient-preview" id="gradient-preview" aria-label="Live CSS gradient preview"></div>
+            <div class="gradient-controls">
+              <label class="color-control"><span>FIRST COLOUR</span><input id="gradient-a" type="color" value="#a98add"><code id="gradient-a-value">#A98ADD</code></label>
+              <label class="color-control"><span>SECOND COLOUR</span><input id="gradient-b" type="color" value="#f0bfd9"><code id="gradient-b-value">#F0BFD9</code></label>
+            </div>
+            <label class="field-label" for="gradient-angle">ANGLE <output id="gradient-angle-value" for="gradient-angle">135°</output></label>
+            <input class="gradient-angle" id="gradient-angle" type="range" min="0" max="360" step="1" value="135">
+            <pre class="utility-output gradient-code" id="gradient-code">background: linear-gradient(135deg, #A98ADD, #F0BFD9);</pre>
+            <button type="button" class="utility-copy" id="gradient-copy">Copy CSS ↗</button>
+          </article>
+          <article class="utility-card">
+            <div class="utility-topline"><span class="utility-icon">⌘</span><span>08 / DEVELOPER SNIPPETS</span><span class="utility-local">QUICK COPY</span></div>
+            <h3>Keep the useful commands close.</h3>
+            <p>Small starter snippets for Python, Git, JavaScript and project setup.</p>
+            <label class="field-label" for="snippet-select">CHOOSE A SNIPPET</label>
+            <select id="snippet-select" class="utility-select">
+              <option value="venv">Python · create a virtual environment</option>
+              <option value="pip">Python · install dependencies</option>
+              <option value="git">Git · inspect recent work</option>
+              <option value="node">Node.js · start a project</option>
+              <option value="ignore">Git · starter .gitignore</option>
+            </select>
+            <pre class="utility-output snippet-output" id="snippet-output"></pre>
+            <div class="snippet-meta"><span id="snippet-language">BASH</span><span>EDIT BEFORE RUNNING</span></div>
+            <button type="button" class="utility-copy" id="snippet-copy">Copy snippet ↗</button>
+          </article>
         </div>
         <p class="toolbox-footnote"><span>✿</span> Private by design: your input is processed locally and is not uploaded. Refreshing clears the fields.</p>
       </div>
