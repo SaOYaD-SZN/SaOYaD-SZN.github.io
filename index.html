@@ -51,7 +51,7 @@
     }
   }
   </script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media1.tenor.com https://raw.githubusercontent.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media1.tenor.com https://raw.githubusercontent.com; media-src 'self' https://freestockfootagearchive.com; connect-src 'self' https://api.github.com; manifest-src 'self'; upgrade-insecure-requests;">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/avif" href="./logo.avif">
   <link rel="apple-touch-icon" href="./logo.avif">
@@ -67,6 +67,11 @@
   <meta name="google-site-verification" content="860VBeMoxd3OVEVpWiBD7SAgKVPwOp6Ib5i500SeIvE" />
 </head>
 <body>
+  <div class="site-video-background" aria-hidden="true">
+    <video id="site-background-video" autoplay muted loop playsinline preload="metadata">
+      <source src="https://freestockfootagearchive.com/wp-content/uploads/2019/01/digital_water_motion_background.mp4" type="video/mp4">
+    </video>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -139,27 +144,16 @@
         <div class="desktop-frame">
           <div class="frame-top">
             <span class="window-dots"><i></i><i></i><i></i></span>
-            <span>DEMON SLAYER / CINEMA SCREEN</span>
-            <span class="frame-code">01 / 04</span>
+            <span>ARCH LINUX / PERSONAL WORKSPACE</span>
+            <span class="frame-code">01 / 01</span>
           </div>
-          <div class="desktop-image cinematic-screen" id="hero-screen" aria-label="Official Demon Slayer film footage and personal desktop scene">
-            <div class="film-scene" id="hero-film-scene">
-              <iframe id="hero-film-frame" src="https://www.youtube-nocookie.com/embed/nevkJ50ho74?rel=0&amp;modestbranding=1&amp;playsinline=1" data-src="https://www.youtube-nocookie.com/embed/nevkJ50ho74?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Demon Slayer: Infinity Castle I — Giyu Tomioka official Aniplex USA clip" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-              <span class="film-source-tag">OFFICIAL ANIPLEX USA FOOTAGE</span>
-            </div>
-            <img id="hero-scene-image" hidden src="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/review/0.png" data-image-terminal="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/review/0.png" alt="Screenshot of my real Arch Linux and Hyprland desktop setup" width="1920" height="1080" loading="lazy" decoding="async">
-            <span class="desktop-image-caption"><span id="hero-scene-label">DEMON SLAYER / INFINITY CASTLE I</span><strong id="hero-scene-copy">Giyu Tomioka · Official scene <b>↗</b></strong></span>
+          <div class="desktop-image cinematic-screen" id="hero-screen" aria-label="A screenshot of my Arch Linux and Hyprland workspace">
+            <img id="hero-scene-image" src="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/review/0.png" data-image-terminal="https://raw.githubusercontent.com/SaOYaD-SZN/Hyprland-Dots/main/review/0.png" alt="Screenshot of my real Arch Linux and Hyprland desktop setup" width="1920" height="1080" loading="lazy" decoding="async">
+            <span class="desktop-image-caption"><span>ARCH LINUX / WAYLAND</span><strong>My real workspace</strong></span>
           </div>
           <div class="frame-bottom">
-            <span><i class="mini-live"></i> OFFICIAL ANIPLEX USA VIDEO</span>
-            <span>GIYU TOMIOKA / INFINITY CASTLE</span>
-          </div>
-        </div>
-        <div class="scene-switcher" id="scene-switcher" aria-label="Choose the portfolio scene">
-          <div class="scene-switcher-head"><span>01 / CHOOSE YOUR FRAME</span><span id="scene-caption">Official anime footage · Giyu Tomioka</span></div>
-          <div class="scene-controls" role="group" aria-label="Portfolio scene">
-            <button class="scene-choice is-active" type="button" data-scene="film" aria-pressed="true"><i class="scene-dot scene-dot-tide"></i><span>Giyu film scene</span></button>
-            <button class="scene-choice" type="button" data-scene="terminal" data-alt="Screenshot of my real Arch Linux and Hyprland desktop setup" aria-pressed="false"><i class="scene-dot scene-dot-terminal"></i><span>My workspace</span></button>
+            <span><i class="mini-live"></i> REAL WORKSPACE</span>
+            <span>HYPRLAND / NEOVIM</span>
           </div>
         </div>
         <div class="art-note note-top"><span class="note-icon">水</span><span><b>Quiet focus</b><small>learning in public</small></span></div>
@@ -505,10 +499,14 @@
             <a class="text-link" href="#work">Back to the things I’m building <span>↓</span></a>
           </div>
           <div class="after-hours-visuals">
-            <div class="anime-night-visual film-visual" aria-label="Official Demon Slayer Infinity Castle movie trailer">
-              <iframe class="film-iframe" src="https://www.youtube-nocookie.com/embed/OG3Ain0TW6g?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Demon Slayer: Kimetsu no Yaiba Infinity Castle I — official Aniplex USA trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <div class="anime-night-visual" role="img" aria-label="Illustrated midnight city beneath a glowing moon">
+              <div class="anime-night-stars" aria-hidden="true"></div>
+              <div class="anime-night-moon" aria-hidden="true"></div>
+              <div class="anime-night-city" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <span class="anime-night-signature">MIDNIGHT SAKURA / NIGHT SCENE</span>
+              <div class="anime-night-caption"><span>WATER-INSPIRED ART DIRECTION</span><b>Blue hour, after dark</b></div>
+              <div class="anime-night-shimmer" aria-hidden="true"></div>
             </div>
-            <p class="film-source-note"><span>OFFICIAL ANIPLEX USA TRAILER</span><span>Embedded from YouTube · not rehosted</span></p>
           </div>
         </div>
       </div>
@@ -849,7 +847,7 @@ print("hello, world")
       <p>Made with curiosity, late-night ideas, and a lot of learning.</p>
       <a class="back-to-top" href="#top">Back to the top ↑</a>
     </div>
-    <div class="shell footer-bottom"><span>© <span id="year"></span> SaOYaD</span><span>HTML · CSS · JavaScript</span><span>Bangladesh · UTC+6</span></div>
+    <div class="shell footer-bottom"><span>© <span id="year"></span> SaOYaD</span><span>HTML · CSS · JavaScript</span><span>Bangladesh · UTC+6</span><span>Background motion: <a href="https://freestockfootagearchive.com/digital-water/" target="_blank" rel="noopener noreferrer">Digital Water · freestockfootagearchive.com</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div>
   </footer>
 
   <div class="command-backdrop" id="command-backdrop" hidden>
