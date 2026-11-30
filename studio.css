@@ -476,3 +476,165 @@ html[data-theme="light"] .timestamp-fields input { color-scheme: light; }
   }
   .hero h1 em,.art-note,.art-sparkle { animation:none!important; }
 }
+
+
+/* Readability pass: no essential interface text should feel like fine print. */
+:root {
+  --muted: #d0c5dc;
+  --dim: #aa9fb8;
+  --line: rgba(228,207,255,.17);
+  --line-strong: rgba(228,207,255,.31);
+}
+html[data-theme="light"] {
+  --muted: #594d66;
+  --dim: #6d607a;
+  --line: rgba(66,46,88,.17);
+  --line-strong: rgba(66,46,88,.3);
+}
+body { font-size: 16px; line-height: 1.78; }
+
+.nav-links a,.nav-cta { font-size: 12px; }
+.eyebrow { font-size: 10px; letter-spacing: .12em; }
+.hero-intro { font-size: 11px; letter-spacing: .12em; }
+.hero-tags span { font-size: 10px; }
+.hero-now,.hero-now-label { font-size: 11px; }
+.frame-top,.frame-bottom,.desktop-image-caption span { font-size: 10px; letter-spacing: .08em; }
+.art-sticker { font-size: 10px; }
+.art-note b { font-size: 12px; }
+.art-note small { font-size: 11px; }
+.hero-motto,.scroll-cue,.ticker-track span { font-size: 10px; letter-spacing: .09em; }
+.release-pill { font-size: 10px; }
+.academy-brandline { font-size: 12px; }
+.source-status-copy b { font-size: 10px; }
+.source-status-copy small { font-size: 11px; }
+.source-status-tag { font-size: 9px; }
+.stack-line>span,.stack-line b { font-size: 10px; letter-spacing: .06em; }
+.preview-kicker,.preview-command { font-size: 10px; }
+.preview-badge { font-size: 10px; }
+.preview-card strong { font-size: 12px; }
+.preview-card small { font-size: 11px; }
+.preview-foot { font-size: 9px; }
+.academy-stat span { font-size: 12px; }
+.fine-print { font-size: 11px; line-height: 1.65; }
+.feature-number { font-size: 10px; letter-spacing: .07em; }
+.feature-card p { font-size: 13px; line-height: 1.75; }
+
+.project-search input { font-size: 13px; }
+.project-search kbd { font-size: 10px; }
+.filter { font-size: 11px; }
+.project-status { font-size: 11px; }
+.visual-label { font-size: 9px; }
+.hoshiko-caption { font-size: 10px; }
+.project-type { font-size: 9px; }
+.project-content>p { font-size: 13px; line-height: 1.75; }
+.project-tags span { font-size: 10px; }
+.project-meta { font-size: 10px; }
+.project-actions>a { font-size: 11px; }
+.copy-command { font-size: 10px; }
+.tool-row>div>span { font-size: 10px; letter-spacing: .06em; }
+.tool-row small { font-size: 12px; }
+.tool-index { font-size: 10px; }
+.now-note p { font-size: 12px; }
+.learning-label,.learning-index { font-size: 10px; }
+.learning-card p { font-size: 12px; }
+.about-card-top { font-size: 10px; }
+.about-card>p { font-size: 12px; }
+.about-fact { font-size: 11px; }
+.about-fact span,.about-card-foot { font-size: 9px; letter-spacing: .06em; }
+.command-chips button { font-size: 10px; }
+.terminal-bar { font-size: 10px; }
+.terminal-bar button { font-size: 9px; }
+.terminal-output { font-size: 12px; }
+.terminal-form input { font-size: 12px; }
+.terminal-hint { font-size: 9px; color: var(--muted); letter-spacing: .04em; }
+.api-status { font-size: 10px; }
+.stat-tile>span { font-size: 9px; letter-spacing: .06em; }
+.activity-heading>div>span { font-size: 9px; }
+.activity-heading>a { font-size: 11px; }
+.activity-copy strong { font-size: 12px; }
+.activity-copy span { font-size: 11px; }
+.activity-date { font-size: 9px; }
+.activity-placeholder,.data-note { font-size: 11px; }
+.social-grid b { font-size: 12px; }
+.social-grid small { font-size: 11px; }
+.footer-main>p { font-size: 12px; }
+.back-to-top { font-size: 11px; }
+.footer-bottom { font-size: 9px; letter-spacing: .03em; }
+
+.toolbox-stamp { font-size: 9px; }
+.utility-topline { font-size: 10px; letter-spacing: .07em; }
+.utility-local { font-size: 9px; }
+.utility-card>p:not(.utility-hint) { font-size: 13px; line-height: 1.7; }
+.field-label,.utility-result-head>span:first-child { font-size: 10px; letter-spacing: .07em; }
+.utility-textarea { font-size: 12px; line-height: 1.7; }
+.text-input { font-size: 13px; }
+.utility-select { font-size: 12px; }
+.utility-button { min-height: 38px; padding-inline: 12px; font-size: 11px; }
+.utility-actions-wrap .utility-button { font-size: 10px; }
+.utility-status { font-size: 10px; }
+.utility-output { font-size: 12px; line-height: 1.7; }
+.utility-copy { font-size: 11px; }
+.text-metrics { font-size: 10px; }
+.text-metrics b { font-size: 12px; }
+.utility-hint { font-size: 11px; line-height: 1.65; }
+.timer-label { font-size: 10px; }
+.timer-subtitle { font-size: 11px; }
+.timer-preset { font-size: 10px; }
+.color-control>span { font-size: 10px; letter-spacing: .06em; }
+.color-control code { font-size: 10px; }
+.contrast-preview>span { font-size: 9px; }
+.contrast-preview small { font-size: 11px; }
+.contrast-result span { font-size: 11px; }
+.contrast-badges span { font-size: 9px; }
+.toolbox-footnote { font-size: 11px; line-height: 1.6; }
+
+.education-kicker { font-size: 10px; letter-spacing: .08em; }
+.education-status { font-size: 10px; }
+.education-card-copy p { font-size: 11px; }
+.education-index { font-size: 10px; }
+.education-stamp small { font-size: 9px; }
+.anime-night-caption span,.anime-night-signature { font-size: 10px; letter-spacing: .08em; }
+.scene-switcher-head span:first-child,.scene-switcher-head span:last-child { font-size: 10px; letter-spacing: .06em; }
+.scene-choice { font-size: 10px; }
+.command-head small { font-size: 10px; }
+.command-head kbd,.command-search-wrap kbd,.command-option kbd { font-size: 10px; }
+.command-option-copy strong { font-size: 12px; }
+.command-option-copy small { font-size: 11px; }
+.command-help { font-size: 10px; }
+.toast { font-size: 12px; }
+
+.tool-search input { font-size: 13px; }
+.tool-filter { font-size: 10px; }
+.tool-count { font-size: 10px; letter-spacing: .04em; }
+.palette-swatch code { font-size: 9px; }
+.shadow-control { font-size: 11px; }
+.shadow-control output { font-size: 10px; }
+.shadow-color { font-size: 10px; }
+.utility-text-input { font-size: 12px; }
+.timestamp-result span { font-size: 10px; }
+.timestamp-result strong { font-size: 11px; }
+.meta-counts { font-size: 9px; }
+.meta-search-preview small { font-size: 10px; }
+.meta-search-preview p { font-size: 12px; }
+
+@media(max-width:760px) {
+  .nav-links a { font-size: 12px; }
+  .utility-grid { grid-template-columns: 1fr; }
+  .project-content>p,.feature-card p,.utility-card>p:not(.utility-hint) { font-size: 13px; }
+  .terminal-output { font-size: 12px; }
+}
+@media(max-width:540px) {
+  body { font-size: 15px; }
+  .hero-tags span,.scene-choice,.filter { font-size: 10px; }
+  .hero-motto,.scroll-cue { font-size: 9px; }
+  .preview-card small { font-size: 10px; }
+  .academy-stat span { font-size: 11px; }
+  .tool-row small,.learning-card p { font-size: 11px; }
+  .terminal-output { font-size: 11px; }
+  .activity-date { font-size: 9px; }
+  .social-grid small { font-size: 10px; }
+  .footer-bottom { font-size: 9px; }
+  .utility-textarea { font-size: 12px; }
+  .utility-actions-wrap .utility-button { font-size: 10px; }
+  .utility-hint,.toolbox-footnote { font-size: 11px; }
+}
