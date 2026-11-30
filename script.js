@@ -764,6 +764,11 @@
       { title:"Text workbench", detail:"Clean text and inspect word / character counts", icon:"Aa", action:()=>{const node=$("#text-input");node?.closest(".utility-card")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});window.setTimeout(()=>node?.focus(),250);} },
       { title:"Focus timer", detail:"Start a calm Pomodoro-style work session", icon:"25", action:()=>$("#timer-display")?.closest(".utility-card")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
       { title:"Colour contrast lab", detail:"Check accessible text and background contrast", icon:"◒", action:()=>$("#contrast-preview")?.closest(".utility-card")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"Text encoder", detail:"Base64 and URL encode or decode locally", icon:"↔", action:()=>focusTool("#codec-input") },
+      { title:"Markdown preview", detail:"Preview headings, lists and code without raw HTML", icon:"¶", action:()=>focusTool("#markdown-input") },
+      { title:"CSS gradient studio", detail:"Build and copy a custom CSS gradient", icon:"◈", action:()=>focusTool("#gradient-copy") },
+      { title:"Developer snippets", detail:"Copy Python, Git and Node starter commands", icon:"⌘", action:()=>focusTool("#snippet-select") },
+      { title:"Pause decorative motion", detail:"Reduce animated movement across the site", icon:"Ⅱ", action:()=>$("#motion-toggle")?.click() },
       { title:"Interactive terminal", detail:"Try help, stack, projects or open <name>", icon:"$_", action:()=>{const node=$("#terminal-input");$("#lab")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});window.setTimeout(()=>node?.focus(),350);} },
       { title:"About me", detail:"Background, learning & interests", icon:"♡", action:()=>$("#about")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
       { title:"Contact & socials", detail:"Find me around the web", icon:"↗", action:()=>$("#connect")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
@@ -829,6 +834,177 @@
     render();
   };
 
+
+  const focusTool = selector => {
+    const node = $(selector);
+    node?.closest(".utility-card")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"center"});
+    window.setTimeout(()=>node?.focus(),280);
+  };
+
+  const initExtraTools = () => {
+    const mode=$("#codec-mode"), input=$("#codec-input"), output=$("#codec-output"), status=$("#codec-status");
+    let lastResult="";
+    const setStatus=(node,message,kind)=>{
+      if(!node)return;
+      node.textContent=message;
+      node.classList.toggle("is-error",kind==="error");
+      node.classList.toggle("is-good",kind==="good");
+    };
+    const utf8ToBase64=value=>{
+      const bytes=new TextEncoder().encode(value);
+      let binary="";
+      for(let offset=0;offset<bytes.length;offset+=0x8000)binary+=String.fromCharCode(...bytes.subarray(offset,offset+0x8000));
+      return btoa(binary);
+    };
+    const base64ToUtf8=value=>{
+      const binary=atob(value.replace(/\\s+/g,""));
+      const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
+      return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+    };
+    $("#codec-run")?.addEventListener("click",()=>{
+      const raw=input?.value??"";
+      if(!raw.trim()){lastResult="";if(output)output.textContent="Add some text to convert.";setStatus(status,"Nothing to convert","error");return;}
+      try{
+        const action=mode?.value||"base64-encode";
+        if(action==="base64-encode")lastResult=utf8ToBase64(raw);
+        else if(action==="base64-decode")lastResult=base64ToUtf8(raw);
+        else if(action==="url-encode")lastResult=encodeURIComponent(raw);
+        else if(action==="url-decode")lastResult=decodeURIComponent(raw);
+        else throw new Error("Choose a supported conversion.");
+        if(output)output.textContent=lastResult;
+        setStatus(status,"Conversion complete","good");
+      }catch(error){
+        lastResult="";
+        if(output)output.textContent=error instanceof Error?error.message:"Could not convert this input.";
+        setStatus(status,"Check the input and try again","error");
+      }
+    });
+    $("#codec-clear")?.addEventListener("click",()=>{
+      if(input)input.value="";
+      if(output)output.textContent="Your encoded result will appear here.";
+      lastResult="";setStatus(status,"Ready");input?.focus();
+    });
+    $("#codec-copy")?.addEventListener("click",async()=>{
+      if(!lastResult){setStatus(status,"Convert something first","error");return;}
+      try{await copyText(lastResult);showToast("Result copied ✿");}
+      catch{setStatus(status,"Clipboard unavailable","error");}
+    });
+
+    const markdownInput=$("#markdown-input"), markdownPreview=$("#markdown-preview");
+    const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const inlineMarkdown=value=>escapeHtml(value)
+      .replace(/\\x60([^\\x60]+)\\x60/g,"<code>$1</code>")
+      .replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>")
+      .replace(/\\*(.+?)\\*/g,"<em>$1</em>");
+    const renderMarkdown=source=>{
+      const lines=source.replace(/\\r\\n?/g,"\\n").split("\\n");
+      const parts=[];let paragraph=[];let list=[];let code=[];let inCode=false;
+      const flushParagraph=()=>{if(paragraph.length){parts.push("<p>"+paragraph.map(inlineMarkdown).join("<br>")+"</p>");paragraph=[];}};
+      const flushList=()=>{if(list.length){parts.push("<ul>"+list.map(item=>"<li>"+inlineMarkdown(item)+"</li>").join("")+"</ul>");list=[];}};
+      for(const line of lines){
+        if(/^\\s*\\x60{3}/.test(line)){
+          flushParagraph();flushList();
+          if(inCode){parts.push("<pre><code>"+escapeHtml(code.join("\\n"))+"</code></pre>");code=[];inCode=false;}
+          else inCode=true;
+          continue;
+        }
+        if(inCode){code.push(line);continue;}
+        const heading=line.match(/^(#{1,3})\\s+(.+)$/);
+        const item=line.match(/^\\s*[-*]\\s+(.+)$/);
+        const quote=line.match(/^>\\s?(.*)$/);
+        if(!line.trim()){flushParagraph();flushList();continue;}
+        if(heading){flushParagraph();flushList();const level=heading[1].length+2;parts.push("<h"+level+">"+inlineMarkdown(heading[2])+"</h"+level+">");}
+        else if(item){flushParagraph();list.push(item[1]);}
+        else if(quote){flushParagraph();flushList();parts.push("<blockquote>"+inlineMarkdown(quote[1])+"</blockquote>");}
+        else{flushList();paragraph.push(line);}
+      }
+      if(inCode)parts.push("<pre><code>"+escapeHtml(code.join("\\n"))+"</code></pre>");
+      flushParagraph();flushList();
+      return parts.join("")||"<p class='markdown-empty'>Your preview will appear here.</p>";
+    };
+    const updateMarkdown=()=>{if(markdownInput&&markdownPreview)markdownPreview.innerHTML=renderMarkdown(markdownInput.value);};
+    markdownInput?.addEventListener("input",updateMarkdown);updateMarkdown();
+
+    const colorA=$("#gradient-a"),colorB=$("#gradient-b"),angle=$("#gradient-angle"),preview=$("#gradient-preview"),gradientCode=$("#gradient-code");
+    const updateGradient=()=>{
+      if(!colorA||!colorB||!angle||!preview||!gradientCode)return;
+      const cssValue="linear-gradient("+angle.value+"deg, "+colorA.value.toUpperCase()+", "+colorB.value.toUpperCase()+")";
+      preview.style.background=cssValue;
+      gradientCode.textContent="background: "+cssValue+";";
+      $("#gradient-a-value").textContent=colorA.value.toUpperCase();
+      $("#gradient-b-value").textContent=colorB.value.toUpperCase();
+      $("#gradient-angle-value").textContent=angle.value+"°";
+    };
+    [colorA,colorB,angle].forEach(node=>node?.addEventListener("input",updateGradient));
+    updateGradient();
+    $("#gradient-copy")?.addEventListener("click",async()=>{
+      try{await copyText(gradientCode?.textContent||"");showToast("Gradient CSS copied ✿");}
+      catch{showToast("Clipboard unavailable in this browser.");}
+    });
+
+    const snippets={
+      venv:{language:"BASH",code:"python -m venv .venv\\nsource .venv/bin/activate"},
+      pip:{language:"BASH",code:"python -m pip install --upgrade pip\\npython -m pip install -r requirements.txt"},
+      git:{language:"BASH",code:"git status --short\\ngit log --oneline -5\\ngit branch --show-current"},
+      node:{language:"BASH",code:"npm init -y\\nnpm install\\nnpm run dev"},
+      ignore:{language:"GITIGNORE",code:"__pycache__/\\n*.py[cod]\\n.venv/\\nnode_modules/\\n.env\\n.DS_Store"}
+    };
+    const select=$("#snippet-select"),snippetOutput=$("#snippet-output"),snippetLanguage=$("#snippet-language");
+    const renderSnippet=()=>{
+      const item=snippets[select?.value]||snippets.venv;
+      if(snippetOutput)snippetOutput.textContent=item.code;
+      if(snippetLanguage)snippetLanguage.textContent=item.language;
+    };
+    select?.addEventListener("change",renderSnippet);renderSnippet();
+    $("#snippet-copy")?.addEventListener("click",async()=>{
+      try{await copyText(snippetOutput?.textContent||"");showToast("Snippet copied ✿");}
+      catch{showToast("Clipboard unavailable in this browser.");}
+    });
+  };
+
+  const initMotionToggle = () => {
+    const button=$("#motion-toggle");
+    if(!button)return;
+    let paused=false;
+    try{paused=localStorage.getItem("saoyad-studio-motion-paused")==="true";}catch{}
+    const apply=value=>{
+      paused=value;
+      document.documentElement.classList.toggle("motion-paused",paused);
+      button.setAttribute("aria-pressed",String(paused));
+      button.setAttribute("aria-label",paused?"Resume decorative motion":"Pause decorative motion");
+      button.title=paused?"Resume decorative motion":"Pause decorative motion";
+      button.textContent=paused?"▶":"Ⅱ";
+      try{localStorage.setItem("saoyad-studio-motion-paused",String(paused));}catch{}
+    };
+    button.addEventListener("click",()=>apply(!paused));
+    apply(paused);
+  };
+
+  const initLocalClock = () => {
+    const clock=$("#local-clock");
+    if(!clock)return;
+    const update=()=>{
+      const now=new Date();
+      clock.textContent=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit"}).format(now);
+      clock.dateTime=now.toISOString();
+      clock.title=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    };
+    update();window.setInterval(update,15000);
+  };
+
+  const initAmbientMotion = () => {
+    const art=$(".anime-night-visual");
+    if(!art||reducedMotion()||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+    art.addEventListener("pointermove",event=>{
+      const rect=art.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      art.style.setProperty("--art-shift-x",(x*10).toFixed(2)+"px");
+      art.style.setProperty("--art-shift-y",(y*8).toFixed(2)+"px");
+    });
+    art.addEventListener("pointerleave",()=>{art.style.setProperty("--art-shift-x","0px");art.style.setProperty("--art-shift-y","0px");});
+  };
+
   const initServiceWorker = () => {
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => {
@@ -845,6 +1021,10 @@
     initTheme();
     initSceneSwitcher();
     initToolbox();
+    initExtraTools();
+    initMotionToggle();
+    initLocalClock();
+    initAmbientMotion();
     initImageFallbacks();
     initNavigation();
     initScroll();
