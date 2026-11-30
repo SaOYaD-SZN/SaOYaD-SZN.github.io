@@ -638,3 +638,26 @@ body { font-size: 16px; line-height: 1.78; }
   .utility-actions-wrap .utility-button { font-size: 10px; }
   .utility-hint,.toolbox-footnote { font-size: 11px; }
 }
+
+
+/* Hero tagline: keep the line under the name readable in every browser/theme.
+   The earlier gradient-clipped text could render nearly invisible on some setups. */
+.hero h1 em {
+  display: inline-block;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #eadfff !important;
+  -webkit-text-fill-color: #eadfff !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 22px rgba(205, 182, 255, .2);
+  font-style: normal;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .hero h1 em {
+  color: #5c3e80 !important;
+  -webkit-text-fill-color: #5c3e80 !important;
+  text-shadow: 0 2px 18px rgba(92, 62, 128, .12);
+}
