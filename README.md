@@ -31,13 +31,13 @@ The STEAMer ACADEMY source code is not hosted in this repository. The portfolio 
 
 ### Interactive features
 
-- Responsive navigation, dark/light themes, a persistent pause-motion control, and reduced-motion support
+- Responsive navigation, dark/light themes, a persistent pause-motion control, reduced-motion support, and polished scroll-reveal transitions
 - Project search and category filters
 - Copy-to-clipboard clone commands
-- Browser-only JSON formatter, text cleaner/counter, focus timer, WCAG contrast checker, Base64/URL encoder, safe Markdown preview, CSS gradient studio, and copyable developer snippets
+- Searchable, category-filtered browser toolbox with 13 local-first tools: JSON formatter, text cleaner/counter, focus timer, WCAG contrast checker, Base64/URL encoder, safe Markdown preview, CSS gradient and shadow studios, colour palette generator, UUID v4 generator, Unix timestamp converter, SEO meta preview, and copyable developer snippets
 - A local portfolio terminal for navigating the site (it does not execute operating-system commands)
 - Public GitHub profile statistics and activity loaded through GitHub's API, with a saved fallback where available
-- Keyboard-first command palette (Ctrl/⌘ + K), live local clock, cursor-aware artwork, scroll progress, and PWA/offline navigation support
+- Keyboard-first command palette (Ctrl/⌘ + K), live local clock, cursor-aware artwork, scroll progress, interactive card lighting, and PWA/offline navigation support
 
 ## Technology
 
@@ -59,7 +59,9 @@ There is no package manager or build step in the current static-site setup.
 .
 ├── index.html              # Page structure and metadata
 ├── styles.css              # Main visual system and responsive styles
+├── studio.css               # Refined visual layer and toolbox styles
 ├── script.js               # Navigation, utilities, project filters, API data
+├── studio.js                # Local-first palette, shadow, UUID, timestamp and SEO tools
 ├── assets/
 │   ├── animations/         # Local animation artwork
 │   ├── css/                # Additional stylesheets
