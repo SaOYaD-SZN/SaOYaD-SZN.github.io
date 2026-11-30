@@ -453,3 +453,26 @@ html[data-theme="light"] .timestamp-fields input { color-scheme: light; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .project-card,.feature-card,.utility-card,.engineering-card,.education-card { will-change: auto; }
 }
+
+
+/* Pointer-aware light: a small highlight that follows the cursor, never the content. */
+.project-card,.feature-card,.engineering-card,.utility-card { position:relative; isolation:isolate; }
+.project-card::before,.feature-card::before,.engineering-card::before,.utility-card::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(290px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(201,170,255,.13),transparent 64%);
+  transition:opacity .28s ease;
+}
+.project-card:hover::before,.feature-card:hover::before,.engineering-card:hover::before,.utility-card:hover::after { opacity:1; }
+.project-card>*,.feature-card>*,.engineering-card>*,.utility-card>* { position:relative; z-index:1; }
+@media(prefers-reduced-motion:reduce) {
+  .feature-card:hover,.engineering-card:hover,.education-card:hover,.button:hover,.hero-tags span:hover {
+    transform:none!important;
+  }
+  .hero h1 em,.art-note,.art-sparkle { animation:none!important; }
+}
