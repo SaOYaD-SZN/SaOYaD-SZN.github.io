@@ -675,7 +675,7 @@ body {
 .nav-links a,.nav-cta { font-size: 11px; }
 
 .hero {
-  min-height: min(760px, calc(100svh - 76px));
+  min-height: min(700px, calc(100svh - 76px));
   padding-top: clamp(44px, 6vw, 82px);
   padding-bottom: 12px;
   gap: clamp(24px, 4vw, 58px);
@@ -761,4 +761,27 @@ html[data-theme="light"] .hero h1 em {
   .hero-actions .button { min-height: 43px; }
   .section-heading { margin-bottom: 24px; }
   .utility-card { padding: 16px; }
+}
+
+
+/* Keep the long page composed: less empty height, tighter cards, calmer depth. */
+.section { padding: clamp(64px, 7vw, 100px) 0; }
+.academy-panel,.after-hours-panel,.connect-panel { border-radius: 24px; }
+.academy-panel { gap: clamp(22px, 3.2vw, 40px); padding: clamp(22px, 3.4vw, 38px); }
+.academy-main h3 { font-size: clamp(2.05rem, 3.7vw, 3.25rem); line-height: 1.05; }
+.feature-grid { gap: 12px; margin-top: 26px; }
+.feature-card { min-height: 180px; padding: 19px; border-radius: 18px; }
+.project-grid { gap: 17px; }
+.project-card { border-radius: 20px; box-shadow: 0 13px 38px rgba(0,0,0,.13); }
+.desktop-frame { border-radius: 23px; box-shadow: 0 27px 72px rgba(0,0,0,.27), 0 0 48px color-mix(in srgb,var(--scene-glow) 60%,transparent); }
+.workbench-shot,.anime-night-visual { border-radius: 20px; box-shadow: 0 20px 56px rgba(0,0,0,.17); }
+@media (max-width: 760px) {
+  .section { padding: 62px 0; }
+  .academy-panel { padding: 22px; border-radius: 21px; }
+  .academy-main h3 { font-size: clamp(2rem, 6.5vw, 2.85rem); }
+  .feature-card { min-height: 0; }
+}
+@media (max-width: 540px) {
+  .section { padding: 54px 0; }
+  .feature-card { padding: 17px; }
 }
