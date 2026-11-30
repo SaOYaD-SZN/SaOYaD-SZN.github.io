@@ -1876,7 +1876,7 @@ body {
 .gradient-controls .color-control { min-width:0; }
 .environment-clock { font-variant-numeric:tabular-nums; }
 html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after {
-  animation-play-state:paused!important; scroll-behavior:auto!important;
+  animation-play-state:paused!important; transition-duration:0s!important; scroll-behavior:auto!important;
 }
 @media(max-width:1000px) { .utility-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:760px) {
