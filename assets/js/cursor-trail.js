@@ -1,4 +1,4 @@
-// Custom Cursor with BMW M4 Trail
+// Custom Cursor with Particle Trail
 class CursorTrail {
   constructor() {
     this.cursorDot = null;
