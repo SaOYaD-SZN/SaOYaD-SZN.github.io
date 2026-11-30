@@ -758,7 +758,7 @@
       { title:"Featured project", detail:"STEAMer ACADEMY INFINITY", icon:"✿", action:()=>$("#academy")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
       { title:"Browse projects", detail:"Search the project shelf", icon:"⌘", action:()=>$("#work")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
       { title:"Linux workbench", detail:"Arch Linux · Hyprland · Neovim", icon:"$_", action:()=>$("#workbench")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
-      { title:"After dark", detail:"Anime atmosphere & automotive design", icon:"☾", action:()=>$("#after-hours")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"After dark", detail:"Anime night skies and creative storytelling", icon:"☾", action:()=>$("#after-hours")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
       { title:"Developer playground", detail:"Browser-based tools & experiments", icon:"⌁", action:()=>$("#lab")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
       { title:"JSON formatter", detail:"Format, minify and validate JSON locally", icon:"{}", action:()=>{const node=$("#json-input");node?.closest(".utility-card")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});window.setTimeout(()=>node?.focus(),250);} },
       { title:"Text workbench", detail:"Clean text and inspect word / character counts", icon:"Aa", action:()=>{const node=$("#text-input");node?.closest(".utility-card")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});window.setTimeout(()=>node?.focus(),250);} },
