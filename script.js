@@ -661,11 +661,6 @@
         caption: "Quiet focus · Workbench mode",
         label: "ARCH LINUX / WAYLAND",
         title: "A workspace made to tinker"
-      },
-      overdrive: {
-        caption: "Night drive · Overdrive mode",
-        label: "AFTER DARK / NIGHT DRIVE",
-        title: "Beautiful machines. Endless roads."
       }
     };
     const heroImage = $("#hero-scene-image");
