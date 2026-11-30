@@ -650,21 +650,44 @@
   const initSceneSwitcher = () => {
     const wrapper = $("#scene-switcher");
     if (!wrapper) return;
-    const scenes = { motion: true, wallpaper: true, linux: true };
-    const heroImage = $("#desktop-wallpaper");
+    const caption = $("#scene-caption");
+    const scenes = {
+      sakura: {
+        caption: "Midnight Sakura · Workspace mode",
+        label: "ARCH LINUX / MIDNIGHT SAKURA",
+        title: "A cozy corner to build things"
+      },
+      terminal: {
+        caption: "Quiet focus · Workbench mode",
+        label: "ARCH LINUX / WAYLAND",
+        title: "A workspace made to tinker"
+      },
+      overdrive: {
+        caption: "Night drive · Overdrive mode",
+        label: "AFTER DARK / NIGHT DRIVE",
+        title: "Beautiful machines. Endless roads."
+      }
+    };
+    const heroImage = $("#hero-scene-image");
+    const heroLabel = $("#hero-scene-label");
+    const heroCopy = $("#hero-scene-copy");
     const buttons = Array.from(wrapper.querySelectorAll("[data-scene]"));
     buttons.forEach(button => {
       button.addEventListener("click", () => {
         const scene = button.dataset.scene;
-        if (!scenes[scene]) return;
+        const content = scenes[scene];
+        if (!content) return;
+        document.documentElement.dataset.scene = scene;
         buttons.forEach(option => {
           const active = option === button;
           option.classList.toggle("is-active", active);
           option.setAttribute("aria-pressed", String(active));
         });
+        if (caption) caption.textContent = content.caption;
+        if (heroLabel) heroLabel.textContent = content.label;
+        if (heroCopy) heroCopy.firstChild.textContent = content.title + " ";
         if (heroImage) {
-          const key = "image" + scene[0].toUpperCase() + scene.slice(1);
-          const imageSource = heroImage.dataset[key];
+          const imageSource = heroImage.dataset["image" + scene[0].toUpperCase() + scene.slice(1)];
           if (imageSource) {
             delete heroImage.dataset.usingFallback;
             heroImage.src = imageSource;
@@ -675,22 +698,6 @@
     });
   };
 
-  const initLocalClock = () => {
-    const clock = $("#local-clock");
-    if (!clock) return;
-    const update = () => {
-      const time = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Dhaka",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      }).format(new Date());
-      clock.textContent = "UTC+6 · " + time;
-    };
-    update();
-    window.setInterval(update, 30000);
-  };
-
   const initImageFallbacks = () => {
     $$("img").forEach(image => {
       const markUnavailable = () => {
@@ -699,16 +706,16 @@
         image.dataset.failed = "true";
       };
       image.addEventListener("error", () => {
-        if (image.id === "desktop-wallpaper" && image.dataset.fallback && !image.dataset.usingFallback) {
+        if (image.id === "hero-scene-image" && image.dataset.fallback && !image.dataset.usingFallback) {
           image.dataset.usingFallback = "true";
           image.src = image.dataset.fallback;
-          image.alt = "Anime-inspired wallpaper from my own collection";
+          image.alt = "Local illustrated fallback for the animated portfolio visual";
           return;
         }
         markUnavailable();
       });
       if (image.complete && image.naturalWidth === 0) {
-        if (image.id === "desktop-wallpaper" && image.dataset.fallback && !image.dataset.usingFallback) {
+        if (image.id === "hero-scene-image" && image.dataset.fallback && !image.dataset.usingFallback) {
           image.dataset.usingFallback = "true";
           image.src = image.dataset.fallback;
         } else {
@@ -759,7 +766,6 @@
     if (edition) edition.textContent = String(new Date().getFullYear());
     initTheme();
     initSceneSwitcher();
-    initLocalClock();
     initToolbox();
     initImageFallbacks();
     initNavigation();
