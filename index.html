@@ -82,13 +82,14 @@
           <a href="#work">Projects</a>
           <a href="#workbench">Linux desk</a>
           <a href="#after-hours">After dark</a>
-          <a href="#lab">Playground</a>
+          <a href="#toolbox">Tools</a><a href="#lab">Terminal</a>
           <a href="#about">About</a>
         </div>
         <div class="nav-actions">
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           </button>
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Pause decorative motion" aria-pressed="false" title="Pause decorative motion">Ⅱ</button>
           <button class="command-trigger" id="command-trigger" type="button" aria-label="Open quick command palette" title="Quick commands (Ctrl or Command + K)"><span>⌘</span><kbd>K</kbd></button>
           <a class="nav-cta" href="#connect">Say hello <span>↗</span></a>
         </div>
@@ -102,7 +103,7 @@
         <div class="eyebrow"><span class="eyebrow-sparkle">✳</span> PERSONAL WORKSPACE <span class="eyebrow-slash">/</span> <span id="edition-year">2026</span> EDITION</div>
         <p class="hero-intro">STUDENT DEVELOPER <span class="wave" aria-hidden="true">✦</span> CODE · SYSTEMS · CREATIVE TECH</p>
         <h1 id="hero-title">SaOYaD.<br><em>Where code meets curiosity.</em></h1>
-        <p class="hero-lead">I build Python-powered projects, shape my own Linux workspace, and explore how thoughtful software comes together. Somewhere between an expressive interface, an anime-lit city at midnight and the beauty of carefully crafted interfaces — that’s where my curiosity lives.</p>
+        <p class="hero-lead">I build Python-powered projects, shape my own Linux workspace, and explore how thoughtful software comes together. I’m drawn to expressive interfaces, anime-lit city nights, and the small details that make digital experiences feel alive.</p>
         <div class="hero-tags" aria-label="Areas of interest">
           <span>Python</span><span>JavaScript</span><span>Arch Linux</span><span>Hyprland</span><span>Neovim</span>
         </div>
@@ -111,6 +112,7 @@
           <span><b>OS</b> Arch Linux</span>
           <span><b>WM</b> Hyprland</span>
           <span><b>EDITOR</b> Neovim</span>
+          <span class="environment-clock"><b>LOCAL TIME</b> <time id="local-clock">--:--</time></span>
         </div>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work <span>↘</span></a>
@@ -497,10 +499,10 @@
             <a class="text-link" href="#work">Back to the things I’m building <span>↓</span></a>
           </div>
           <div class="after-hours-visuals">
-            <div class="anime-night-visual" aria-label="An original moonlit anime-inspired cityscape with stars and soft violet light">
-              <div class="anime-night-stars" aria-hidden="true"></div>
-              <div class="anime-night-moon" aria-hidden="true"></div>
-              <div class="anime-night-city" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="anime-night-visual" aria-label="Original illustrated violet city beneath a luminous moon, framed by cherry blossoms">
+              <img class="anime-night-art" src="./assets/midnight-sakura.svg" alt="Original Midnight Sakura artwork: a dreamy violet city under a luminous moon, cherry blossom branches and a quiet river" width="1200" height="900" loading="lazy" decoding="async">
+              <span class="anime-night-shimmer" aria-hidden="true"></span>
+              <div class="anime-night-petals" aria-hidden="true"><i style="--x:9%;--delay:-2s;--duration:13s"></i><i style="--x:24%;--delay:-8s;--duration:16s"></i><i style="--x:39%;--delay:-5s;--duration:12s"></i><i style="--x:57%;--delay:-11s;--duration:17s"></i><i style="--x:73%;--delay:-4s;--duration:14s"></i><i style="--x:88%;--delay:-9s;--duration:15s"></i></div>
               <div class="anime-night-caption"><span>AFTER HOURS / MIDNIGHT SAKURA</span><b>A QUIETER KIND OF INSPIRATION</b></div>
               <span class="anime-night-signature" aria-hidden="true">✦ 夢 / YUME</span>
             </div>
@@ -514,8 +516,8 @@
         <div class="section-heading toolbox-heading">
           <div>
             <p class="eyebrow"><span>06</span> THE USEFUL CORNER</p>
-            <h2 id="toolbox-title">A few tools.<br><em>Actually useful.</em></h2>
-            <p class="section-lead">Small utilities for everyday coding and focused work. No sign-in, no uploads — everything below runs in your browser.</p>
+            <h2 id="toolbox-title">A creative toolkit.<br><em>Built to be useful.</em></h2>
+            <p class="section-lead">A little browser-based studio for writing, coding, design, and focused work. No account and no uploads — your inputs stay on this device.</p>
           </div>
           <span class="toolbox-stamp">MADE TO<br>BE USED <b>✿</b></span>
         </div>
