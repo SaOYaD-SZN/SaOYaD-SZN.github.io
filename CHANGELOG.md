@@ -1,5 +1,13 @@
 # Changelog - Portfolio Website Transformation to 2026 Standards
 
+## [2026-11-30] — Studio refinement
+
+- Refined the visual system with a softer midnight-sakura glow, clearer hierarchy, calmer glass surfaces, and motion that respects reduced-motion preferences.
+- Fixed selector collection bugs that could interrupt navigation highlighting, scroll reveals, text actions, and focus-timer setup.
+- Added a searchable and category-filtered 13-tool browser studio.
+- Added colour palette, CSS shadow, UUID v4, Unix timestamp, and SEO meta-preview utilities.
+- Updated the service-worker cache and project documentation for the new local assets.
+
 ## [2.0.0] - 2026-02-14
 
 ### 🎉 Major Release - Complete Website Transformation
