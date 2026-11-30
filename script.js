@@ -652,18 +652,22 @@
     if (!wrapper) return;
     const caption = $("#scene-caption");
     const scenes = {
-      tide: {
-        caption: "Blue hour · Waterline mode",
-        label: "ARCH LINUX / BLUE HOUR",
-        title: "A calm place to build with intent"
+      film: {
+        kind: "film",
+        caption: "Official anime footage · Giyu Tomioka",
+        label: "DEMON SLAYER / INFINITY CASTLE I",
+        title: "Giyu Tomioka · Official scene"
       },
       terminal: {
-        caption: "Deep focus · Workbench mode",
+        kind: "image",
+        caption: "My real setup · Arch Linux and Hyprland",
         label: "ARCH LINUX / WAYLAND",
         title: "A workspace made to tinker"
       }
     };
     const heroImage = $("#hero-scene-image");
+    const filmScene = $("#hero-film-scene");
+    const filmFrame = $("#hero-film-frame");
     const heroLabel = $("#hero-scene-label");
     const heroCopy = $("#hero-scene-copy");
     const buttons = Array.from(wrapper.querySelectorAll("[data-scene]"));
@@ -681,13 +685,24 @@
         if (caption) caption.textContent = content.caption;
         if (heroLabel) heroLabel.textContent = content.label;
         if (heroCopy) heroCopy.firstChild.textContent = content.title + " ";
-        if (heroImage) {
-          const imageSource = heroImage.dataset["image" + scene[0].toUpperCase() + scene.slice(1)];
-          if (imageSource) {
-            delete heroImage.dataset.usingFallback;
-            heroImage.src = imageSource;
+        if (content.kind === "film") {
+          if (heroImage) heroImage.hidden = true;
+          if (filmScene) filmScene.hidden = false;
+          if (filmFrame && filmFrame.getAttribute("src") === "about:blank") {
+            filmFrame.src = filmFrame.dataset.src;
           }
-          if (button.dataset.alt) heroImage.alt = button.dataset.alt;
+        } else {
+          if (filmFrame) filmFrame.src = "about:blank";
+          if (filmScene) filmScene.hidden = true;
+          if (heroImage) {
+            heroImage.hidden = false;
+            const imageSource = heroImage.dataset.imageTerminal;
+            if (imageSource) {
+              delete heroImage.dataset.usingFallback;
+              heroImage.src = imageSource;
+            }
+            if (button.dataset.alt) heroImage.alt = button.dataset.alt;
+          }
         }
       });
     });
