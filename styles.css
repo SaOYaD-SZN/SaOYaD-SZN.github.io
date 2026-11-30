@@ -1954,3 +1954,58 @@ body:after {
 
 /* The hero now has two real visual modes; keep the selector balanced. */
 .scene-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+
+/* Quick command palette — keyboard-first navigation for the whole portfolio. */
+.command-trigger {
+  display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 10px;
+  border:1px solid var(--line); border-radius:10px; background:var(--surface);
+  color:var(--muted); font:10px "DM Mono",monospace; cursor:pointer;
+  transition:border-color .2s,background .2s,color .2s,transform .2s;
+}
+.command-trigger:hover { border-color:var(--line-strong); background:var(--surface-2); color:var(--text); transform:translateY(-1px); }
+.command-trigger span { color:var(--violet); font-size:14px; }
+.command-trigger kbd { min-width:17px; padding:2px 4px; border:1px solid var(--line); border-radius:5px; font:9px "DM Mono",monospace; }
+.command-backdrop {
+  position:fixed; z-index:4000; inset:0; display:grid; place-items:start center;
+  padding: min(18vh,130px) 18px 24px; background:rgba(8,6,13,.66);
+  backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px);
+}
+.command-backdrop[hidden] { display:none; }
+.command-palette {
+  width:min(590px,100%); overflow:hidden; border:1px solid var(--line-strong);
+  border-radius:22px; background:color-mix(in srgb,var(--surface) 94%,transparent);
+  box-shadow:0 35px 110px rgba(0,0,0,.48);
+  animation:command-in .18s ease-out;
+}
+@keyframes command-in { from {opacity:0;transform:translateY(-9px) scale(.985)} to {opacity:1;transform:none} }
+.command-head { display:flex; align-items:center; gap:12px; padding:17px 19px; border-bottom:1px solid var(--line); }
+.command-mark { width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--line); border-radius:11px; background:rgba(201,170,255,.1); color:var(--violet); font-size:18px; }
+.command-head div { display:grid; flex:1; gap:1px; }
+.command-head strong { font:600 13px "Space Grotesk",sans-serif; }
+.command-head small { color:var(--dim); font:9px "DM Mono",monospace; }
+.command-head kbd,.command-search-wrap kbd { padding:4px 6px; border:1px solid var(--line); border-radius:6px; color:var(--dim); font:8px "DM Mono",monospace; }
+.command-search-wrap { display:flex; align-items:center; gap:11px; margin:14px 15px 10px; padding:0 12px; min-height:47px; border:1px solid var(--line-strong); border-radius:12px; background:var(--bg-soft); color:var(--violet); }
+.command-search-wrap input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--text); font:12px "DM Sans",sans-serif; }
+.command-search-wrap input::placeholder { color:var(--dim); }
+.command-list { max-height:min(48vh,390px); overflow:auto; padding:4px 9px 10px; }
+.command-option { width:100%; display:flex; align-items:center; gap:11px; padding:10px 11px; border:1px solid transparent; border-radius:10px; background:transparent; color:var(--text); text-align:left; cursor:pointer; }
+.command-option:hover,.command-option[aria-selected="true"] { border-color:var(--line); background:rgba(201,170,255,.09); }
+.command-option-icon { width:30px; height:30px; flex:none; display:grid; place-items:center; border:1px solid var(--line); border-radius:9px; color:var(--violet); font:12px "DM Mono",monospace; }
+.command-option-copy { display:grid; flex:1; gap:1px; }
+.command-option-copy strong { font-size:11px; font-weight:700; }
+.command-option-copy small { color:var(--dim); font-size:9px; }
+.command-option kbd { color:var(--dim); font:8px "DM Mono",monospace; }
+.command-empty { padding:23px 14px; color:var(--muted); text-align:center; font-size:11px; }
+.command-help { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin:0; padding:12px; border-top:1px solid var(--line); color:var(--dim); font:8px "DM Mono",monospace; }
+.command-help span { color:var(--violet); }
+@media(max-width:760px) {
+  .command-trigger { min-height:32px; padding-inline:8px; }
+  .command-backdrop { padding-top:9vh; }
+  .command-palette { border-radius:17px; }
+  .command-option { padding:9px; }
+}
+@media(prefers-reduced-motion:reduce) { .command-palette { animation:none; } }
+
+/* Only one automotive visual belongs in the After Dark composition. */
+.after-hours-visuals { grid-template-columns:minmax(0,1fr); max-width:620px; margin-inline:auto; }
