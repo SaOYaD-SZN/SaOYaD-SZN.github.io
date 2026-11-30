@@ -1,4 +1,4 @@
-const CACHE_NAME = "saoyad-studio-v42";
+const CACHE_NAME = "saoyad-studio-v43";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,8 +7,6 @@ const APP_SHELL = [
   "./studio.css",
   "./studio.js",
   "./blue-hour.css",
-  "./premium.css",
-  "./premium.js",
   "./hero-companion.css",
   "./hero-companion.js",
   "./site-polish.css",
