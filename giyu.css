@@ -221,3 +221,8 @@ html[data-theme=light] .film-source-tag{background:rgba(2,13,21,.76);color:#e7fb
  .film-source-tag{top:auto;bottom:10px;right:10px;font-size:8px}
  .film-source-note{font-size:8px}
 }
+
+html[data-scene=film]{--scene-glow:rgba(55,153,180,.22);--scene-accent:#b2eef0}
+.cinematic-screen::after{pointer-events:none}
+.cinematic-screen .desktop-image-caption{background:linear-gradient(90deg,rgba(1,9,15,.64),transparent);padding:8px 10px;border-radius:8px}
+.film-visual::after{pointer-events:none}
