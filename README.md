@@ -31,13 +31,13 @@ The STEAMer ACADEMY source code is not hosted in this repository. The portfolio 
 
 ### Interactive features
 
-- Responsive navigation, dark/light themes, and reduced-motion support
+- Responsive navigation, dark/light themes, a persistent pause-motion control, and reduced-motion support
 - Project search and category filters
 - Copy-to-clipboard clone commands
-- Browser-only JSON formatter, text cleaner/counter, focus timer, and colour-contrast checker
+- Browser-only JSON formatter, text cleaner/counter, focus timer, WCAG contrast checker, Base64/URL encoder, safe Markdown preview, CSS gradient studio, and copyable developer snippets
 - A local portfolio terminal for navigating the site (it does not execute operating-system commands)
 - Public GitHub profile statistics and activity loaded through GitHub's API, with a saved fallback where available
-- Scroll progress, keyboard shortcuts, and PWA/offline navigation support
+- Keyboard-first command palette (Ctrl/⌘ + K), live local clock, cursor-aware artwork, scroll progress, and PWA/offline navigation support
 
 ## Technology
 
