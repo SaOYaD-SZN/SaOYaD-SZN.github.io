@@ -240,7 +240,7 @@
       <h3>🌈 Rainbow Logo Mode</h3>
       <p>Click the logo in the navigation 5 times quickly</p>
       <div class="code-block">Effect: Logo cycles through rainbow colors for 10 seconds</div>
-      <div class="code-block">Effect: Manually triggers a  drift</div>
+
     </div>
   </div>
 
@@ -277,7 +277,7 @@
       <div class="demo-card">
         <h3>🎮 Extras</h3>
         <ul class="feature-list">
-          <li>3 Easter Eggs</li>
+          <li>One logo Easter egg</li>
           <li>Advanced Particles</li>
           <li>Animation Library</li>
           <li>Full Accessibility</li>
@@ -302,7 +302,8 @@
 
   <!-- Demo event listeners (runs after deferred scripts) -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {      // Theme cards
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme cards
       document.querySelectorAll('.theme-card[data-theme]').forEach(card => {
         const activate = () => window.enhancedTheme?.applyTheme(card.dataset.theme);
         card.addEventListener('click', activate);
