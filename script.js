@@ -981,8 +981,6 @@
   const initMotionToggle = () => {
     const button=$("#motion-toggle");
     if(!button)return;
-    const video=$("#site-background-video");
-    const prefersReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let paused=false;
     try{paused=localStorage.getItem("saoyad-studio-motion-paused")==="true";}catch{}
     const apply=value=>{
@@ -992,14 +990,6 @@
       button.setAttribute("aria-label",paused?"Resume decorative motion":"Pause decorative motion");
       button.title=paused?"Resume decorative motion":"Pause decorative motion";
       button.textContent=paused?"▶":"Ⅱ";
-      if(video){
-        if(paused||prefersReducedMotion){
-          video.pause();
-        }else{
-          const playback=video.play();
-          if(playback&&typeof playback.catch==="function")playback.catch(()=>{});
-        }
-      }
       try{localStorage.setItem("saoyad-studio-motion-paused",String(paused));}catch{}
     };
     button.addEventListener("click",()=>apply(!paused));
