@@ -1,4 +1,4 @@
-const CACHE_NAME = "saoyad-studio-v44";
+const CACHE_NAME = "saoyad-studio-v45";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -40,7 +40,8 @@ const networkFirst = async (request, fallbackKey = request) => {
     }
     return response;
   } catch {
-    const cached = await caches.match(request) || await caches.match(fallbackKey);
+    const cached = await caches.match(request, { ignoreSearch: true }) ||
+      await caches.match(fallbackKey, { ignoreSearch: true });
     return cached || Response.error();
   }
 };
