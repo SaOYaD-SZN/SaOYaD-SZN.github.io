@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Midnight Sakura</title>
+<desc id="desc">A dreamy violet city beneath a luminous moon, framed by flowering cherry branches and reflected in a quiet river.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#100d28"/><stop offset=".48" stop-color="#302452"/><stop offset="1" stop-color="#17162e"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#6e4d91" stop-opacity=".68"/><stop offset="1" stop-color="#101321"/></linearGradient>
+  <linearGradient id="moon" x2=".8" y2="1"><stop stop-color="#fff8f6"/><stop offset=".55" stop-color="#e6c9ff"/><stop offset="1" stop-color="#a98cd8"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#7961a5"/><stop offset="1" stop-color="#17182c"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#dcb8ff" stop-opacity=".38"/><stop offset="1" stop-color="#dcb8ff" stop-opacity="0"/></radialGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="bloom"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<ellipse cx="900" cy="190" rx="300" ry="260" fill="url(#glow)" filter="url(#soft)"/>
+<g fill="#fff" opacity=".84">
+  <circle cx="96" cy="108" r="2"/><circle cx="212" cy="182" r="1.6"/><circle cx="320" cy="80" r="2"/><circle cx="435" cy="158" r="1.4"/><circle cx="550" cy="90" r="1.8"/><circle cx="652" cy="202" r="1.5"/><circle cx="735" cy="70" r="2"/><circle cx="1065" cy="86" r="1.5"/><circle cx="1132" cy="244" r="2"/><circle cx="102" cy="330" r="1.5"/><circle cx="390" cy="300" r="1.4"/><circle cx="615" cy="335" r="1.8"/>
+</g>
+<g stroke="#ead9ff" stroke-width="2" opacity=".56"><path d="M180 250v18m-9-9h18"/><path d="M480 82v18m-9-9h18"/><path d="M1080 340v18m-9-9h18"/></g>
+<circle cx="900" cy="205" r="106" fill="#d7b4ff" opacity=".24" filter="url(#bloom)"/>
+<circle cx="900" cy="205" r="83" fill="url(#moon)"/>
+<g fill="#a68aca" opacity=".24"><circle cx="872" cy="178" r="17"/><circle cx="930" cy="226" r="22"/><circle cx="916" cy="164" r="9"/><circle cx="866" cy="238" r="11"/></g>
+<path d="M0 470 Q150 385 310 440 T620 432 T930 423 T1200 402 V900 H0Z" fill="#262344"/>
+<path d="M0 520 Q200 450 395 484 T760 470 T1200 450 V900 H0Z" fill="#1a1b31" opacity=".9"/>
+<g fill="#25243e" stroke="#56466e" stroke-width="2">
+  <path d="M0 456h58v-64h42v64h41v-92h46v92h38v-122h58v122h35v-75h50v75h37v-142h64v142h46v-86h51v86h30v-113h60v113h35v-65h52v65h37v-132h62v132h40v-93h51v93h37v-118h58v118h40v-70h48v70h39v-98h55v98h38v-67h60v67h30v-115h59v115h33v-85h51v85h40v444H0Z"/>
+</g>
+<g fill="#f3c9ff" opacity=".72">
+  <path d="M74 420h8v17h-8zm51-10h8v19h-8zm103-37h8v20h-8zm76 50h8v18h-8zm124-99h8v20h-8zm77 64h8v21h-8zm123 12h8v18h-8zm73-84h8v20h-8zm142 40h8v20h-8zm85-89h8v19h-8zm122 74h8v20h-8zm88-2h8v20h-8zm73-77h8v19h-8z"/>
+</g>
+<g fill="#f6d4b7" opacity=".65">
+  <path d="M20 470h7v10h-7zm180-31h7v10h-7zm142 19h7v10h-7zm220-12h7v10h-7zm132-22h7v10h-7zm195 13h7v10h-7zm157-28h7v10h-7z"/>
+</g>
+<path d="M0 510 Q220 473 430 512 T850 507 T1200 490 V900 H0Z" fill="url(#water)"/>
+<g stroke="#f0c5ff" stroke-linecap="round" opacity=".32">
+ <path d="M70 562h200m90 20h140m75-35h120m54 60h185m70-38h155m-930 105h250m90 27h190m115-18h300m-550 89h210m-410 40h270m210 20h330" stroke-width="3"/>
+ <path d="M120 632h120m240 34h145m170-20h140m-550 90h165m330 46h170m-660 70h230" stroke-width="1.5" opacity=".6"/>
+</g>
+<g opacity=".9">
+ <path d="M0 570h225v-74l-28-25H40L0 505Z" fill="#17162b" stroke="#7c6498" stroke-width="3"/>
+ <path d="M20 503h190" stroke="#e3b8ff" stroke-width="5" opacity=".45"/>
+ <rect x="44" y="520" width="35" height="45" rx="3" fill="#ffcfaa" opacity=".72"/>
+ <rect x="104" y="520" width="40" height="45" rx="3" fill="#d8b6ff" opacity=".72"/>
+ <rect x="167" y="520" width="34" height="45" rx="3" fill="#ffcfaa" opacity=".68"/>
+ <path d="M0 570h225v330H0Z" fill="#131426"/>
+ <path d="M240 590h115v-57l-24-24h-72l-19 23Z" fill="#1b1a31" stroke="#735d92" stroke-width="3"/>
+ <rect x="258" y="550" width="28" height="38" fill="#f5c9ac" opacity=".7"/>
+ <rect x="302" y="550" width="33" height="38" fill="#d3b5ff" opacity=".65"/>
+</g>
+<g fill="none" stroke="#21162d" stroke-width="17" stroke-linecap="round">
+ <path d="M-35 40Q130 120 244 220T535 300"/>
+ <path d="M60 0Q180 86 320 120T575 160"/>
+</g>
+<g fill="none" stroke="#4a294c" stroke-width="9" stroke-linecap="round">
+ <path d="M0 45Q180 112 275 206t230 95"/>
+ <path d="M72 -10q100 115 246 154t276 25"/>
+</g>
+<g fill="#f1a7d5" opacity=".92">
+ <circle cx="70" cy="80" r="22"/><circle cx="120" cy="98" r="20"/><circle cx="165" cy="130" r="24"/><circle cx="208" cy="165" r="20"/><circle cx="255" cy="188" r="22"/><circle cx="307" cy="212" r="20"/><circle cx="360" cy="236" r="23"/><circle cx="417" cy="260" r="18"/><circle cx="463" cy="282" r="22"/>
+ <circle cx="170" cy="40" r="18"/><circle cx="222" cy="70" r="22"/><circle cx="280" cy="100" r="19"/><circle cx="342" cy="122" r="22"/><circle cx="405" cy="145" r="18"/><circle cx="470" cy="160" r="20"/>
+</g>
+<g fill="#ffd8ee" opacity=".88">
+ <circle cx="55" cy="72" r="7"/><circle cx="89" cy="100" r="6"/><circle cx="139" cy="82" r="7"/><circle cx="183" cy="152" r="7"/><circle cx="235" cy="181" r="6"/><circle cx="291" cy="194" r="6"/><circle cx="341" cy="229" r="7"/><circle cx="390" cy="247" r="6"/><circle cx="439" cy="273" r="7"/><circle cx="198" cy="52" r="6"/><circle cx="272" cy="80" r="6"/><circle cx="326" cy="110" r="7"/><circle cx="385" cy="130" r="6"/>
+</g>
+<g fill="#f7bde0" opacity=".9"><ellipse cx="530" cy="395" rx="8" ry="4" transform="rotate(28 530 395)"/><ellipse cx="690" cy="330" rx="8" ry="4" transform="rotate(-23 690 330)"/><ellipse cx="1020" cy="500" rx="7" ry="3" transform="rotate(42 1020 500)"/><ellipse cx="780" cy="570" rx="8" ry="3" transform="rotate(-32 780 570)"/></g>
+<path d="M0 888Q210 830 420 868t400 0t380 0" fill="none" stroke="#d6a9ee" stroke-opacity=".2" stroke-width="3"/>
+</svg>
