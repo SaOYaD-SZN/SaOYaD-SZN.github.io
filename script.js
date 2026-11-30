@@ -746,6 +746,84 @@
     });
   };
 
+
+  const initCommandPalette = () => {
+    const backdrop = $("#command-backdrop");
+    const input = $("#command-search");
+    const list = $("#command-list");
+    const trigger = $("#command-trigger");
+    if (!backdrop || !input || !list) return;
+
+    const commands = [
+      { title:"Featured project", detail:"STEAMer ACADEMY INFINITY", icon:"✿", action:()=>$("#academy")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"Browse projects", detail:"Search the project shelf", icon:"⌘", action:()=>$("#work")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"Linux workbench", detail:"Arch Linux · Hyprland · Neovim", icon:"$_", action:()=>$("#workbench")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"After dark", detail:"Anime atmosphere & automotive design", icon:"☾", action:()=>$("#after-hours")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"Developer playground", detail:"Browser-based tools & experiments", icon:"⌁", action:()=>$("#lab")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"About me", detail:"Background, learning & interests", icon:"♡", action:()=>$("#about")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"Contact & socials", detail:"Find me around the web", icon:"↗", action:()=>$("#connect")?.scrollIntoView({behavior:reducedMotion()?"auto":"smooth"}) },
+      { title:"Switch appearance", detail:"Toggle midnight and light themes", icon:"◐", action:()=>$("#theme-toggle")?.click() },
+      { title:"Open GitHub profile", detail:"Repositories, code and public activity", icon:"GH", action:()=>window.open("https://github.com/SaOYaD-SZN","_blank","noopener,noreferrer") },
+      { title:"Open STEAMer ACADEMY", detail:"Visit the learning community", icon:"∞", action:()=>window.open("https://discord.gg/2aRd2B52qZ","_blank","noopener,noreferrer") }
+    ];
+    let visible = commands.slice();
+    let selected = 0;
+    let previousFocus = null;
+
+    const close = () => {
+      backdrop.hidden = true;
+      document.body.classList.remove("command-open");
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+    const choose = index => {
+      const command = visible[index];
+      if (!command) return;
+      close();
+      command.action();
+    };
+    const render = () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      visible = commands.filter(command => (command.title+" "+command.detail).toLocaleLowerCase().includes(query));
+      selected = Math.min(selected,Math.max(0,visible.length-1));
+      list.replaceChildren();
+      if (!visible.length) {
+        const empty=document.createElement("p");empty.className="command-empty";empty.textContent="No matching commands. Try “Linux” or “projects”.";list.appendChild(empty);return;
+      }
+      visible.forEach((command,index)=>{
+        const button=document.createElement("button");
+        button.type="button";button.className="command-option";button.setAttribute("role","option");
+        button.setAttribute("aria-selected",String(index===selected));
+        const icon=document.createElement("span");icon.className="command-option-icon";icon.textContent=command.icon;
+        const copy=document.createElement("span");copy.className="command-option-copy";
+        const title=document.createElement("strong");title.textContent=command.title;
+        const detail=document.createElement("small");detail.textContent=command.detail;
+        copy.append(title,detail);button.append(icon,copy);
+        button.addEventListener("mouseenter",()=>{selected=index;list.querySelectorAll(".command-option").forEach((item,i)=>item.setAttribute("aria-selected",String(i===selected)));});
+        button.addEventListener("click",()=>choose(index));list.appendChild(button);
+      });
+    };
+    const open = () => {
+      previousFocus=document.activeElement;
+      backdrop.hidden=false;document.body.classList.add("command-open");
+      input.value="";selected=0;render();window.requestAnimationFrame(()=>input.focus());
+    };
+    trigger?.addEventListener("click",open);
+    backdrop.addEventListener("click",event=>{if(event.target===backdrop)close();});
+    input.addEventListener("input",()=>{selected=0;render();});
+    input.addEventListener("keydown",event=>{
+      if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+        event.preventDefault();
+        if(visible.length){selected=(selected+(event.key==="ArrowDown"?1:-1)+visible.length)%visible.length;render();list.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest"});}
+      }else if(event.key==="Enter"){event.preventDefault();choose(selected);}
+      else if(event.key==="Escape"){event.preventDefault();close();}
+    });
+    document.addEventListener("keydown",event=>{
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();backdrop.hidden?open():close();}
+      else if(event.key==="Escape"&&!backdrop.hidden)close();
+    });
+    render();
+  };
+
   const initServiceWorker = () => {
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => {
@@ -769,6 +847,7 @@
     initProjectFilters();
     initCopyButtons();
     initSharePortfolio();
+    initCommandPalette();
     initTerminal();
     initServiceWorker();
     initGithub();
