@@ -1471,7 +1471,6 @@ html[data-theme="light"] {
 
 html[data-scene="sakura"] { --scene-glow:rgba(179,132,238,.19); --scene-accent:#c9adff; }
 html[data-scene="terminal"] { --scene-glow:rgba(91,220,209,.17); --scene-accent:#aee9dc; }
-html[data-scene="overdrive"] { --scene-glow:rgba(255,129,167,.18); --scene-accent:#ffbedb; }
 body {
   background:
     radial-gradient(ellipse at 76% 7%,rgba(111,82,165,.12),transparent 34%),
@@ -1952,3 +1951,6 @@ body:after {
   .behance-motion-overlay { padding-inline: 9px; }
   .behance-motion-overlay strong { font-size: 12px; }
 }
+
+/* The hero now has two real visual modes; keep the selector balanced. */
+.scene-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
