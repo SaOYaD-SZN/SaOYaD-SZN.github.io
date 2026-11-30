@@ -223,13 +223,7 @@ perfModeStyle.textContent = `
 
   .performance-mode .profilePulse {
     animation-duration: 6s !important;
-  }
-
-  .performance-mode .bmw-drift-container {
-    display: none !important;
-  }
-
-  .performance-mode .custom-cursor {
+  }.performance-mode .custom-cursor {
     display: none !important;
   }
 
