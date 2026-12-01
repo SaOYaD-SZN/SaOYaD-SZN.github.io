@@ -1,0 +1,51 @@
+name: Layout regression audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "site.css"
+      - "script.js"
+      - "studio.js"
+      - "hero-companion.js"
+      - "tests/**"
+      - ".github/workflows/layout-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "site.css"
+      - "script.js"
+      - "studio.js"
+      - "hero-companion.js"
+      - "tests/**"
+      - ".github/workflows/layout-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Run responsive layout audit
+        run: |
+          mkdir -p layout-artifacts
+          node tests/layout-audit.mjs
+      - name: Upload screenshots and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-audit
+          path: layout-artifacts/
+          retention-days: 7
