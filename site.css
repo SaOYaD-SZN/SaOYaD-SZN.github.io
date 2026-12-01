@@ -1,4 +1,4 @@
-/* SaOYaD — explicit cascade architecture. Visual source layers remain intact; layout and safety have guaranteed priority. */
+/* SaOYaD — explicit cascade architecture. The responsive layout outranks legacy component rules. */
 @layer foundation, studio, atmosphere, hero_scene, atelier, layout, safety;
 
 @layer foundation {
@@ -3759,7 +3759,7 @@ html.page-hidden .companion-arm-wave {
 
 }
 
-@layer atelier {
+@layer layout {
 /* ===== site-final.css — preserved source order 5/6 ===== */
 /* SITE LAYOUT — single authoritative responsive system */
 :root{--page-gutter:clamp(16px,4vw,48px)}
@@ -4044,7 +4044,7 @@ a{min-width:0}
 
 }
 
-@layer layout {
+@layer atelier {
 /* ===== atelier.css — preserved source order 6/6 ===== */
 /* VELVET SAKURA / MOONLIT ATELIER — art direction + motion system */
 :root{
