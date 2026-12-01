@@ -113,15 +113,26 @@
     const progress = $("#scroll-progress");
     const back = $("#back-top");
     let queued = false;
+    const chapters = $("main section[id]");
     const update = () => {
       const y = window.scrollY;
       header?.classList.toggle("scrolled", y > 12);
       back?.classList.toggle("visible", y > 420);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
-      const drift = reducedMotion() ? 0 : Math.min(16, y * 0.035);
+      const reduced = reducedMotion();
+      const drift = reduced ? 0 : Math.min(18, y * 0.032);
       document.documentElement.style.setProperty("--hero-scroll-art", (-drift).toFixed(2) + "px");
-      document.documentElement.style.setProperty("--hero-scroll-copy", (-drift * 0.34).toFixed(2) + "px");
+      document.documentElement.style.setProperty("--hero-scroll-copy", (-drift * 0.32).toFixed(2) + "px");
+      if (!reduced) {
+        const viewport = window.innerHeight || 1;
+        chapters.forEach(section => {
+          const rect = section.getBoundingClientRect();
+          const span = Math.max(1, viewport + rect.height);
+          const chapterProgress = Math.max(0, Math.min(1, (viewport - rect.top) / span));
+          section.style.setProperty("--atelier-chapter-line", (16 + chapterProgress * 42).toFixed(1) + "px");
+        });
+      }
       queued = false;
     };
     window.addEventListener("scroll", () => {
@@ -137,13 +148,20 @@
   const initReveal = () => {
     const targets = $(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.engineering-card,.workbench-layout,.workbench-shot,.system-console,.education-card,.education-note,.after-hours-panel,.anime-interest-card,.learning-card,.about-card,.terminal-window,.github-stats,.activity-card,.connect-panel,.social-grid a,.scene-switcher,.utility-card,.anime-night-art");
     if (!("IntersectionObserver" in window) || reducedMotion()) return;
-    targets.forEach(node => node.classList.add("reveal"));
+    const revealTargets = Array.from(targets);
+    const revealSet = new Set(revealTargets);
+    revealTargets.forEach(node => {
+      const siblings = Array.from(node.parentElement?.children || []).filter(child => revealSet.has(child));
+      const position = Math.max(0, siblings.indexOf(node));
+      node.style.setProperty("--atelier-reveal-delay", Math.min(position, 5) * 68 + "ms");
+      node.classList.add("reveal");
+    });
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
-    }), { threshold: 0.08 });
-    targets.forEach(node => observer.observe(node));
+    }), { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    revealTargets.forEach(node => observer.observe(node));
   };
 
   const initProjectFilters = () => {
