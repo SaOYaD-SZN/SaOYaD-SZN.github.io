@@ -119,6 +119,9 @@
       back?.classList.toggle("visible", y > 420);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
+      const drift = reducedMotion() ? 0 : Math.min(16, y * 0.035);
+      document.documentElement.style.setProperty("--hero-scroll-art", (-drift).toFixed(2) + "px");
+      document.documentElement.style.setProperty("--hero-scroll-copy", (-drift * 0.34).toFixed(2) + "px");
       queued = false;
     };
     window.addEventListener("scroll", () => {
