@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#100b19",
-  "theme_color": "#100b19",
+  "background_color": "#100e1b",
+  "theme_color": "#100e1b",
   "orientation": "any",
   "icons": [
     {
@@ -28,7 +28,11 @@
       "purpose": "maskable"
     }
   ],
-  "categories": ["portfolio", "education", "technology"],
+  "categories": [
+    "portfolio",
+    "education",
+    "technology"
+  ],
   "lang": "en",
   "dir": "ltr"
 }
