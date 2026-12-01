@@ -3,6 +3,8 @@ const APP_SHELL = [
   "./",
   "./index.html",
   "./site.css",
+  "./script.js",
+  "./studio.js",
   "./hero-companion.js",
 
 
