@@ -53,6 +53,8 @@ const viewports = [
   { name: "desktop-1440", width: 1440, height: 900 }
 ];
 
+const fs = await import("node:fs/promises");
+await fs.mkdir("layout-artifacts", { recursive: true });
 await new Promise(resolveListen => server.listen(4173, "127.0.0.1", resolveListen));
 const browser = await chromium.launch({ headless: true });
 try {
@@ -156,8 +158,6 @@ try {
   server.close();
 }
 
-const fs = await import("node:fs/promises");
-await fs.mkdir("layout-artifacts", { recursive: true });
 await fs.writeFile("layout-artifacts/report.json", JSON.stringify(results, null, 2));
 const failures = results.filter(result =>
   result.overflow.amount > 2 || result.collisions.length > 0 || result.pageErrors.length > 0
