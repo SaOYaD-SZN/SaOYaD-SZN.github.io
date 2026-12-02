@@ -4370,6 +4370,9 @@ html[data-theme="light"] .project-visual.project-visual-hoshiko {
 }
 @media (max-width: 900px) {
   .after-hours-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
