@@ -67,12 +67,16 @@ const results = [];
 const browser = await chromium.launch({ headless: true });
 try {
   for (const viewport of viewports) {
+    for (const theme of ["dark", "light"]) {
     const page = await browser.newPage({
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
       serviceWorkers: "block"
     });
-    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: theme });
+    await page.addInitScript(value => {
+      localStorage.setItem("saoyad-studio-theme", value);
+    }, theme);
     const pageErrors = [];
     const requestFailures = [];
     page.on("pageerror", error => pageErrors.push({ message: error.message, stack: error.stack || "" }));
@@ -189,13 +193,14 @@ try {
 
     if (["phone-375", "tablet-768", "laptop-1024", "desktop-1440"].includes(viewport.name)) {
       await page.screenshot({
-        path: `layout-artifacts/${viewport.name}.png`,
+        path: `layout-artifacts/${theme}-${viewport.name}.png`,
         fullPage: true,
         animations: "disabled"
       });
     }
-    results.push({ viewport: viewport.name, ...metrics, pageErrors, requestFailures });
+    results.push({ theme, viewport: viewport.name, ...metrics, pageErrors, requestFailures });
     await page.close();
+    }
   }
 } finally {
   await browser.close();
