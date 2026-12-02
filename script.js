@@ -89,7 +89,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-    $$$(".nav-links a").forEach(link => link.addEventListener("click", close));
+    $(".nav-links a").forEach(link => link.addEventListener("click", close));
     document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
     document.addEventListener("click", event => {
       if (panel?.classList.contains("open") && !panel.contains(event.target) && !toggle?.contains(event.target)) close();
@@ -104,7 +104,7 @@
           else link.removeAttribute("aria-current");
         });
       }), { rootMargin: "-25% 0px -65% 0px" });
-      $$$("main section[id]").forEach(section => observer.observe(section));
+      $("main section[id]").forEach(section => observer.observe(section));
     }
   };
 
