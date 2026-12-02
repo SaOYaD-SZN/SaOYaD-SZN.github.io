@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/saoyad-workspace.svg" fetchpriority="high">
-  <link rel="stylesheet" href="./site.css?v=61">
+  <link rel="stylesheet" href="./site.css?v=62">
 
 
 
@@ -589,11 +589,15 @@
           <p class="tool-count" id="tool-count" role="status" aria-live="polite">SHOWING 13 OF 13 TOOLS</p>
         </div>
         <div class="utility-grid">
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">{ }</span><span>01 / JSON WORKBENCH</span><span class="utility-local">LOCAL</span></div>
-            <h3>Format. Validate. Minify.</h3>
-            <p>Make JSON readable, compress it, or catch syntax errors.</p>
-            <label class="field-label" for="json-input">YOUR JSON</label>
+          <details class="utility-card" data-tool-category="developer" open>
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">{ }</span><span>01 / JSON WORKBENCH</span><span class="utility-local">LOCAL</span></div>
+              <span class="utility-summary-copy"><h3>Format. Validate. Minify.</h3>
+            <p>Make JSON readable, compress it, or catch syntax errors.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="json-input">YOUR JSON</label>
             <textarea id="json-input" class="utility-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"project":"STEAMer ACADEMY","status":"building"}'></textarea>
             <div class="utility-actions">
               <button type="button" class="utility-button utility-button-primary" id="json-format">Format</button>
@@ -603,12 +607,17 @@
             <div class="utility-result-head"><span>OUTPUT</span><span id="json-status" class="utility-status" role="status" aria-live="polite">Waiting for JSON</span></div>
             <pre class="utility-output" id="json-output">Your result will appear here.</pre>
             <button type="button" class="utility-copy" id="json-copy">Copy output ↗</button>
-          </article>
-          <article class="utility-card" data-tool-category="writing">
-            <div class="utility-topline"><span class="utility-icon">Aa</span><span>02 / TEXT STUDIO</span><span class="utility-local">LOCAL</span></div>
-            <h3>Clean up messy text.</h3>
-            <p>Count words and characters, change case, and tidy spacing or blank lines.</p>
-            <label class="field-label" for="text-input">YOUR TEXT</label>
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="writing">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">Aa</span><span>02 / TEXT STUDIO</span><span class="utility-local">LOCAL</span></div>
+              <span class="utility-summary-copy"><h3>Clean up messy text.</h3>
+            <p>Count words and characters, change case, and tidy spacing or blank lines.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="text-input">YOUR TEXT</label>
             <textarea id="text-input" class="utility-textarea text-input" spellcheck="true" placeholder="Paste notes, a paragraph, or a draft..."></textarea>
             <div class="text-metrics" aria-live="polite"><span><b id="text-words">0</b> words</span><span><b id="text-chars">0</b> characters</span><span><b id="text-lines">0</b> lines</span></div>
             <div class="utility-actions utility-actions-wrap">
@@ -619,12 +628,17 @@
               <button type="button" class="utility-button" data-text-action="copy">Copy text</button>
             </div>
             <p class="utility-hint" id="text-status" role="status" aria-live="polite">Your text stays in this tab.</p>
-          </article>
-          <article class="utility-card" data-tool-category="focus">
-            <div class="utility-topline"><span class="utility-icon">◷</span><span>03 / FOCUS TIMER</span><span class="utility-local">NO ACCOUNT</span></div>
-            <h3>Give one thing your attention.</h3>
-            <p>A simple timer for study sessions, coding, or a proper break.</p>
-            <div class="timer-face">
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="focus">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">◷</span><span>03 / FOCUS TIMER</span><span class="utility-local">NO ACCOUNT</span></div>
+              <span class="utility-summary-copy"><h3>Give one thing your attention.</h3>
+            <p>A simple timer for study sessions, coding, or a proper break.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<div class="timer-face">
               <span class="timer-label" id="timer-label">FOCUS SESSION</span>
               <strong id="timer-display" role="timer" aria-live="off" aria-label="25 minutes remaining">25:00</strong>
               <span class="timer-subtitle" id="timer-subtitle">One task. One window. You’ve got this.</span>
@@ -636,12 +650,17 @@
             </div>
             <div class="timer-actions"><button type="button" class="utility-button utility-button-primary" id="timer-start">Start</button><button type="button" class="utility-button" id="timer-reset">Reset</button></div>
             <p class="utility-hint" id="timer-status" role="status" aria-live="polite">Ready when you are.</p>
-          </article>
-          <article class="utility-card" data-tool-category="design">
-            <div class="utility-topline"><span class="utility-icon">◐</span><span>04 / CONTRAST CHECKER</span><span class="utility-local">WCAG</span></div>
-            <h3>Make colours readable.</h3>
-            <p>Check text/background pairs against WCAG contrast guidance.</p>
-            <div class="contrast-pickers">
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="design">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">◐</span><span>04 / CONTRAST CHECKER</span><span class="utility-local">WCAG</span></div>
+              <span class="utility-summary-copy"><h3>Make colours readable.</h3>
+            <p>Check text/background pairs against WCAG contrast guidance.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<div class="contrast-pickers">
               <label class="color-control"><span>TEXT COLOUR</span><input id="contrast-fg" type="color" value="#f8f2ff"><code id="contrast-fg-value">#F8F2FF</code></label>
               <label class="color-control"><span>BACKGROUND</span><input id="contrast-bg" type="color" value="#100b19"><code id="contrast-bg-value">#100B19</code></label>
             </div>
@@ -649,12 +668,17 @@
             <div class="contrast-result"><strong id="contrast-ratio">— : 1</strong><span id="contrast-grade">Calculating contrast</span></div>
             <div class="contrast-badges"><span id="contrast-aa">AA normal · —</span><span id="contrast-large">AA large · —</span><span id="contrast-aaa">AAA · —</span></div>
             <p class="utility-hint">WCAG contrast: 4.5:1 normal text, 3:1 large text, 7:1 enhanced.</p>
-          </article>
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">↔</span><span>05 / ENCODER STUDIO</span><span class="utility-local">LOCAL</span></div>
-            <h3>Encode. Decode. Move safely.</h3>
-            <p>Convert text to Base64 or encode URL components. Unicode is supported.</p>
-            <label class="field-label" for="codec-mode">TRANSFORM</label>
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="developer">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">↔</span><span>05 / ENCODER STUDIO</span><span class="utility-local">LOCAL</span></div>
+              <span class="utility-summary-copy"><h3>Encode. Decode. Move safely.</h3>
+            <p>Convert text to Base64 or encode URL components. Unicode is supported.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="codec-mode">TRANSFORM</label>
             <select id="codec-mode" class="utility-select">
               <option value="base64-encode">Base64 · encode</option><option value="base64-decode">Base64 · decode</option>
               <option value="url-encode">URL component · encode</option><option value="url-decode">URL component · decode</option>
@@ -665,12 +689,17 @@
             <div class="utility-result-head"><span>RESULT</span><span id="codec-status" class="utility-status" role="status" aria-live="polite">Ready</span></div>
             <pre class="utility-output" id="codec-output">Your encoded result will appear here.</pre>
             <button type="button" class="utility-copy" id="codec-copy">Copy result ↗</button>
-          </article>
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">¶</span><span>06 / MARKDOWN PREVIEW</span><span class="utility-local">SAFE PREVIEW</span></div>
-            <h3>Write once. See it take shape.</h3>
-            <p>Preview headings, lists, quotes, emphasis and code. Raw HTML is shown as text.</p>
-            <label class="field-label" for="markdown-input">MARKDOWN</label>
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="developer">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">¶</span><span>06 / MARKDOWN PREVIEW</span><span class="utility-local">SAFE PREVIEW</span></div>
+              <span class="utility-summary-copy"><h3>Write once. See it take shape.</h3>
+            <p>Preview headings, lists, quotes, emphasis and code. Raw HTML is shown as text.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="markdown-input">MARKDOWN</label>
             <textarea id="markdown-input" class="utility-textarea markdown-input" spellcheck="false"># A little idea
 
 A good README makes a project easier to understand.
@@ -687,12 +716,17 @@ print("hello, world")
             <div class="utility-result-head"><span>LIVE PREVIEW</span><span class="utility-status">LOCAL RENDER</span></div>
             <div class="markdown-preview" id="markdown-preview" aria-live="polite"></div>
             <p class="utility-hint">This is a lightweight Markdown preview, not a full CommonMark implementation.</p>
-          </article>
-          <article class="utility-card" data-tool-category="design">
-            <div class="utility-topline"><span class="utility-icon">◈</span><span>07 / CSS GRADIENT STUDIO</span><span class="utility-local">DESIGN</span></div>
-            <h3>Find a colour mood.</h3>
-            <p>Shape a gradient, preview it instantly, and copy the CSS for your next interface.</p>
-            <div class="gradient-preview" id="gradient-preview" aria-label="Live CSS gradient preview"></div>
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="design">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">◈</span><span>07 / CSS GRADIENT STUDIO</span><span class="utility-local">DESIGN</span></div>
+              <span class="utility-summary-copy"><h3>Find a colour mood.</h3>
+            <p>Shape a gradient, preview it instantly, and copy the CSS for your next interface.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<div class="gradient-preview" id="gradient-preview" aria-label="Live CSS gradient preview"></div>
             <div class="gradient-controls">
               <label class="color-control"><span>FIRST COLOUR</span><input id="gradient-a" type="color" value="#a98add"><code id="gradient-a-value">#A98ADD</code></label>
               <label class="color-control"><span>SECOND COLOUR</span><input id="gradient-b" type="color" value="#f0bfd9"><code id="gradient-b-value">#F0BFD9</code></label>
@@ -701,12 +735,17 @@ print("hello, world")
             <input class="gradient-angle" id="gradient-angle" type="range" min="0" max="360" step="1" value="135">
             <pre class="utility-output gradient-code" id="gradient-code">background: linear-gradient(135deg, #A98ADD, #F0BFD9);</pre>
             <button type="button" class="utility-copy" id="gradient-copy">Copy CSS ↗</button>
-          </article>
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">⌘</span><span>08 / DEVELOPER SNIPPETS</span><span class="utility-local">QUICK COPY</span></div>
-            <h3>Keep the useful commands close.</h3>
-            <p>Small starter snippets for Python, Git, JavaScript and project setup.</p>
-            <label class="field-label" for="snippet-select">CHOOSE A SNIPPET</label>
+            </div>
+          </details>
+          <details class="utility-card" data-tool-category="developer">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">⌘</span><span>08 / DEVELOPER SNIPPETS</span><span class="utility-local">QUICK COPY</span></div>
+              <span class="utility-summary-copy"><h3>Keep the useful commands close.</h3>
+            <p>Small starter snippets for Python, Git, JavaScript and project setup.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="snippet-select">CHOOSE A SNIPPET</label>
             <select id="snippet-select" class="utility-select">
               <option value="venv">Python · create a virtual environment</option>
               <option value="pip">Python · install dependencies</option>
@@ -717,13 +756,18 @@ print("hello, world")
             <pre class="utility-output snippet-output" id="snippet-output"></pre>
             <div class="snippet-meta"><span id="snippet-language">BASH</span><span>EDIT BEFORE RUNNING</span></div>
             <button type="button" class="utility-copy" id="snippet-copy">Copy snippet ↗</button>
-          </article>
+            </div>
+          </details>
 
-          <article class="utility-card" data-tool-category="design">
-            <div class="utility-topline"><span class="utility-icon">✿</span><span>09 / PALETTE LAB</span><span class="utility-local">DESIGN</span></div>
-            <h3>Find your next colour story.</h3>
-            <p>Build a five-colour palette from one starting shade, then copy the colours or ready-to-use CSS variables.</p>
-            <label class="field-label" for="palette-base">STARTING COLOUR</label>
+          <details class="utility-card" data-tool-category="design">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">✿</span><span>09 / PALETTE LAB</span><span class="utility-local">DESIGN</span></div>
+              <span class="utility-summary-copy"><h3>Find your next colour story.</h3>
+            <p>Build a five-colour palette from one starting shade, then copy the colours or ready-to-use CSS variables.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="palette-base">STARTING COLOUR</label>
             <div class="palette-start">
               <input id="palette-base" type="color" value="#987bd0" aria-label="Choose a starting colour">
               <button class="utility-button utility-button-primary" type="button" id="palette-generate">Generate</button>
@@ -732,13 +776,18 @@ print("hello, world")
             <div class="palette-swatches" id="palette-swatches" aria-label="Generated colour palette"></div>
             <div class="utility-actions"><button class="utility-button utility-button-primary" type="button" id="palette-copy-css">Copy CSS variables</button></div>
             <p class="utility-hint" id="palette-status" role="status" aria-live="polite">Choose a colour to begin.</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="utility-card" data-tool-category="design">
-            <div class="utility-topline"><span class="utility-icon">▧</span><span>10 / SHADOW STUDIO</span><span class="utility-local">CSS</span></div>
-            <h3>Give your UI a little depth.</h3>
-            <p>Adjust a live preview and copy the exact CSS box-shadow declaration.</p>
-            <div class="shadow-preview"><div class="shadow-preview-box" id="shadow-preview-box">A soft little shadow</div></div>
+          <details class="utility-card" data-tool-category="design">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">▧</span><span>10 / SHADOW STUDIO</span><span class="utility-local">CSS</span></div>
+              <span class="utility-summary-copy"><h3>Give your UI a little depth.</h3>
+            <p>Adjust a live preview and copy the exact CSS box-shadow declaration.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<div class="shadow-preview"><div class="shadow-preview-box" id="shadow-preview-box">A soft little shadow</div></div>
             <div class="shadow-controls">
               <label class="shadow-control"><span>Horizontal <output id="shadow-x-value">0px</output></span><input id="shadow-x" type="range" min="-24" max="24" value="0"></label>
               <label class="shadow-control"><span>Vertical <output id="shadow-y-value">16px</output></span><input id="shadow-y" type="range" min="-24" max="32" value="16"></label>
@@ -749,23 +798,33 @@ print("hello, world")
             <label class="shadow-color"><span>SHADOW COLOUR</span><input id="shadow-color" type="color" value="#9476c4" aria-label="Choose shadow colour"></label>
             <pre class="utility-output" id="shadow-code">box-shadow: 0px 16px 40px 0px rgba(148, 118, 196, 0.22);</pre>
             <button class="utility-copy" type="button" id="shadow-copy">Copy box-shadow CSS ↗</button>
-          </article>
+            </div>
+          </details>
 
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">⌗</span><span>11 / UUID GENERATOR</span><span class="utility-local">SECURE RANDOM</span></div>
-            <h3>Generate a fresh UUID.</h3>
-            <p>Create a version 4 identifier using your browser’s cryptographic random-number generator.</p>
-            <label class="field-label" for="uuid-output">UUID V4</label>
+          <details class="utility-card" data-tool-category="developer">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">⌗</span><span>11 / UUID GENERATOR</span><span class="utility-local">SECURE RANDOM</span></div>
+              <span class="utility-summary-copy"><h3>Generate a fresh UUID.</h3>
+            <p>Create a version 4 identifier using your browser’s cryptographic random-number generator.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="uuid-output">UUID V4</label>
             <input class="utility-text-input uuid-output" id="uuid-output" type="text" readonly spellcheck="false" aria-label="Generated UUID">
             <div class="utility-actions"><button class="utility-button utility-button-primary" type="button" id="uuid-generate">Generate another</button><button class="utility-button" type="button" id="uuid-copy">Copy</button></div>
             <p class="utility-hint" id="uuid-status" role="status" aria-live="polite">Generated locally in your browser.</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">◷</span><span>12 / TIMESTAMP CONVERTER</span><span class="utility-local">UTC + LOCAL</span></div>
-            <h3>Translate dates and Unix time.</h3>
-            <p>Convert a local date to Unix seconds and milliseconds, or paste a timestamp to see its date.</p>
-            <div class="timestamp-fields">
+          <details class="utility-card" data-tool-category="developer">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">◷</span><span>12 / TIMESTAMP CONVERTER</span><span class="utility-local">UTC + LOCAL</span></div>
+              <span class="utility-summary-copy"><h3>Translate dates and Unix time.</h3>
+            <p>Convert a local date to Unix seconds and milliseconds, or paste a timestamp to see its date.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<div class="timestamp-fields">
               <label class="field-label" for="timestamp-date">DATE & TIME ON THIS DEVICE</label>
               <input class="utility-text-input" id="timestamp-date" type="datetime-local">
               <label class="field-label" for="timestamp-unix-input">UNIX TIMESTAMP (SECONDS OR MS)</label>
@@ -774,13 +833,18 @@ print("hello, world")
             <div class="timestamp-result"><span>UNIX SECONDS</span><strong id="timestamp-seconds">—</strong><span>UNIX MILLISECONDS</span><strong id="timestamp-millis">—</strong><span>ISO 8601 / UTC</span><strong id="timestamp-iso">—</strong></div>
             <div class="utility-actions utility-actions-wrap"><button class="utility-button utility-button-primary" type="button" id="timestamp-now">Use now</button><button class="utility-button" type="button" id="timestamp-convert">Convert timestamp</button><button class="utility-button" type="button" id="timestamp-copy">Copy values</button></div>
             <p class="utility-hint" id="timestamp-status" role="status" aria-live="polite">Times are shown in UTC; the date field uses your device’s local time.</p>
-          </article>
+            </div>
+          </details>
 
-          <article class="utility-card" data-tool-category="developer">
-            <div class="utility-topline"><span class="utility-icon">⌕</span><span>13 / META PREVIEW</span><span class="utility-local">SEO</span></div>
-            <h3>Preview how a page may appear.</h3>
-            <p>Draft a search-result title and description, check their lengths, and copy starter meta tags.</p>
-            <label class="field-label" for="meta-title">PAGE TITLE</label>
+          <details class="utility-card" data-tool-category="developer">
+            <summary class="utility-summary">
+              <div class="utility-topline"><span class="utility-icon">⌕</span><span>13 / META PREVIEW</span><span class="utility-local">SEO</span></div>
+              <span class="utility-summary-copy"><h3>Preview how a page may appear.</h3>
+            <p>Draft a search-result title and description, check their lengths, and copy starter meta tags.</p></span>
+              <span class="utility-open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="utility-body">
+<label class="field-label" for="meta-title">PAGE TITLE</label>
             <input class="utility-text-input" id="meta-title" type="text" maxlength="90" value="SaOYaD — Developer Portfolio">
             <div class="meta-counts"><span id="meta-title-count">0 / 60</span><span>Suggested: around 50–60 characters</span></div>
             <label class="field-label" for="meta-description">DESCRIPTION</label>
@@ -789,7 +853,8 @@ print("hello, world")
             <div class="meta-search-preview" aria-label="Search-result preview"><small>https://saoyad-szn.github.io/</small><strong id="meta-preview-title">SaOYaD — Developer Portfolio</strong><p id="meta-preview-description">Explore software projects, Linux customisation, browser tools, and creative experiments from SaOYaD.</p></div>
             <pre class="utility-output" id="meta-tags-output"></pre>
             <button class="utility-copy" type="button" id="meta-copy">Copy meta tags ↗</button>
-          </article>
+            </div>
+          </details>
         </div>
         <p class="tool-empty" id="tool-empty" hidden>No tools match that search. Try a different word or category.</p>
         <p class="toolbox-footnote"><span>✿</span> Private by design: your input is processed locally and is not uploaded. Refreshing clears the fields.</p>
