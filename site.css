@@ -4042,6 +4042,76 @@ a{min-width:0}
 
 
 
+
+/* Field notes strip — restored from the archive design in the authoritative layout layer. */
+.archive-note {
+  width: min(var(--site-content, 1160px), calc(100% - var(--page-gutter, 24px) * 2));
+  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  margin: 0 auto;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+.archive-note-index,
+.archive-note-edition {
+  min-width: 0;
+  color: var(--dim);
+  font: 8px/1.5 "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.archive-note-index i {
+  margin-right: 6px;
+  color: var(--pink);
+  font-style: normal;
+}
+.archive-note p {
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font: italic 500 clamp(13px, 1.2vw, 16px)/1.4 Georgia, "Times New Roman", serif;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.archive-note-edition {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .archive-note {
+    width: calc(100% - 32px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px 12px;
+    padding-top: 13px;
+  }
+  .archive-note-index { grid-column: 1; }
+  .archive-note p {
+    grid-column: 2;
+    font-size: 14px;
+    text-align: right;
+  }
+  .archive-note-edition {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+@media (max-width: 420px) {
+  .archive-note {
+    width: calc(100% - 26px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .archive-note-index,
+  .archive-note p,
+  .archive-note-edition {
+    grid-column: 1;
+    text-align: left;
+  }
+  .archive-note p { font-size: 14px; }
+}
+
 }
 
 @layer atelier {
