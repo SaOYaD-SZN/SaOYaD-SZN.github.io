@@ -4112,6 +4112,54 @@ a{min-width:0}
   .archive-note p { font-size: 14px; }
 }
 
+
+/* Remove internal overlaps in cards: decorative marks must not steal content space. */
+.feature-card {
+  position: relative;
+}
+.feature-card .feature-glyph {
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  right: 19px;
+  margin: 0;
+  line-height: 1;
+}
+.feature-card h4 {
+  max-inline-size: 100%;
+  padding-inline-end: 28px;
+}
+
+/* Keep the education index in its own grid track instead of over the copy. */
+.education-card {
+  grid-template-columns: 56px minmax(0, 1fr) 28px;
+}
+.education-card-mark { grid-column: 1; grid-row: 1; }
+.education-card-copy { grid-column: 2; grid-row: 1; }
+.education-index {
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  margin: 0;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+/* Reserve a separate corner for the GitHub stat icon, not the statistic itself. */
+.stat-tile strong {
+  max-inline-size: calc(100% - 36px);
+  overflow-wrap: normal;
+}
+
+@media (max-width: 760px) {
+  .education-card { grid-template-columns: 52px minmax(0, 1fr) 24px; }
+}
+@media (max-width: 560px) {
+  .education-card { grid-template-columns: 48px minmax(0, 1fr) 22px; }
+}
+
 }
 
 @layer atelier {
@@ -4451,10 +4499,6 @@ button, input, select, textarea { min-inline-size: 0; max-inline-size: 100%; }
 }
 .activity-date { white-space: normal; }
 .project-visual > img, .workbench-shot > img { max-inline-size: none; }
-
-@media (max-width: 760px) {
-  .education-card-copy { padding-block-end: 22px; }
-}
 
 /* Semantic visibility and motion preferences must win over component styling. */
 [hidden], .utility-card[hidden] { display: none !important; }
