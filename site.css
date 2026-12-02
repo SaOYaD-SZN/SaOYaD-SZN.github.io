@@ -4163,6 +4163,242 @@ a{min-width:0}
 /* Metadata tool counters follow their fields; the previous negative margin overlapped controls. */
 .meta-counts { margin-block-start: 0; }
 
+
+/* Moonlit Atelier art-direction pass — stronger composition, not another safety override. */
+.section { padding-block: clamp(54px, 4.6vw, 70px); }
+.section-heading { margin-bottom: clamp(24px, 2.2vw, 30px); }
+
+/* One flagship feature followed by three equally sized project cards. */
+@media (min-width: 1120px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .project-card-featured { grid-column: 1 / -1; }
+  .project-card:not(.project-card-featured) .project-visual { aspect-ratio: 16 / 10; }
+}
+@media (min-width: 761px) and (max-width: 1119px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-grid > .project-card:not(.project-card-featured):last-child {
+    grid-column: 1 / -1;
+    width: min(100%, calc(50% - 8px));
+    justify-self: center;
+  }
+}
+
+/* Give the Hoshiko side-project tile a deliberate deep-night visual identity in both themes. */
+.project-visual.project-visual-hoshiko {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(201,170,255,.22), transparent 36%),
+    radial-gradient(circle at 78% 22%, rgba(243,191,213,.16), transparent 22%),
+    linear-gradient(145deg, #251a38 0%, #100d20 58%, #2b1937 100%);
+}
+.project-visual.project-visual-hoshiko::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: min(62%, 250px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(228,207,255,.24);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 18px rgba(201,170,255,.035), 0 0 72px rgba(201,170,255,.12);
+  pointer-events: none;
+}
+.project-visual.project-visual-hoshiko .hoshiko-art {
+  z-index: 1;
+  min-height: 210px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201,170,255,.12), transparent 56%);
+}
+.project-visual.project-visual-hoshiko .hoshiko-face {
+  width: clamp(92px, 10vw, 122px);
+  height: clamp(92px, 10vw, 122px);
+  border-radius: 34px;
+  background: linear-gradient(145deg, rgba(201,170,255,.26), rgba(255,255,255,.045));
+  box-shadow: 0 18px 58px rgba(8,5,20,.4), inset 0 1px rgba(255,255,255,.18);
+}
+.project-visual.project-visual-hoshiko .hoshiko-star {
+  z-index: 2;
+  top: 18%;
+  right: 28%;
+  text-shadow: 0 0 20px rgba(243,191,213,.55);
+}
+.project-visual.project-visual-hoshiko .hoshiko-caption {
+  z-index: 2;
+  bottom: 20px;
+  color: rgba(245,235,255,.78);
+}
+.project-visual.project-visual-hoshiko .visual-label,
+.project-visual.project-visual-hoshiko .visual-corner { z-index: 3; }
+html[data-theme="light"] .project-visual.project-visual-hoshiko {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(201,170,255,.22), transparent 36%),
+    radial-gradient(circle at 78% 22%, rgba(243,191,213,.16), transparent 22%),
+    linear-gradient(145deg, #251a38 0%, #100d20 58%, #2b1937 100%);
+}
+
+/* After Hours becomes a composed split feature, with the real wallpaper as its visual anchor. */
+.after-hours-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(201,170,255,.12), transparent 48%),
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, var(--bg-soft)), var(--surface));
+  box-shadow: 0 22px 58px rgba(10,7,24,.12), inset 0 1px rgba(255,255,255,.06);
+}
+.after-hours-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 430px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  align-items: start;
+  gap: 12px clamp(20px, 3vw, 38px);
+  padding: clamp(26px, 3.5vw, 44px);
+  background: transparent;
+}
+.after-hours-copy > .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+.after-hours-copy > h2 {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 590px;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.03;
+  text-wrap: balance;
+}
+.after-hours-copy > p:not(.eyebrow) {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 540px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.82;
+}
+.after-hours-tags {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: start;
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.after-hours-tags span {
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  color: var(--muted);
+  font: 8px/1.4 "DM Mono", monospace;
+  letter-spacing: .055em;
+}
+.after-hours-copy > .text-link {
+  grid-column: 1;
+  grid-row: 5;
+  align-self: end;
+  margin-top: 8px;
+}
+.after-hours-copy > .anime-interest-card {
+  grid-column: 2;
+  grid-row: 1 / 6;
+  position: relative;
+  align-self: stretch;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 340px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #171020;
+  box-shadow: 0 18px 48px rgba(5,3,16,.22);
+}
+.after-hours-copy > .anime-interest-card img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 57% center;
+  border-radius: inherit;
+  opacity: .94;
+  filter: saturate(.92) contrast(1.04);
+}
+.after-hours-copy > .anime-interest-card > span {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 11px;
+  background: rgba(12,8,22,.68);
+  color: #fff;
+  backdrop-filter: blur(13px);
+}
+.after-hours-copy > .anime-interest-card small {
+  color: rgba(245,235,255,.78);
+  font: 8px/1.4 "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.after-hours-copy > .anime-interest-card b {
+  color: #fff;
+  font: 500 17px/1.25 Georgia, "Times New Roman", serif;
+}
+.after-hours-copy > .anime-interest-card i {
+  color: #e1cdfb;
+  font-size: 9px;
+  font-style: normal;
+}
+@media (max-width: 900px) {
+  .after-hours-copy {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 12px;
+    padding: clamp(22px, 4vw, 32px);
+  }
+  .after-hours-copy > * { grid-column: 1; grid-row: auto; }
+  .after-hours-copy > .anime-interest-card {
+    min-height: 230px;
+    height: clamp(230px, 38vw, 330px);
+    margin-top: 5px;
+  }
+  .after-hours-copy > .text-link { margin-top: 1px; }
+}
+@media (max-width: 420px) {
+  .after-hours-copy { padding: 20px 17px; }
+  .after-hours-copy > .anime-interest-card {
+    height: 218px;
+    min-height: 218px;
+  }
+  .after-hours-copy > .anime-interest-card > span {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    padding: 10px 11px;
+  }
+  .after-hours-copy > .anime-interest-card b { font-size: 15px; }
+}
+
 }
 
 @layer atelier {
