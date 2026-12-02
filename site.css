@@ -4160,6 +4160,9 @@ a{min-width:0}
   .education-card { grid-template-columns: 48px minmax(0, 1fr) 22px; }
 }
 
+/* Metadata tool counters follow their fields; the previous negative margin overlapped controls. */
+.meta-counts { margin-block-start: 0; }
+
 }
 
 @layer atelier {

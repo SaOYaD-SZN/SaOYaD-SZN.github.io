@@ -75,7 +75,7 @@ try {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const pageErrors = [];
     const requestFailures = [];
-    page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("pageerror", error => pageErrors.push({ message: error.message, stack: error.stack || "" }));
     page.on("requestfailed", request => {
       const url = request.url();
       if (url.startsWith("http://127.0.0.1:4173/")) {
@@ -156,6 +156,7 @@ try {
         if (!visible(element)) return false;
         const style = getComputedStyle(element);
         if (style.position === "absolute" || style.position === "fixed") return false;
+        if (element.closest(".ticker")) return false; // moving ticker content intentionally extends beyond its clipped strip
         const rect = element.getBoundingClientRect();
         return rect.left < -2 || rect.right > innerWidth + 2;
       }).slice(0, 40).map(element => {
