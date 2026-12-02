@@ -97,7 +97,7 @@
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        $(".nav-links a").forEach(link => {
+        $$(".nav-links a").forEach(link => {
           const active = link.getAttribute("href") === "#" + entry.target.id;
           link.classList.toggle("active", active);
           if (active) link.setAttribute("aria-current", "location");
@@ -113,7 +113,7 @@
     const progress = $("#scroll-progress");
     const back = $("#back-top");
     let queued = false;
-    const chapters = $("main section[id]");
+    const chapters = $$("main section[id]");
     const update = () => {
       const y = window.scrollY;
       header?.classList.toggle("scrolled", y > 12);
@@ -146,7 +146,7 @@
   };
 
   const initReveal = () => {
-    const targets = $(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.engineering-card,.workbench-layout,.workbench-shot,.system-console,.education-card,.education-note,.after-hours-panel,.anime-interest-card,.learning-card,.about-card,.terminal-window,.github-stats,.activity-card,.connect-panel,.social-grid a,.scene-switcher,.utility-card,.anime-night-art");
+    const targets = $$(".section-heading,.academy-panel,.academy-stats,.feature-card,.project-card,.engineering-card,.workbench-layout,.workbench-shot,.system-console,.education-card,.education-note,.after-hours-panel,.anime-interest-card,.learning-card,.about-card,.terminal-window,.github-stats,.activity-card,.connect-panel,.social-grid a,.scene-switcher,.utility-card,.anime-night-art");
     if (!("IntersectionObserver" in window) || reducedMotion()) return;
     const revealTargets = Array.from(targets);
     const revealSet = new Set(revealTargets);
@@ -573,7 +573,7 @@
       if(lines)lines.textContent=String(value?value.split(/\r\n|\r|\n/).length:0);
     };
     textInput?.addEventListener("input",updateMetrics);
-    $("[data-text-action]").forEach(button=>button.addEventListener("click",async()=>{
+    $$("[data-text-action]").forEach(button=>button.addEventListener("click",async()=>{
       if(!textInput)return;
       const action=button.dataset.textAction, value=textInput.value;
       if(!value&&action!=="copy"){if(textStatus)textStatus.textContent="Add some text first.";return;}
@@ -589,7 +589,7 @@
     }));
 
     let selectedMinutes=25, remainingMs=25*60*1000, timerId=null, deadline=0, running=false;
-    const display=$("#timer-display"), label=$("#timer-label"), subtitle=$("#timer-subtitle"), start=$("#timer-start"), status=$("#timer-status"), presets=$(".timer-preset");
+    const display=$("#timer-display"), label=$("#timer-label"), subtitle=$("#timer-subtitle"), start=$("#timer-start"), status=$("#timer-status"), presets=$$(".timer-preset");
     const renderTimer=()=>{
       const totalSeconds=Math.ceil(remainingMs/1000);
       if(display)display.textContent=String(Math.floor(totalSeconds/60)).padStart(2,"0")+":"+String(totalSeconds%60).padStart(2,"0");
@@ -669,7 +669,7 @@
 
 
   const initImageFallbacks = () => {
-    $("img").forEach(image => {
+    $$("img").forEach(image => {
       const markUnavailable = () => {
         const frame = image.closest(".desktop-image, .project-visual, .workbench-shot, .behance-motion-card, .anime-interest-card");
         if (frame) frame.classList.add("has-image-fallback");
