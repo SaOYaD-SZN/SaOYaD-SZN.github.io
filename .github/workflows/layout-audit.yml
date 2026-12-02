@@ -1,0 +1,53 @@
+name: Responsive layout audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "site.css"
+      - "script.js"
+      - "studio.js"
+      - "hero-companion.js"
+      - "assets/**"
+      - "tests/**"
+      - ".github/workflows/layout-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "site.css"
+      - "script.js"
+      - "studio.js"
+      - "hero-companion.js"
+      - "assets/**"
+      - "tests/**"
+      - ".github/workflows/layout-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-responsive-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Run responsive audit
+        run: |
+          mkdir -p layout-artifacts
+          node tests/layout-audit.mjs
+      - name: Upload full-page screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-layout-audit
+          path: layout-artifacts/
+          retention-days: 7
