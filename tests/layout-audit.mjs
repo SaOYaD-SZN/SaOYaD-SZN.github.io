@@ -198,7 +198,19 @@ try {
         animations: "disabled"
       });
     }
-    results.push({ theme, viewport: viewport.name, ...metrics, pageErrors, requestFailures });
+
+    const toolPanels = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll(".utility-card[data-tool-category]")];
+      const original = cards.map(card => card.open);
+      cards.forEach(card => { card.open = true; });
+      const openCount = cards.filter(card => card.open && card.querySelector(".utility-body") &&
+        card.querySelector(".utility-body").getBoundingClientRect().height > 0).length;
+      const overflow = Math.max(0, document.documentElement.scrollWidth - innerWidth);
+      const cardWidthsValid = cards.every(card => card.getBoundingClientRect().width <= innerWidth + 2);
+      cards.forEach((card, index) => { card.open = original[index]; });
+      return { count: cards.length, openCount, overflow, cardWidthsValid };
+    });
+    results.push({ theme, viewport: viewport.name, ...metrics, toolPanels, pageErrors, requestFailures });
     await page.close();
     }
   }
@@ -213,7 +225,9 @@ const failures = results.filter(result =>
   result.collisions.length > 0 ||
   result.pageErrors.length > 0 ||
   result.requestFailures.length > 0 ||
-  result.duplicateIds.length > 0
+  result.duplicateIds.length > 0 ||
+  result.toolPanels.count !== 13 || result.toolPanels.openCount !== 13 ||
+  result.toolPanels.overflow > 2 || !result.toolPanels.cardWidthsValid
 );
 const summary = results.map(result => ({
   viewport: result.viewport,
