@@ -4390,6 +4390,72 @@ button, input, select, textarea { min-inline-size: 0; max-inline-size: 100%; }
 }
 
 
+
+/* Re-integrated layout-stability constraints from the retired standalone file.
+   Keep these with the single canonical safety layer so grid/flex children cannot
+   force their parent wider than the available column. */
+:where(
+  .academy-panel, .project-grid, .project-card-featured, .feature-grid,
+  .engineering-notes, .engineering-grid, .workbench-layout, .tool-list,
+  .system-console-grid, .education-timeline, .education-card,
+  .after-hours-panel, .after-hours-copy, .utility-grid, .utility-card,
+  .about-layout, .about-card, .terminal-layout, .pulse-layout,
+  .github-stats, .activity-card, .connect-panel, .social-grid,
+  .project-visual, .workbench-shot
+) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+:where(
+  .academy-panel > *, .project-grid > *, .project-card-featured > *,
+  .feature-grid > *, .engineering-grid > *, .workbench-layout > *,
+  .tool-list > *, .system-console-grid > *, .education-timeline > *,
+  .utility-grid > *, .about-layout > *, .terminal-layout > *,
+  .pulse-layout > *, .connect-panel > *, .social-grid > *
+) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+:where(
+  .project-content, .project-title-line, .project-meta, .tool-row > div,
+  .system-console-item, .education-card-copy, .about-copy, .about-fact,
+  .terminal-output, .activity-list, .connect-copy,
+  .social-grid a > span:nth-child(2), .meta-search-preview,
+  .meta-search-preview *
+) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:where(
+  .tool-search, .tool-filters, .filter-list, .project-toolbar,
+  .hero-actions, .hero-tags, .after-hours-tags, .workbench-detail-strip
+) {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+}
+:where(
+  .tool-search input, .project-search input, .utility-textarea,
+  .utility-output, .utility-select, .utility-text-input,
+  .text-input, .markdown-input
+) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+:where(
+  .utility-output, .gradient-code, .snippet-output, .markdown-preview,
+  .timestamp-result, .terminal-output
+) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: pre-wrap;
+}
+.activity-date { white-space: normal; }
+.project-visual > img, .workbench-shot > img { max-inline-size: none; }
+
+@media (max-width: 760px) {
+  .education-card-copy { padding-block-end: 22px; }
+}
+
 /* Semantic visibility and motion preferences must win over component styling. */
 [hidden], .utility-card[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
