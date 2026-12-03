@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "site.css"
+      - "atelier.css"
       - "script.js"
       - "studio.js"
       - "hero-companion.js"
@@ -17,6 +18,7 @@ on:
     paths:
       - "index.html"
       - "site.css"
+      - "atelier.css"
       - "script.js"
       - "studio.js"
       - "hero-companion.js"
