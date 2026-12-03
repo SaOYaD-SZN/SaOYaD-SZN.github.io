@@ -2538,7 +2538,7 @@ body { font-size: 16px; line-height: 1.78; }
   .terminal-output { font-size: 11px; }
   .activity-date { font-size: 9px; }
   .social-grid small { font-size: 10px; }
-  .footer-bottom { font-size: 9px; }
+  .footer-bottom { font-size: 10px; }
   .utility-textarea { font-size: 12px; }
   .utility-actions-wrap .utility-button { font-size: 10px; }
   .utility-hint,.toolbox-footnote { font-size: 11px; }
@@ -2640,7 +2640,7 @@ html[data-theme="light"] .hero h1 em {
 .feature-card:hover,.engineering-card:hover,.education-card:hover,.utility-card:hover {
   transform: translateY(-3px);
 }
-.footer-bottom { font-size: 9px; }
+.footer-bottom { font-size: 10px; }
 
 @media (max-width: 1000px) {
   .hero { min-height: auto; padding-top: 56px; }
@@ -2796,7 +2796,7 @@ html[data-theme="light"] .hero h1 em {
 .social-grid b { font-size: 12px; }
 .social-grid small { font-size: 10px; }
 .footer-main>p { font-size: 11px; }
-.footer-bottom { font-size: 9px; }
+.footer-bottom { font-size: 10px; }
 
 .toolbox-heading { align-items: flex-end; }
 .toolbox-stamp { width: 76px; height: 76px; }
@@ -2832,11 +2832,11 @@ html[data-theme="light"] .hero h1 em {
 .contrast-badges span,.toolbox-footnote,.tool-count,.shadow-control,
 .shadow-control output,.shadow-color,.timestamp-result span,.timestamp-result strong,
 .meta-counts,.meta-search-preview small {
-  font-size: 10px;
+  font-size: 11px;
 }
-.project-tags span,.tool-filter { font-size: 10px; }
-.utility-hint { font-size: 10.5px; }
-.text-metrics b { font-size: 11px; }
+.project-tags span,.tool-filter { font-size: 11px; }
+.utility-hint { font-size: 11px; }
+.text-metrics b { font-size: 12px; }
 
 @media (max-width: 1000px) {
   .hero { min-height: auto; padding-top: 50px; }
@@ -2862,11 +2862,11 @@ html[data-theme="light"] .hero h1 em {
   .tool-filters { justify-content: flex-start; }
 }
 @media (max-width: 540px) {
-  body { font-size: 14px; line-height: 1.68; }
+  body { font-size: 15px; line-height: 1.7; }
   .hero { padding-top: 32px; }
   .hero h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
   .hero h1 em { font-size: clamp(1.25rem, 5vw, 1.55rem); }
-  .hero-lead { font-size: 13px; line-height: 1.68; }
+  .hero-lead { font-size: 14px; line-height: 1.72; }
   .hero-actions .button { min-height: 41px; }
   .section { padding: 52px 0; }
   .section-heading { margin-bottom: 22px; }
@@ -2876,7 +2876,7 @@ html[data-theme="light"] .hero h1 em {
   .academy-panel { padding: 18px; }
   .feature-card,.utility-card { padding: 15px; }
   .project-content { padding: 16px; }
-  .footer-bottom { font-size: 9px; }
+  .footer-bottom { font-size: 10px; }
 }
 
 
@@ -3992,7 +3992,7 @@ a{min-width:0}
 .utility-card[open]{grid-column:1 / -1;border-color:color-mix(in srgb,var(--tool-accent,var(--violet)) 36%,var(--line));box-shadow:0 18px 44px rgba(4,3,15,.18),0 0 32px color-mix(in srgb,var(--tool-accent,var(--violet)) 8%,transparent)}
 .utility-card[open]>.utility-summary{background:color-mix(in srgb,var(--tool-accent,var(--violet)) 6%,transparent)}
 .utility-card[open] .utility-open-mark{background:color-mix(in srgb,var(--tool-accent,var(--violet)) 12%,var(--surface));transform:translateY(-50%) rotate(45deg)}
-.utility-body{min-width:0;display:flex;flex-direction:column;gap:0;padding:0 20px 20px;border-top:1px solid var(--line)}
+.utility-body{width:min(100%,860px);margin-inline:auto;min-width:0;display:flex;flex-direction:column;gap:0;padding:0 20px 20px;border-top:1px solid var(--line)}
 .utility-card h3,.utility-card p,.utility-hint{overflow-wrap:anywhere}
 .utility-textarea,.utility-output,.utility-select,.utility-text-input,.text-input,.markdown-input,.markdown-preview,.gradient-preview,.shadow-preview,.timestamp-result,.snippet-output{min-width:0;max-width:100%}
 .utility-output,.markdown-preview,.gradient-code,.snippet-output,.timestamp-result{overflow-wrap:anywhere;white-space:pre-wrap}
@@ -4448,36 +4448,34 @@ html[data-theme="light"] .project-visual.project-visual-hoshiko {
 /* VELVET SAKURA / MOONLIT ATELIER — art direction + motion system */
 :root{
  color-scheme:dark;
- --bg:#0c1223;--bg-soft:#141c31;--surface:#1b2540;--surface-2:#253150;
- --text:#f8f8ff;--muted:#cbd2e5;--dim:#9ea9c5;
- --line:rgba(211,225,255,.14);--line-strong:rgba(211,225,255,.28);
- --violet:#c5b9ff;--violet-deep:#9397e6;--pink:#f1bfd8;--mint:#a9e1dc;--gold:#e8d5a8;
- --studio-lilac:#c5b9ff;--studio-rose:#f1bfd8;--studio-cyan:#b8dff0;
- --studio-glass:rgba(22,31,53,.9);--studio-border:rgba(197,185,255,.28);
- --accent-soft:rgba(197,185,255,.14);--atelier-shadow:0 26px 76px rgba(3,7,20,.34);--atelier-glow:rgba(143,151,234,.22)
-}
+ --bg:#100e1b;--bg-soft:#181629;--surface:#211e37;--surface-2:#2b2745;
+ --text:#fbf8ff;--muted:#cbc5dc;--dim:#a69dbb;
+ --line:rgba(229,218,255,.15);--line-strong:rgba(229,218,255,.29);
+ --violet:#cab7ff;--violet-deep:#a58ce8;--pink:#f3bfd5;--mint:#b8e3d6;--gold:#edd39d;
+ --studio-lilac:#cab7ff;--studio-rose:#f3bfd5;--studio-cyan:#c4ccff;
+ --studio-glass:rgba(24,22,41,.88);--studio-border:rgba(202,183,255,.28);
+ --accent-soft:rgba(202,183,255,.14);--atelier-shadow:0 26px 76px rgba(4,3,15,.34);--atelier-glow:rgba(165,140,232,.22);}
 html[data-theme=light]{
  color-scheme:light;
- --bg:#f5f7fc;--bg-soft:#edf1f9;--surface:#fff;--surface-2:#eff2fa;
- --text:#262d47;--muted:#5b6680;--dim:#77839c;
- --line:rgba(66,82,120,.15);--line-strong:rgba(66,82,120,.28);
- --violet:#7269b6;--violet-deep:#6666a4;--pink:#ac678f;--mint:#3e7b76;--gold:#826b3e;
- --studio-lilac:#7269b6;--studio-rose:#ac678f;--studio-cyan:#5d8cab;
- --studio-glass:rgba(255,255,255,.92);--studio-border:rgba(114,105,182,.22);
- --accent-soft:rgba(114,105,182,.11);--atelier-shadow:0 22px 60px rgba(49,63,103,.11);--atelier-glow:rgba(102,102,164,.13)
-}
+ --bg:#f8f6fc;--bg-soft:#efedf8;--surface:#ffffff;--surface-2:#f1eef9;
+ --text:#2e2942;--muted:#5f5a76;--dim:#77718e;
+ --line:rgba(76,65,112,.15);--line-strong:rgba(76,65,112,.28);
+ --violet:#7760b1;--violet-deep:#68529f;--pink:#ad5e83;--mint:#3f776b;--gold:#81652f;
+ --studio-lilac:#7760b1;--studio-rose:#ad5e83;--studio-cyan:#5d829f;
+ --studio-glass:rgba(255,255,255,.92);--studio-border:rgba(119,96,177,.24);
+ --accent-soft:rgba(119,96,177,.12);--atelier-shadow:0 22px 60px rgba(49,42,82,.12);--atelier-glow:rgba(119,96,177,.15);}
 html{scrollbar-color:var(--violet-deep) var(--bg-soft)}
 html[data-theme=light]{scrollbar-color:#a99bc9 #efedf8}
 body{
  color:var(--text);
- background:radial-gradient(ellipse at 78% 4%,rgba(143,151,234,.22),transparent 32%),
- radial-gradient(ellipse at 8% 42%,rgba(109,137,192,.13),transparent 32%),
- radial-gradient(ellipse at 74% 86%,rgba(241,191,216,.075),transparent 34%),var(--bg)
+ background:radial-gradient(ellipse at 78% 4%,rgba(165,140,232,.24),transparent 34%),
+ radial-gradient(ellipse at 8% 42%,rgba(142,127,190,.14),transparent 34%),
+ radial-gradient(ellipse at 74% 86%,rgba(243,191,213,.09),transparent 36%),var(--bg)
 }
 html[data-theme=light] body{
- background:radial-gradient(ellipse at 80% 5%,rgba(102,102,164,.13),transparent 33%),
- radial-gradient(ellipse at 7% 42%,rgba(93,140,171,.09),transparent 32%),
- radial-gradient(ellipse at 72% 88%,rgba(220,155,186,.09),transparent 34%),var(--bg)
+ background:radial-gradient(ellipse at 80% 5%,rgba(119,96,177,.15),transparent 35%),
+ radial-gradient(ellipse at 7% 42%,rgba(125,130,179,.09),transparent 34%),
+ radial-gradient(ellipse at 72% 88%,rgba(220,155,186,.11),transparent 36%),var(--bg)
 }
 body:before{
  background-image:radial-gradient(rgba(232,223,255,.17) .65px,transparent .9px),
@@ -4648,7 +4646,7 @@ html[data-theme=light] .command-dialog{background:rgba(255,255,255,.98)}
 .scroll-cue span,.scroll-progress:after{animation:atelier-pulse 2.4s ease-in-out infinite}
 @supports (animation-timeline:view()){
  .project-visual img,.workbench-shot img{animation:atelier-photo-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
- @keyframes atelier-photo-drift{from{transform:scale(1.075) translateY(-1.5%)}to{transform:scale(1) translateY(1.5%)}}
+ @keyframes atelier-photo-drift{from{transform:scale(1.035) translateY(-.7%)}to{transform:scale(1) translateY(.7%)}}
 }
 @media(max-width:1000px){.hero-copy,.hero-art{translate:none}}
 @media(max-width:760px){
@@ -4676,8 +4674,9 @@ html.motion-paused .scroll-cue span,html.motion-paused .scroll-progress:after{an
 /* Moonlit Atelier — purposeful colour and surface hierarchy. */
 .feature-card {
   --feature-accent: var(--violet);
-  border-top: 2px solid color-mix(in srgb, var(--feature-accent) 58%, var(--line));
-  background: linear-gradient(150deg, color-mix(in srgb, var(--feature-accent) 7%, var(--surface)), var(--surface) 68%);
+  border-top: 2px solid color-mix(in srgb, var(--feature-accent) 62%, var(--line));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--feature-accent) 8%, var(--surface)), var(--surface) 70%);
+  box-shadow: 0 13px 34px rgba(3, 5, 18, .13), inset 0 1px rgba(255,255,255,.035);
 }
 .feature-card:nth-child(3n + 2) { --feature-accent: var(--pink); }
 .feature-card:nth-child(3n) { --feature-accent: var(--mint); }
