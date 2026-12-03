@@ -55,7 +55,7 @@
     const value = theme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = value;
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = value === "dark" ? "#100b19" : "#f8f5fb";
+    if (meta) meta.content = value === "dark" ? "#091321" : "#f1f5fa";
     const button = $("#theme-toggle");
     if (button) {
       const label = value === "dark" ? "Switch to light theme" : "Switch to dark theme";
