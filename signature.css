@@ -1033,3 +1033,328 @@ button, input, textarea, select { font: inherit; }
   .release-pill { align-self: flex-start; }
   .social-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+
+/* Creative extras — routes, colour moods, and a tiny night companion */
+.studio-journey {
+  position: relative;
+  padding-top: clamp(56px, 6vw, 78px);
+  padding-bottom: clamp(64px, 7vw, 88px);
+  border-top: 1px solid var(--ss-line);
+}
+.journey-heading {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: end;
+  column-gap: 44px;
+  row-gap: 12px;
+  margin-bottom: 27px;
+}
+.journey-heading .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ss-mint);
+  font: 500 .61rem "DM Mono", monospace;
+  letter-spacing: .15em;
+}
+.journey-heading .eyebrow span { color: var(--ss-pink); }
+.journey-heading h2 {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--ss-ink);
+  font: 500 clamp(2rem, 3.6vw, 3.1rem)/1.04 "Space Grotesk", sans-serif;
+  letter-spacing: -.07em;
+}
+.journey-heading h2 em { color: var(--ss-purple); font-style: normal; }
+.journey-heading > p:last-child {
+  max-width: 43ch;
+  margin: 0 0 4px;
+  color: var(--ss-muted);
+  font-size: .87rem;
+  line-height: 1.8;
+}
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.journey-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 225px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px 20px 17px;
+  overflow: hidden;
+  border: 1px solid var(--ss-line);
+  border-radius: 17px;
+  background: linear-gradient(145deg, var(--ss-surface), var(--ss-bg-2));
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .10);
+  isolation: isolate;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), border-color .28s ease, box-shadow .28s ease;
+}
+.journey-card::before {
+  position: absolute;
+  z-index: -1;
+  top: -72px;
+  right: -48px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--journey-glow, rgba(199,169,255,.16));
+  content: "";
+  filter: blur(20px);
+  opacity: .78;
+  transition: transform .35s ease, opacity .35s ease;
+}
+.journey-card-build { --journey-glow: rgba(199,169,255,.2); }
+.journey-card-desk { --journey-glow: rgba(169,232,219,.16); }
+.journey-card-play { --journey-glow: rgba(242,185,214,.18); }
+.journey-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--ss-line-strong);
+  box-shadow: var(--ss-shadow);
+}
+.journey-card:hover::before { transform: scale(1.25); opacity: 1; }
+.journey-card:focus-visible { outline: 2px solid var(--ss-mint); outline-offset: 4px; }
+.journey-card-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ss-soft);
+  font: 500 .55rem "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.journey-arrow { color: var(--ss-muted); font-size: .88rem; transition: transform .25s ease, color .25s ease; }
+.journey-card:hover .journey-arrow { transform: translate(3px,-3px); color: var(--ss-ink); }
+.journey-symbol {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  margin-top: 23px;
+  border: 1px solid var(--ss-line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--ss-bg) 54%, transparent);
+  color: var(--ss-purple);
+  font-size: 1.1rem;
+}
+.journey-card-desk .journey-symbol { color: var(--ss-mint); }
+.journey-card-play .journey-symbol { color: var(--ss-pink); }
+.journey-card h3 {
+  margin: 15px 0 5px;
+  color: var(--ss-ink);
+  font: 500 1.17rem "Space Grotesk", sans-serif;
+  letter-spacing: -.04em;
+}
+.journey-card p {
+  max-width: 36ch;
+  margin: 0 0 18px;
+  color: var(--ss-muted);
+  font-size: .76rem;
+  line-height: 1.7;
+}
+.journey-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  color: var(--ss-mint);
+  font-size: .7rem;
+  font-weight: 700;
+}
+.journey-link span { transition: transform .2s ease; }
+.journey-card:hover .journey-link span { transform: translateX(4px); }
+
+.atmosphere-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px 20px;
+  margin: 22px 0 20px;
+  padding: 15px 16px;
+  border: 1px solid var(--ss-line);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--ss-surface) 72%, transparent);
+}
+.atmosphere-picker-copy { display: grid; gap: 3px; }
+.atmosphere-kicker {
+  color: var(--ss-soft);
+  font: 500 .53rem "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.atmosphere-picker-copy strong {
+  color: var(--ss-ink);
+  font: 500 1rem "Space Grotesk", sans-serif;
+}
+.atmosphere-picker-copy small { color: var(--ss-muted); font-size: .69rem; }
+.atmosphere-options { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.atmosphere-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ss-muted);
+  cursor: pointer;
+  font-size: .68rem;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.atmosphere-option:hover { transform: translateY(-1px); border-color: var(--ss-line); color: var(--ss-ink); }
+.atmosphere-option[aria-pressed="true"] {
+  border-color: var(--ss-line-strong);
+  background: var(--ss-surface-2);
+  color: var(--ss-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.atmosphere-swatch {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(0,0,0,.08);
+}
+.atmosphere-swatch-sakura { background: linear-gradient(135deg, #b99be9 0 48%, #ecb9d5 49%); }
+.atmosphere-swatch-ocean { background: linear-gradient(135deg, #75bfcb 0 48%, #a7dfce 49%); }
+.atmosphere-swatch-dawn { background: linear-gradient(135deg, #e7a9b6 0 48%, #f2d4a0 49%); }
+.atmosphere-status {
+  grid-column: 1 / -1;
+  min-height: 0;
+  color: var(--ss-soft);
+  font-size: .62rem;
+}
+.atmosphere-status:empty { display: none; }
+
+/* Palette presets. The user's light/dark preference still works with every palette. */
+html[data-atmosphere="ocean"] {
+  --ss-bg: #081820;
+  --ss-bg-2: #0e2530;
+  --ss-surface: #15313a;
+  --ss-surface-2: #1d3e47;
+  --ss-ink: #effaf8;
+  --ss-muted: #b3cbd0;
+  --ss-soft: #83a2a7;
+  --ss-line: rgba(190, 232, 232, .14);
+  --ss-line-strong: rgba(190, 232, 232, .25);
+  --ss-purple: #a7d9ef;
+  --ss-pink: #a9e0d4;
+  --ss-mint: #c0ecd9;
+  --ss-yellow: #e6d7a5;
+  --ss-shadow: 0 26px 70px rgba(0,0,0,.28);
+}
+html[data-theme="light"][data-atmosphere="ocean"] {
+  --ss-bg: #eef6f4;
+  --ss-bg-2: #e4efed;
+  --ss-surface: #fbfffd;
+  --ss-surface-2: #e4f0ed;
+  --ss-ink: #1d373b;
+  --ss-muted: #526d70;
+  --ss-soft: #7d999b;
+  --ss-line: rgba(47, 104, 107, .14);
+  --ss-line-strong: rgba(47, 104, 107, .23);
+  --ss-purple: #4c8296;
+  --ss-pink: #528d83;
+  --ss-mint: #317d74;
+  --ss-yellow: #9b8147;
+  --ss-shadow: 0 22px 60px rgba(38, 84, 83, .09);
+}
+html[data-atmosphere="dawn"] {
+  --ss-bg: #19121d;
+  --ss-bg-2: #231827;
+  --ss-surface: #2c2031;
+  --ss-surface-2: #38293d;
+  --ss-ink: #fff3ef;
+  --ss-muted: #d1bdc8;
+  --ss-soft: #a88d9f;
+  --ss-line: rgba(242, 204, 218, .14);
+  --ss-line-strong: rgba(242, 204, 218, .25);
+  --ss-purple: #efc0d4;
+  --ss-pink: #eaa6bc;
+  --ss-mint: #c7dfc0;
+  --ss-yellow: #edcf98;
+  --ss-shadow: 0 26px 70px rgba(0,0,0,.28);
+}
+html[data-theme="light"][data-atmosphere="dawn"] {
+  --ss-bg: #faf1f2;
+  --ss-bg-2: #f4e7eb;
+  --ss-surface: #fffafd;
+  --ss-surface-2: #f7ebef;
+  --ss-ink: #3c2938;
+  --ss-muted: #735e6d;
+  --ss-soft: #9b8292;
+  --ss-line: rgba(128, 73, 100, .14);
+  --ss-line-strong: rgba(128, 73, 100, .23);
+  --ss-purple: #a15f7c;
+  --ss-pink: #c17294;
+  --ss-mint: #558b79;
+  --ss-yellow: #a77d45;
+  --ss-shadow: 0 22px 60px rgba(93, 56, 76, .09);
+}
+
+/* Bring the existing illustrated companion back as a small, optional surprise. */
+.night-stage .night-companion-trigger {
+  display: grid !important;
+  position: absolute;
+  z-index: 6;
+  right: auto;
+  bottom: 82px;
+  left: 20px;
+  width: clamp(88px, 16%, 128px);
+  padding: 0;
+  opacity: .97;
+  filter: drop-shadow(0 12px 18px rgba(7,4,17,.26));
+  transition: filter .25s ease, opacity .25s ease, transform .25s ease;
+}
+.night-stage .night-companion-trigger:hover,
+.night-stage .night-companion-trigger:focus-visible { opacity: 1; filter: drop-shadow(0 14px 22px rgba(7,4,17,.34)); }
+.night-stage .companion-hint {
+  position: absolute;
+  top: 7px;
+  left: 76%;
+  width: max-content;
+  padding: 5px 9px;
+  border: 1px solid rgba(245,235,255,.22);
+  border-radius: 999px;
+  background: rgba(17,13,31,.76);
+  color: #f7eafa;
+  font: 500 .55rem "DM Mono", monospace;
+  letter-spacing: .02em;
+  opacity: 0;
+  transform: translateY(5px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  backdrop-filter: blur(9px);
+}
+.night-stage .night-companion-trigger:hover .companion-hint,
+.night-stage .night-companion-trigger:focus-visible .companion-hint,
+.night-stage .night-companion-trigger[data-state="wave"] .companion-hint { opacity: 1; transform: translateY(0); }
+@media (max-width: 620px) {
+  .journey-heading { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .journey-heading .eyebrow { grid-column: auto; }
+  .journey-heading > p:last-child { max-width: 42ch; }
+  .journey-grid { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .journey-card { min-height: 190px; padding: 16px; }
+  .journey-symbol { margin-top: 17px; }
+  .atmosphere-picker { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 14px; }
+  .atmosphere-options { justify-content: flex-start; }
+  .atmosphere-option { flex: 1 1 auto; justify-content: center; padding-inline: 8px; font-size: .62rem; }
+  .night-stage .night-companion-trigger { bottom: 63px; left: 13px; width: clamp(62px, 18%, 88px); }
+  .night-stage .companion-hint { top: 0; left: 72%; font-size: .48rem; }
+}
+@media (max-width: 390px) {
+  .journey-card { min-height: 178px; }
+  .atmosphere-option { min-height: 34px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-stage .night-companion-trigger { display: none !important; }
+  .journey-card, .journey-card::before, .journey-arrow, .journey-link span,
+  .atmosphere-option { transition: none !important; }
+}
