@@ -259,7 +259,7 @@ button, input, textarea, select { font: inherit; }
 .hero-art { width: 100%; min-width: 0; }
 .night-stage {
   position: relative;
-  aspect-ratio: 1.22 / 1;
+  aspect-ratio: 1.58 / 1;
   min-height: 0;
   overflow: hidden;
   border: 1px solid var(--ss-line-strong);
@@ -966,7 +966,7 @@ button, input, textarea, select { font: inherit; }
   .hero-now { margin-top: 18px; }
   .hero-now-label { font-size: .54rem; }
   .hero-now a { font-size: .7rem; }
-  .night-stage { aspect-ratio: 1.22 / 1; border-radius: 18px; }
+  .night-stage { aspect-ratio: 1.55 / 1; border-radius: 18px; }
   .night-stage::after { inset: 8px; border-radius: 12px; }
   .hero-scene-image { object-position: center; }
   .night-window-caption { right: 15px; bottom: 15px; left: 15px; padding: 9px 12px; border-radius: 10px; }
