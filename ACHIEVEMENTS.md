@@ -2,37 +2,42 @@
 
 **Last checked: 2026-12-04**
 
-This tracker separates observed repository activity from badges actually displayed on the GitHub profile. A qualifying-looking event is not proof that GitHub has issued an achievement.
+This tracker distinguishes earned achievements, possible extra achievements, and program highlights. An activity count is not proof of an award; the profile's Achievements panel is the source of truth.
 
-## Observed activity (not yet confirmed as profile achievements)
+## Already-held achievements
 
-| Achievement | Activity found | Current status |
+The account owner reports that the standard activity achievements are already present on the profile. This file therefore focuses on further possibilities rather than repeating their unlock steps.
+
+## Additional achievement candidate
+
+| Achievement | What it requires | Confidence for an external contributor |
 | --- | --- | --- |
-| 🦈 Pull Shark | 56 merged PRs authored by this account were found in this public portfolio repository. Community-maintained references list tiers at 2 / 16 / 128 / 1,024 merged PRs. | Activity exceeds the commonly reported 16-PR Bronze threshold, but no new badge has been confirmed on the profile. |
-| ⚡ Quickdraw | PR [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was opened and merged about 20 seconds later on 2026-12-03 (UTC). | Candidate trigger only; badge not confirmed. |
-| 🤝 YOLO | PR [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was merged by its author, and its review list was empty. | Candidate trigger only; badge not confirmed. |
+| ✨ Finishing Touch | A merged pull request GitHub classifies as improving the quality of GitHub's own UI. Community trackers report milestones at 1 / 4 / 16 / 32 qualifying PRs. | Uncertain. Public discussion #212486 asked whether outside contributors can qualify through public GitHub-owned UI repositories such as Primer; as of 2026-12-04, no confirmed answer or external example was available. Do not assume a public Primer PR will count. |
 
-## Known GitHub display/processing delay
+References:
+- [Community-maintained achievement catalog](https://github.com/christianalberto/github-profile-achievements)
+- [Unanswered question about external eligibility for Finishing Touch](https://github.com/orgs/community/discussions/212486)
 
-GitHub Community staff acknowledged on September 23, 2026 that some achievements were taking several days to be awarded or appear on profiles, and said there was no timeline for a fix. See [GitHub's profile-rendering incident discussion #203416](https://github.com/orgs/community/discussions/203416).
+## Separate profile highlight: Developer Program Member
 
-Because of this known issue, do not treat repository activity counts as proof that an achievement has been issued. Check the live [Achievements tab](https://github.com/SaOYaD-SZN?tab=achievements) for the actual result.
+This is not an activity achievement, but it is another profile badge GitHub documents. GitHub says individual developers and companies can join when they have an integration in production or development using the GitHub API, plus an email address where GitHub users can contact them for support.
 
-## Other genuine opportunities
+The portfolio already retrieves public profile/activity information from the GitHub API. Before applying, make sure the integration is genuinely useful, documented, and has an appropriate support contact. Do not publish a private personal email just to chase a badge.
 
-| Achievement | What it requires |
-| --- | --- |
-| 👯 Pair Extraordinaire | A real collaborator co-authors a commit included in a merged pull request. |
-| 🧠 Galaxy Brain | Two helpful answers are accepted in repository Discussions. |
-| ⭐ Starstruck | One repository you created reaches 16 stars. |
-| 💖 Public Sponsor | Sponsoring an open-source developer or project through GitHub Sponsors; this involves money and is not a goal here. |
+- [Official GitHub Developer Program requirements](https://docs.github.com/en/integrations/concepts/github-developer-program)
+- [GitHub Developer Program registration](https://github.com/developer)
 
-## Repository hygiene
+## Other profile highlights
 
-Achievement automation that generated filler commits, opened dummy issues, auto-closed every new issue, or mass-starred unrelated repositories has been removed. Keep contributions useful and genuine.
+GitHub also documents Pro, GitHub Campus Expert, Security Bug Bounty Hunter, and Security advisory credit. These are separate program or security-related highlights, not ordinary activity achievements. No paid subscription or security testing is recommended just to collect a badge.
 
-## References
+## Unavailable achievements
 
-- [GitHub profile reference](https://docs.github.com/en/account-and-profile/reference/profile-reference)
-- [GitHub Community profile-rendering incident #203416](https://github.com/orgs/community/discussions/203416)
-- [Community-maintained achievement criteria](https://github.com/SharmARohitt/Github-Achievement)
+- **Arctic Code Vault Contributor** and **Mars 2020 Contributor** are historical, one-time-event achievements.
+- **Heart On Your Sleeve** and **Open Sourcerer** are described by current trackers as disabled/unreleased, not reliable targets.
+- GitHub staff-only Proxima badges are not available to ordinary users.
+
+## Important
+
+GitHub does not publish one complete, always-current specification for every achievement. Treat community-reported thresholds and uncertain eligibility as provisional. Avoid fake co-authors, star exchanges, empty PRs, dummy issues, and low-quality Discussions.
+
