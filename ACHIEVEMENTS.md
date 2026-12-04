@@ -1,35 +1,36 @@
-# GitHub Achievements Tracker 🏆
+# GitHub Profile Achievements
 
-This repository contains automation scripts and workflows to help earn GitHub achievements, badges, and trophies.
+**Last checked: 2026-12-04**
 
-## Achievements Checklist
+This is an evidence-based tracker, not an achievement-farming checklist. GitHub describes profile achievements as a public-preview feature, so triggers and thresholds may change.
 
-| Achievement | Description | Status |
-|------------|-------------|--------|
-| 🦖 Commit Combo | Make multiple commits in a day | ⏳ Automated |
-| 🦈 Pull Shark | Get a pull request merged | ⏳ In Progress |
-| 🌌 Galaxy Brain | Answer discussions | ⏳ Manual |
-| ⭐ Starstruck | Star 16+ repositories | ⏳ Use star_repos.py |
-| 👥 Pair Extraordinaire | Co-author a pull request | ⏳ Manual |
-| ⚡ Quickdraw | Close an issue within 24 hours | ⏳ Automated |
-| 🤝 Yolo | Merge your own pull request | ⏳ Manual |
-| 🤖 Actions Hero | Create a GitHub Actions workflow | ✅ Done |
-| 🐛 Bug Hunter | Report a bug issue | ⏳ Manual |
-| 🧹 Sweeper | Close issues across repos | ⏳ Automated |
+## Existing evidence
 
-## Automated Workflows
+| Achievement | Status | Evidence |
+| --- | --- | --- |
+| 🦈 Pull Shark | Likely earned — Bronze tier | At least 56 merged pull requests were found for this account. The community-observed Bronze threshold is 16 merged PRs; the next tier is 128. |
+| ⚡ Quickdraw | Likely earned | Pull request [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was opened and closed 20 seconds later (2026-12-03, UTC), within the reported five-minute window. |
+| 🤝 YOLO | Likely earned | Pull request [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was merged by its author, and its review list is empty. |
 
-- **Daily Commit** (`.github/workflows/daily-commit.yml`): Runs every day to keep commit streak.
-- **Create Issue** (`.github/workflows/create-issue.yml`): Manually trigger to create issues.
-- **Auto Close Issue** (`.github/workflows/auto-close-issue.yml`): Auto-closes issues quickly for Quickdraw.
+These are evidence-based assessments; the profile's Achievements panel is the final confirmation.
 
-## Scripts
+## Still depends on genuine community activity
 
-- **`star_repos.py`**: Run locally to star popular repositories.
+| Achievement | What it requires |
+| --- | --- |
+| 👯 Pair Extraordinaire | A real collaborator co-authors a commit in a merged pull request. |
+| 🧠 Galaxy Brain | Two helpful answers are accepted in Discussions on public repositories. GitHub Community forum answers no longer count. |
+| ⭐ Starstruck | One repository you created reaches 16 stars. Starring 16 other repositories does not qualify. |
+| ✨ Finishing Touch | A merged contribution that improves GitHub's own interface; this is a specialized contribution, not a normal portfolio change. |
 
-## How to Use
+Public Sponsor requires an actual sponsorship, which involves money. It is intentionally not treated as a target here. Some other achievements are limited, disabled, or historical rather than normally earnable.
 
-1. Enable GitHub Actions in your repository settings.
-2. Add a Personal Access Token as a secret named `GITHUB_TOKEN` (already available by default).
-3. Run `star_repos.py` locally with your GitHub token.
-4. Trigger workflows manually from the Actions tab.
+## Repository hygiene
+
+Achievement automation that generated filler commits, opened dummy issues, auto-closed every new issue, or mass-starred unrelated repositories has been removed. Those actions do not make the projects better and can interfere with genuine collaboration.
+
+## References
+
+- [GitHub profile reference](https://docs.github.com/en/account-and-profile/reference/profile-reference)
+- [Community-maintained achievement criteria](https://github.com/SharmARohitt/Github-Achievement)
+- [Achievement triggers and tier reference](https://github.com/arsalan-khan-dev/github-profile-badges)
