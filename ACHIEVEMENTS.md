@@ -2,35 +2,37 @@
 
 **Last checked: 2026-12-04**
 
-This is an evidence-based tracker, not an achievement-farming checklist. GitHub describes profile achievements as a public-preview feature, so triggers and thresholds may change.
+This tracker separates observed repository activity from badges actually displayed on the GitHub profile. A qualifying-looking event is not proof that GitHub has issued an achievement.
 
-## Existing evidence
+## Observed activity (not yet confirmed as profile achievements)
 
-| Achievement | Status | Evidence |
+| Achievement | Activity found | Current status |
 | --- | --- | --- |
-| 🦈 Pull Shark | Likely earned — Bronze tier | At least 56 merged pull requests were found for this account. The community-observed Bronze threshold is 16 merged PRs; the next tier is 128. |
-| ⚡ Quickdraw | Likely earned | Pull request [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was opened and closed 20 seconds later (2026-12-03, UTC), within the reported five-minute window. |
-| 🤝 YOLO | Likely earned | Pull request [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was merged by its author, and its review list is empty. |
+| 🦈 Pull Shark | 56 merged PRs authored by this account were found in this public portfolio repository. Community-maintained references list tiers at 2 / 16 / 128 / 1,024 merged PRs. | Activity exceeds the commonly reported 16-PR Bronze threshold, but no new badge has been confirmed on the profile. |
+| ⚡ Quickdraw | PR [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was opened and merged about 20 seconds later on 2026-12-03 (UTC). | Candidate trigger only; badge not confirmed. |
+| 🤝 YOLO | PR [#52](https://github.com/SaOYaD-SZN/SaOYaD-SZN.github.io/pull/52) was merged by its author, and its review list was empty. | Candidate trigger only; badge not confirmed. |
 
-These are evidence-based assessments; the profile's Achievements panel is the final confirmation.
+## Known GitHub display/processing delay
 
-## Still depends on genuine community activity
+GitHub Community staff acknowledged on September 23, 2026 that some achievements were taking several days to be awarded or appear on profiles, and said there was no timeline for a fix. See [GitHub's profile-rendering incident discussion #203416](https://github.com/orgs/community/discussions/203416).
+
+Because of this known issue, do not treat repository activity counts as proof that an achievement has been issued. Check the live [Achievements tab](https://github.com/SaOYaD-SZN?tab=achievements) for the actual result.
+
+## Other genuine opportunities
 
 | Achievement | What it requires |
 | --- | --- |
-| 👯 Pair Extraordinaire | A real collaborator co-authors a commit in a merged pull request. |
-| 🧠 Galaxy Brain | Two helpful answers are accepted in Discussions on public repositories. GitHub Community forum answers no longer count. |
-| ⭐ Starstruck | One repository you created reaches 16 stars. Starring 16 other repositories does not qualify. |
-| ✨ Finishing Touch | A merged contribution that improves GitHub's own interface; this is a specialized contribution, not a normal portfolio change. |
-
-Public Sponsor requires an actual sponsorship, which involves money. It is intentionally not treated as a target here. Some other achievements are limited, disabled, or historical rather than normally earnable.
+| 👯 Pair Extraordinaire | A real collaborator co-authors a commit included in a merged pull request. |
+| 🧠 Galaxy Brain | Two helpful answers are accepted in repository Discussions. |
+| ⭐ Starstruck | One repository you created reaches 16 stars. |
+| 💖 Public Sponsor | Sponsoring an open-source developer or project through GitHub Sponsors; this involves money and is not a goal here. |
 
 ## Repository hygiene
 
-Achievement automation that generated filler commits, opened dummy issues, auto-closed every new issue, or mass-starred unrelated repositories has been removed. Those actions do not make the projects better and can interfere with genuine collaboration.
+Achievement automation that generated filler commits, opened dummy issues, auto-closed every new issue, or mass-starred unrelated repositories has been removed. Keep contributions useful and genuine.
 
 ## References
 
 - [GitHub profile reference](https://docs.github.com/en/account-and-profile/reference/profile-reference)
+- [GitHub Community profile-rendering incident #203416](https://github.com/orgs/community/discussions/203416)
 - [Community-maintained achievement criteria](https://github.com/SharmARohitt/Github-Achievement)
-- [Achievement triggers and tier reference](https://github.com/arsalan-khan-dev/github-profile-badges)
