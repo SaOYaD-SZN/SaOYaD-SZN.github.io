@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-atmosphere="sakura">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,13 +63,14 @@
   <link rel="preload" as="image" href="./assets/sakura-workspace.webp" fetchpriority="high">
   <link rel="stylesheet" href="./site.css?v=65">
   <link rel="stylesheet" href="./atelier.css?v=4">
-  <link rel="stylesheet" href="./signature.css?v=1">
+  <link rel="stylesheet" href="./signature.css?v=2">
 
 
 
   <script src="./script.js?v=20261203-1" defer></script>
   <script src="./studio.js?v=20261130-2" defer></script>
   <script src="./hero-companion.js?v=1" defer></script>
+  <script src="./playground.js?v=1" defer></script>
   <meta name="google-site-verification" content="860VBeMoxd3OVEVpWiBD7SAgKVPwOp6Ib5i500SeIvE" />
 </head>
 <body>
@@ -195,6 +196,7 @@
               <g class="companion-wave-hand"><circle cx="211" cy="164" r="8" fill="#fff7f2" stroke="#c9bad8" stroke-width="2"/><path d="M208 147l-3-8m10 8 2-9" stroke="#fff7f2" stroke-width="4" stroke-linecap="round"/></g>
               <path d="M83 238q-13 15-24 11M161 238q15 15 27 10" fill="none" stroke="#c9bad8" stroke-width="8" stroke-linecap="round"/>
             </svg>
+            <span class="companion-hint" aria-hidden="true">tap to say hi ✦</span>
           </button>
     
           <div class="night-window-caption">
@@ -218,7 +220,36 @@
       </div>
     </section>
 
-
+    <section class="studio-journey shell" id="journey" aria-labelledby="journey-title">
+      <div class="journey-heading">
+        <p class="eyebrow"><span>✳</span> A LITTLE MAP / START HERE</p>
+        <h2 id="journey-title">Choose your own <em>little adventure.</em></h2>
+        <p>There’s more than one way around this workshop. Follow whatever catches your curiosity.</p>
+      </div>
+      <div class="journey-grid">
+        <a class="journey-card journey-card-build" href="#work">
+          <span class="journey-card-top"><span>01 / THE BUILDS</span><span class="journey-arrow" aria-hidden="true">↗</span></span>
+          <span class="journey-symbol" aria-hidden="true">✳</span>
+          <h3>Made from ideas</h3>
+          <p>Projects, experiments, and the little details that turn a thought into something real.</p>
+          <span class="journey-link">Explore the work <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="journey-card journey-card-desk" href="#workbench">
+          <span class="journey-card-top"><span>02 / THE SETUP</span><span class="journey-arrow" aria-hidden="true">↗</span></span>
+          <span class="journey-symbol" aria-hidden="true">⌘</span>
+          <h3>Behind the screen</h3>
+          <p>A peek at my Arch Linux setup, Hyprland workflow, and favourite tools.</p>
+          <span class="journey-link">Visit the desk <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="journey-card journey-card-play" href="#toolbox">
+          <span class="journey-card-top"><span>03 / THE PLAYGROUND</span><span class="journey-arrow" aria-hidden="true">↗</span></span>
+          <span class="journey-symbol" aria-hidden="true">✧</span>
+          <h3>Try something useful</h3>
+          <p>Small browser tools and interactive experiments you can use right here.</p>
+          <span class="journey-link">Open the toolbox <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
 
     <div class="ticker" aria-label="Areas of exploration">
       <div class="ticker-track">
@@ -546,6 +577,28 @@
               <span>ANIME / VISUAL STORYTELLING</span>
               <span>WATER-INSPIRED ART DIRECTION</span>
               <span>BLUE HOUR / ATMOSPHERE</span>
+            </div>
+            <div class="atmosphere-picker">
+              <div class="atmosphere-picker-copy">
+                <span class="atmosphere-kicker">A LITTLE PERSONAL TOUCH</span>
+                <strong>Change the atmosphere</strong>
+                <small>Pick a colour mood for the whole studio.</small>
+              </div>
+              <div class="atmosphere-options" role="group" aria-label="Choose a website colour palette">
+                <button class="atmosphere-option" type="button" data-atmosphere-choice="sakura" aria-pressed="true">
+                  <span class="atmosphere-swatch atmosphere-swatch-sakura" aria-hidden="true"></span>
+                  <span>Sakura dusk</span>
+                </button>
+                <button class="atmosphere-option" type="button" data-atmosphere-choice="ocean" aria-pressed="false">
+                  <span class="atmosphere-swatch atmosphere-swatch-ocean" aria-hidden="true"></span>
+                  <span>Sea glass</span>
+                </button>
+                <button class="atmosphere-option" type="button" data-atmosphere-choice="dawn" aria-pressed="false">
+                  <span class="atmosphere-swatch atmosphere-swatch-dawn" aria-hidden="true"></span>
+                  <span>Peach dawn</span>
+                </button>
+              </div>
+              <span class="atmosphere-status" id="atmosphere-status" role="status" aria-live="polite"></span>
             </div>
             <a class="anime-interest-card" href="https://github.com/SaOYaD-SZN/Hyprland-Dots/tree/main/aesthetic-wallpapers" target="_blank" rel="noopener noreferrer">
               <img src="./assets/sakura-workspace.webp" data-fallback="./assets/midnight-sakura.svg" data-fallback-alt="Illustrated anime-style midnight city beneath a glowing moon" alt="Anime-inspired city skyline wallpaper from my curated collection" width="745" height="419" loading="lazy" decoding="async">
