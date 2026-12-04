@@ -2602,3 +2602,896 @@ html.motion-paused *::after {
     max-width: calc(100% - 22px);
   }
 }
+
+
+/* Atelier 03 — stronger composition, less dashboard, more personal world. */
+body {
+  background:
+    radial-gradient(ellipse at 76% 0%, rgba(106, 130, 204, .18), transparent 30%),
+    radial-gradient(ellipse at 7% 32%, rgba(77, 171, 183, .08), transparent 25%),
+    linear-gradient(180deg, #081321 0%, #0a1728 47%, #091524 100%);
+}
+
+html[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 76% 0%, rgba(129, 142, 213, .14), transparent 29%),
+    radial-gradient(ellipse at 7% 32%, rgba(77, 171, 183, .08), transparent 25%),
+    linear-gradient(180deg, #f4f7fb 0%, #edf2f8 47%, #f4f7fb 100%);
+}
+
+.site-header {
+  background: rgba(6, 17, 31, .82);
+  border-bottom-color: rgba(188, 212, 239, .1);
+}
+
+html[data-theme="light"] .site-header {
+  background: rgba(247, 250, 254, .88);
+}
+
+.nav-links a {
+  font-size: .9rem;
+  letter-spacing: -.01em;
+}
+
+.hero-night-layout {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(30px, 4vw, 60px);
+  padding-top: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(30px, 4vw, 48px);
+}
+
+.hero-copy {
+  max-width: 600px;
+}
+
+.hero-intro {
+  margin-bottom: 19px;
+  color: #a9e7e3;
+  font-size: .72rem;
+  letter-spacing: .13em;
+}
+
+.hero h1 {
+  max-width: 10ch;
+  font-size: clamp(3.65rem, 6.3vw, 6.2rem);
+  line-height: .94;
+  letter-spacing: -.085em;
+}
+
+.hero h1 em {
+  max-width: 12ch;
+  margin-top: .28em;
+  color: #c4c8ef;
+  font-size: .39em;
+  line-height: 1.22;
+  letter-spacing: -.045em;
+}
+
+html[data-theme="light"] .hero h1 em {
+  color: #6674a7;
+}
+
+.hero-lead {
+  max-width: 48ch;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.2vw, 1.13rem);
+  line-height: 1.82;
+}
+
+.hero-tags {
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.hero-tags span {
+  padding: 7px 11px;
+  border-color: rgba(180, 211, 237, .17);
+  background: rgba(255,255,255,.035);
+  color: #c5d4e7;
+  font-size: .76rem;
+}
+
+html[data-theme="light"] .hero-tags span {
+  color: #40536e;
+}
+
+.hero-environment {
+  gap: 8px 13px;
+  margin-top: 21px;
+  padding: 11px 13px;
+  border-color: rgba(180, 211, 237, .15);
+  background: rgba(255,255,255,.025);
+}
+
+.hero-now {
+  margin-top: 20px;
+}
+
+.hero-art {
+  min-width: 0;
+  width: 100%;
+  perspective: 1000px;
+}
+
+.night-stage {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 1.14 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(205, 220, 247, .25);
+  border-radius: 28px;
+  background: #101e34;
+  box-shadow: 0 36px 90px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.15);
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.night-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8,17,31,.02) 0%, rgba(8,17,31,.03) 44%, rgba(8,17,31,.57) 100%),
+    linear-gradient(90deg, rgba(8,17,31,.18), transparent 36%, rgba(8,17,31,.02));
+  pointer-events: none;
+}
+
+.night-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 12px;
+  border: 1px solid rgba(231,239,255,.15);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.hero-scene-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 52% center;
+  filter: saturate(.92) contrast(1.04);
+  transform: scale(1.015);
+}
+
+.night-scene-art,
+.night-companion-trigger,
+.night-stage-hint {
+  display: none !important;
+}
+
+.night-window-caption {
+  position: absolute;
+  z-index: 5;
+  top: 25px;
+  left: 27px;
+  right: auto;
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100% - 54px);
+  padding: 9px 12px;
+  border: 1px solid rgba(226,235,255,.22);
+  border-radius: 999px;
+  background: rgba(8,18,33,.52);
+  color: #e9f0ff;
+  font-family: "DM Mono", monospace;
+  font-size: .62rem;
+  letter-spacing: .11em;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.workspace-inset {
+  position: absolute;
+  z-index: 5;
+  right: 25px;
+  bottom: 25px;
+  left: 25px;
+  width: min(58%, 340px);
+  padding: 9px;
+  border-color: rgba(223,234,252,.3);
+  border-radius: 17px;
+  background: rgba(8,17,31,.82);
+  box-shadow: 0 22px 52px rgba(0,0,0,.35);
+  transform: translateZ(0);
+}
+
+.workspace-inset-top,
+.workspace-inset-bottom {
+  font-size: .53rem;
+}
+
+.workspace-inset img {
+  border-radius: 8px;
+}
+
+.hero-bottom {
+  margin-top: 3px;
+  padding-top: 17px;
+}
+
+.hero-motto {
+  color: #9aacc4;
+  font-size: .64rem;
+}
+
+.scroll-cue {
+  color: #a9e7e3;
+}
+
+.ticker {
+  border-block-color: rgba(180,211,237,.11);
+  background: rgba(255,255,255,.018);
+}
+
+.ticker-track span {
+  color: #b2c3d9;
+  font-size: .72rem;
+}
+
+.archive-note {
+  padding-top: 10px;
+  color: #7f94ae;
+}
+
+/* An editorial rhythm keeps every section from feeling like the same card stack. */
+.section {
+  padding-block: clamp(74px, 8vw, 112px);
+}
+
+.section + .section {
+  border-top-color: rgba(180,211,237,.045);
+}
+
+.section-heading {
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 16px;
+  font-size: .72rem;
+}
+
+.section-heading h2,
+.terminal-intro h2,
+.about-copy h2,
+.connect-copy h2,
+.now-intro h2 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 4.5vw, 4.1rem);
+  line-height: 1.03;
+  letter-spacing: -.075em;
+}
+
+.section-lead {
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.82;
+}
+
+.academy-section {
+  background:
+    radial-gradient(ellipse at 4% 42%, rgba(102,144,184,.055), transparent 34%);
+}
+
+.academy-panel {
+  grid-template-columns: minmax(0, 1.02fr) minmax(300px, .98fr);
+  gap: clamp(24px, 4vw, 50px);
+  padding: clamp(28px, 4vw, 48px);
+  border-color: rgba(184,211,239,.16);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(153,153,226,.17), transparent 38%),
+    linear-gradient(145deg, rgba(24,43,67,.97), rgba(12,27,46,.97));
+  box-shadow: 0 32px 80px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.06);
+}
+
+html[data-theme="light"] .academy-panel {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(153,153,226,.12), transparent 38%),
+    linear-gradient(145deg, #fff, #eef4fa);
+}
+
+.academy-main h3 {
+  max-width: 15ch;
+  font-size: clamp(2.1rem, 3.4vw, 3.05rem);
+  line-height: 1.06;
+}
+
+.academy-main > p {
+  max-width: 54ch;
+  font-size: .95rem;
+  line-height: 1.82;
+}
+
+.academy-preview {
+  padding: clamp(19px, 2.8vw, 28px);
+  border-radius: 21px;
+  background: rgba(6,16,30,.66);
+}
+
+.academy-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 0;
+  margin-top: 23px;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+
+.academy-stat {
+  padding: 6px clamp(10px, 2vw, 23px);
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.academy-stat:first-child { padding-left: 0; }
+.academy-stat:last-child { padding-right: 0; border-right: 0; }
+
+.academy-stat strong {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -.06em;
+}
+
+.academy-stat span {
+  font-size: .76rem;
+  line-height: 1.45;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 0 18px;
+  margin-top: 32px;
+}
+
+.feature-card {
+  min-height: 0;
+  padding: 20px 10px 23px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.feature-card:hover {
+  transform: none;
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+.feature-glyph {
+  margin-top: 15px;
+  font-size: 1.35rem;
+}
+
+.feature-card h4 {
+  margin-top: 9px;
+  font-size: 1rem;
+}
+
+.feature-card p {
+  max-width: 34ch;
+  font-size: .85rem;
+  line-height: 1.72;
+}
+
+/* Project shelf: equal, spacious case-study tiles with stronger imagery. */
+.work-section {
+  background: linear-gradient(180deg, rgba(255,255,255,.012), transparent 52%);
+}
+
+.project-toolbar {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(255,255,255,.025);
+}
+
+.project-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 20px;
+}
+
+.project-card-featured {
+  grid-column: auto;
+}
+
+.project-card {
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(20,37,59,.96), rgba(12,26,43,.98));
+  box-shadow: 0 18px 46px rgba(0,0,0,.15);
+}
+
+html[data-theme="light"] .project-card {
+  background: linear-gradient(145deg, #fff, #f0f5fa);
+}
+
+.project-visual {
+  aspect-ratio: 16 / 9;
+}
+
+.project-content {
+  padding: clamp(19px, 2.2vw, 25px);
+}
+
+.project-title-line h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.42rem);
+}
+
+.project-content > p {
+  max-width: 58ch;
+  font-size: .88rem;
+  line-height: 1.75;
+}
+
+.project-tags span {
+  padding: 6px 9px;
+  font-size: .7rem;
+}
+
+.project-actions a,
+.copy-command {
+  font-size: .8rem;
+}
+
+.workbench-section {
+  background:
+    radial-gradient(ellipse at 88% 40%, rgba(117,142,202,.06), transparent 35%);
+}
+
+.workbench-layout {
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+  gap: 24px;
+}
+
+.workbench-shot {
+  border-radius: 24px;
+}
+
+.workbench-shot img {
+  aspect-ratio: 16 / 10;
+}
+
+.tool-list {
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.tool-row {
+  grid-template-columns: 42px minmax(0,1fr);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+}
+
+.tool-symbol {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.tool-row strong {
+  font-size: .9rem;
+}
+
+.tool-row p {
+  font-size: .8rem;
+  line-height: 1.65;
+}
+
+/* Education becomes a clean paired timeline, not competing boxes. */
+.education-timeline {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 15px;
+}
+
+.education-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 23px;
+  border-radius: 19px;
+}
+
+.education-card h3 {
+  font-size: 1.15rem;
+}
+
+.education-card-copy p {
+  font-size: .84rem;
+  line-height: 1.65;
+}
+
+/* After-hours: generous cinematic art, quiet supporting copy. */
+.after-hours-panel {
+  grid-template-columns: minmax(0, .92fr) minmax(0,1.08fr);
+  gap: clamp(26px, 4vw, 52px);
+  padding: clamp(26px, 4vw, 44px);
+}
+
+.after-hours-copy h2 {
+  font-size: clamp(2.35rem, 3.8vw, 3.7rem);
+  max-width: 14ch;
+}
+
+.after-hours-copy > p:not(.eyebrow) {
+  font-size: .96rem;
+}
+
+.after-hours-copy > .anime-interest-card {
+  max-width: 100%;
+  grid-template-columns: minmax(108px, 140px) minmax(0,1fr);
+}
+
+.anime-night-visual {
+  background:
+    linear-gradient(180deg, rgba(7,15,28,.02), rgba(7,15,28,.17) 55%, rgba(7,15,28,.66)),
+    url("./assets/midnight-sakura.svg") center / cover no-repeat,
+    linear-gradient(145deg, #152a47, #111d33);
+}
+
+.anime-night-city {
+  display: flex;
+}
+
+/* Tool library: make controls easier to read and stop every panel feeling cramped. */
+.toolbox-section {
+  background: linear-gradient(180deg, rgba(255,255,255,.012), transparent 55%);
+}
+
+.tool-discovery {
+  grid-template-columns: minmax(230px, .75fr) minmax(0,1.25fr);
+  padding: 15px;
+  border-radius: 17px;
+}
+
+.utility-grid {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 15px;
+}
+
+.utility-card {
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.utility-card h3 {
+  font-size: 1.08rem;
+}
+
+.utility-card > p:not(.utility-hint) {
+  font-size: .84rem;
+  line-height: 1.72;
+}
+
+.utility-textarea,
+.utility-output {
+  font-size: .75rem;
+}
+
+/* About + connection are the quiet closing chapter. */
+.about-layout {
+  grid-template-columns: minmax(0, 1.08fr) minmax(270px,.92fr);
+  gap: clamp(28px, 5vw, 70px);
+}
+
+.about-copy .about-lead {
+  font-size: 1.12rem;
+}
+
+.about-copy > p:not(.eyebrow):not(.about-lead) {
+  font-size: .95rem;
+}
+
+.about-card {
+  border-radius: 24px;
+}
+
+.terminal-layout {
+  grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+}
+
+.terminal-window {
+  border-radius: 21px;
+}
+
+.pulse-layout {
+  grid-template-columns: minmax(0,1fr) minmax(300px,.95fr);
+}
+
+.connect-panel {
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  border-radius: 28px;
+}
+
+.social-grid {
+  gap: 12px;
+}
+
+.social-grid a {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.site-footer {
+  margin-top: clamp(60px, 8vw, 96px);
+}
+
+/* Responsive: keep the composition intentional instead of squeezing desktop columns. */
+@media (max-width: 1040px) {
+  .hero-night-layout {
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    gap: 28px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .utility-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .academy-panel {
+    grid-template-columns: minmax(0,1fr) minmax(280px,.94fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-night-layout {
+    grid-template-columns: minmax(0,1fr);
+    gap: 28px;
+    padding-top: 48px;
+  }
+
+  .hero-copy {
+    max-width: 720px;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+    font-size: clamp(3.6rem, 10vw, 5.2rem);
+  }
+
+  .night-stage {
+    aspect-ratio: 1.48 / 1;
+  }
+
+  .workspace-inset {
+    width: min(53%, 330px);
+  }
+
+  .academy-panel,
+  .workbench-layout,
+  .after-hours-panel,
+  .about-layout,
+  .terminal-layout,
+  .pulse-layout,
+  .connect-panel {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .academy-preview {
+    width: 100%;
+  }
+
+  .workbench-shot,
+  .after-hours-visuals {
+    max-width: none;
+    width: 100%;
+  }
+
+  .about-card {
+    width: min(100%, 640px);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-night-layout {
+    padding-top: 36px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 11vw, 4.3rem);
+  }
+
+  .night-stage {
+    aspect-ratio: 1.2 / 1;
+  }
+
+  .workspace-inset {
+    width: min(64%, 290px);
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 13px;
+  }
+
+  .project-content {
+    padding: 16px;
+  }
+
+  .project-title-line {
+    align-items: flex-start;
+  }
+
+  .academy-stats {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .academy-stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .academy-stat:nth-child(3),
+  .academy-stat:nth-child(4) {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 10px;
+  }
+
+  .education-timeline {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-night-layout {
+    gap: 24px;
+    padding-top: 29px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+  }
+
+  .hero h1 em {
+    font-size: .43em;
+  }
+
+  .hero-lead {
+    font-size: .98rem;
+  }
+
+  .night-stage {
+    aspect-ratio: 1 / 1.03;
+    border-radius: 21px;
+  }
+
+  .night-stage::after {
+    inset: 9px;
+    border-radius: 14px;
+  }
+
+  .hero-scene-image {
+    object-position: 48% center;
+  }
+
+  .night-window-caption {
+    top: 19px;
+    left: 19px;
+    max-width: calc(100% - 38px);
+    font-size: .55rem;
+  }
+
+  .workspace-inset {
+    width: min(69%, 255px);
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    padding: 7px;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 100%;
+  }
+
+  .section {
+    padding-block: 58px;
+  }
+
+  .section-heading h2,
+  .terminal-intro h2,
+  .about-copy h2,
+  .connect-copy h2,
+  .now-intro h2 {
+    font-size: clamp(2.05rem, 9vw, 2.7rem);
+  }
+
+  .academy-panel {
+    padding: 19px;
+    border-radius: 22px;
+  }
+
+  .academy-stats,
+  .feature-grid,
+  .project-grid,
+  .utility-grid,
+  .github-stats,
+  .social-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .academy-stat {
+    padding: 13px 0;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .academy-stat:first-child {
+    border-top: 0;
+  }
+
+  .academy-stat:nth-child(3),
+  .academy-stat:nth-child(4) {
+    margin-top: 0;
+  }
+
+  .feature-card {
+    padding: 18px 0;
+  }
+
+  .project-card-featured {
+    grid-column: auto;
+  }
+
+  .project-visual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-title-line h3 {
+    font-size: 1.12rem;
+  }
+
+  .tool-discovery {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .utility-card {
+    padding: 18px;
+  }
+
+  .after-hours-panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .after-hours-copy h2 {
+    font-size: clamp(2.05rem, 9vw, 2.65rem);
+  }
+
+  .anime-night-visual {
+    min-height: 310px;
+  }
+
+  .connect-panel {
+    padding: 19px;
+    border-radius: 22px;
+  }
+}
