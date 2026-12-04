@@ -1,4 +1,4 @@
-const CACHE_NAME = "saoyad-studio-v70";
+const CACHE_NAME = "saoyad-studio-v71";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -20,6 +20,7 @@ const APP_SHELL = [
   "./assets/cover-wallpapers.svg",
   "./assets/midnight-sakura.svg",
   "./assets/anime-skyline.png",
+  "./assets/sakura-workspace.webp",
   "./assets/blue-hour-room.svg",
 ];
 
